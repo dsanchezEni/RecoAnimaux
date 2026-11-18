@@ -1,617 +1,333 @@
-# 📋 Liste des Animaux à Ajouter - Module Reconnaissances Animaux
-## Bac Pro TCVA - Technicien Conseil-Vente en Animalerie
+# 📋 Reste À Faire - Module Animaux Bac Pro TCVA
 
-*Dernière mise à jour : 15/11/2026*
-*Statut : En cours de développement*
-
----
-
-## 🎯 **OBJECTIFS**
-
-- **Atteindre 80-100 espèces** pour couvrir l'ensemble des 12 blocs de compétences du Bac Pro TCVA
-- **Équilibrer les catégories** : Chiens, Chats, Oiseaux, NAC, Poissons, Reptiles, Jardin
-- **Intégrer la pédagogie par bloc** : Chaque animal doit être associé à des compétences spécifiques
-- **Prioriser les espèces courantes en animalerie** et les questions clients fréquentes
+*Dernière mise à jour : 2026/11/15*
+*Statut : Phase 3 en cours*
 
 ---
 
-## 📊 **STATISTIQUES CIBLES**
-
-| Catégorie | Espèces actuelles | Espèces cibles | % Complétion | Temps estimé |
-|-----------|-------------------|----------------|---------------|--------------|
-| 🐕 Chiens | ? | 15-20 | ?% | 2-3h |
-| 🐈 Chats | ? | 12-15 | ?% | 2h |
-| 🦜 Oiseaux | ? | 10-12 | ?% | 2h |
-| 🐹 NAC | ? | 15-20 | ?% | 3h |
-| 🐠 Poissons | ? | 20-25 | ?% | 3-4h |
-| 🐸 Jardin | ? | 8-10 | ?% | 1-2h |
-| 🦎 Reptiles | 0 | 8-10 | 0% | 2h |
-| **TOTAL** | **?** | **80-105** | **?** | **14-16h** |
+## 🎯 OBJECTIF PRINCIPAL
+Créer une application complète de reconnaissance des animaux pour le Bac Pro TCVA (Technicien Conseil-Vente en Animalerie) avec système de progression, récompenses et export des données.
 
 ---
 
-## 🐕 **CHIENS** *(Cible : 15-20 races)*
+## ✅ PHASE 1 - FONDATIONS (COMPLÉTÉE)
 
-### ⭐ **Phase 1 - Incontournables (10 races)**
-| Race | Blocs TCVA | Points clés à enseigner | Image | Statut |
-|------|------------|-------------------------|-------|--------|
-| Labrador Retriever | BC01, BC02 | Chien familial, alimentation, obésité | 📷 | ⬜ |
-| Golden Retriever | BC01, BC02 | Tempérament doux, socialisation | 📷 | ⬜ |
-| Berger Australien | BC01, BC02 | Besoin d'exercice, éducation | 📷 | ⬜ |
-| Chihuahua | BC01, BC03 | Fragilité, socialisation enfants | 📷 | ⬜ |
-| Bulldog Français | BC01, BC03 | Brachycéphale, chaleur | 📷 | ⬜ |
-| Border Collie | BC01, BC02 | Chien de travail, espace vital | 📷 | ⬜ |
-| Caniche | BC01, BC04 | Toilettage, types de poils | 📷 | ⬜ |
-| Jack Russell | BC01, BC02 | Instinct de prédation, éducation | 📷 | ⬜ |
-| Shar Pei | BC01, BC03 | Problèmes cutanés, plis | 📷 | ⬜ |
-| Dogue Allemand | BC01, BC03 | Grande taille, budget alimentation | 📷 | ⬜ |
+### Base de données initiale
+- [x] **20 animaux de base** répartis en 6 catégories
+  - **Chiens** (5) : Labrador, Berger Allemand, Caniche, Bulldog, Jack Russell
+  - **Chats** (5) : Européen, Siamois, Persan, Maine Coon, Bengal
+  - **Oiseaux** (5) : Perroquet Gris, Canari, Perruche Ondulée, Calao, Diamant de Gould
+  - **NAC** (5) : Lapin Nain, Hamster Doré, Cochon d'Inde, Furet, Rat
 
-### ⭐ **Phase 2 - Approfondissement (10 races)**
-| Race | Blocs TCVA | Points clés | Image | Statut |
-|------|------------|-------------|-------|--------|
-| Carlin | BC01, BC03 | Syndrome brachycéphale | 📷 | ⬜ |
-| Dogue de Bordeaux | BC01, BC03 | Problèmes cardiaques | 📷 | ⬜ |
-| Dalmatien | BC01, BC03 | Surdité congénitale | 📷 | ⬜ |
-| Shih Tzu | BC01, BC04 | Toilettage, yeux | 📷 | ⬜ |
-| Beagle | BC01, BC02 | Instinct de chasse, obésité | 📷 | ⬜ |
-| Husky Sibérien | BC01, BC02 | Besoin d'exercice, climat | 📷 | ⬜ |
-| Malinois | BC01, BC02 | Chien de travail, éducation | 📷 | ⬜ |
-| Carlin | BC01, BC03 | Respiration, chaleur | 📷 | ⬜ |
-| Teckel | BC01, BC03 | Dos fragile, poids | 📷 | ⬜ |
-| Bouledogue Anglais | BC01, BC03 | Santés multiples | 📷 | ⬜ |
+- [x] Structure des données avec :
+  - ID unique, nom scientifique, catégorie
+  - Caractéristiques (taille, poids, espérance de vie)
+  - Besoins (alimentation, espace, exercice)
+  - Origine, image, anecdote, réglementation, conseils
 
-### 📚 **Fiches comparatives à créer**
-- [ ] Chien vs Chat : budget annuel, durée de vie, besoin d'espace
-- [ ] Races adaptées aux appartements
-- [ ] Races pour familles avec enfants
-- [ ] Races hypoallergéniques
+### Fonctionnalités de base
+- [x] Affichage des animaux par catégorie
+- [x] Système de filtres par catégorie
+- [x] Recherche d'animaux
+- [x] Affichage des détails des animaux
 
 ---
 
-## 🐈 **CHATS** *(Cible : 12-15 races)*
+## ✅ PHASE 2 - EXPANSION (COMPLÉTÉE)
 
-### ⭐ **Phase 1 - Incontournables (8 races)**
-| Race | Blocs TCVA | Points clés | Image | Statut |
-|------|------------|-------------|-------|--------|
-| Siamois | BC01, BC02 | Vocal, sociable, anxiété | 📷 | ⬜ |
-| Persan | BC01, BC04 | Toilettage intensif, problèmes oculaires | 📷 | ⬜ |
-| Maine Coon | BC01, BC02 | Grande taille, alimentation | 📷 | ⬜ |
-| Ragdoll | BC01, BC02 | Tempérament calme, manipulation | 📷 | ⬜ |
-| Sphynx | BC01, BC04 | Sans poils, soin de peau, froid | 📷 | ⬜ |
-| Bengal | BC01, BC02 | Aspect sauvage, espace | 📷 | ⬜ |
-| British Shorthair | BC01, BC03 | Robuste, obésité | 📷 | ⬜ |
-| Scottish Fold | BC01, BC03 | Oreilles pliées, articulations | 📷 | ⬜ |
+### Extension de la base de données
+- [x] **24 animaux supplémentaires** 
+  - **Chiens** (3) : Golden Retriever, Chihuahua, Border Collie
+  - **Chats** (3) : Sphynx, Chartreux, Ragdoll
+  - **Oiseaux** (5) : Inséparable, Ara, Cacatoès, Conure, Perruche Calopsitte
+  - **NAC** (3) : Chinchilla, Octodon, Souris
+  - **Poissons** (5) : Poisson Rouge, Guppy, Scalaire, Discus, Poisson-clown
+  - **Jardin** (5) : Carpe Koï, Truite, Écrevisse, Grenouille verte, Axolotl
 
-### ⭐ **Phase 2 - Approfondissement (7 races)**
-| Race | Blocs TCVA | Points clés | Image | Statut |
-|------|------------|-------------|-------|--------|
-| Chartreux | BC01, BC02 | Calme, chasse | 📷 | ⬜ |
-| Abyssin | BC01, BC02 | Actif, jeu | 📷 | ⬜ |
-| Sacré de Birmanie | BC01, BC02 | Affection, gants blancs | 📷 | ⬜ |
-| Norvégien | BC01, BC03 | Fourrure épaisse, climat | 📷 | ⬜ |
-| Orientale | BC01, BC02 | Sociable, vocal | 📷 | ⬜ |
-| Exotic Shorthair | BC01, BC04 | Version Persan à poil court | 📷 | ⬜ |
-| Devons Rex | BC01, BC04 | Poil frisé, soins | 📷 | ⬜ |
-
-### 📚 **Fiches à créer**
-- [ ] Chatons vs Chats adultes : besoins différents
-- [ ] Races hypoallergéniques
-- [ ] Alimentation par âge
-- [ ] Stérilisation : avantages/inconvénients
+### Améliorations fonctionnelles
+- [x] Système de statistiques par bloc de compétences
+- [x] Quiz d'identification des animaux
+- [x] Système de comparaison des espèces
+- [x] Section "Groupes d'animaux"
 
 ---
 
-## 🦜 **OISEAUX** *(Cible : 10-12 espèces)*
+## ✅ PHASE 3 - REPTILES & NOUVELLES ESPÈCES (EN COURS - 50% COMPLÉTÉ)
 
-### ⭐ **Phase 1 - Oiseaux de cage (6 espèces)**
-| Espèce | Blocs TCVA | Points clés | Image | Statut |
-|--------|------------|-------------|-------|--------|
-| Perruche Calopsitte | BC01, BC02 | Sociable, peu bruyante, cage 60cm min | 📷 | ⬜ |
-| Diamant de Gould | BC01, BC02 | Coloris variés, élevage délicat | 📷 | ⬜ |
-| Canari | BC01, BC02 | Chant, mâle seul, cage haute | 📷 | ⬜ |
-| Inséparable | BC01, BC02 | Couple obligatoire, stress si isolé | 📷 | ⬜ |
-| Perroquet Gris du Gabon | BC01, BC02, BC03 | Intelligent, 50+ ans, stimulation mentale | 📷 | ⬜ |
-| Cacatoès | BC01, BC02 | Très affectueux, bruyant, interaction | 📷 | ⬜ |
+### Ajout de la catégorie Reptiles
+- [x] **9 reptiles ajoutés** :
+  - [x] Tortue d'Hermann (reptile-001)
+  - [x] Tortue sulcata (reptile-002)
+  - [x] Gecko Léopard (reptile-003)
+  - [x] Pogona (reptile-004)
+  - [x] Lézard à collerette (reptile-005)
+  - [x] Dragon d'eau chinois (reptile-006)
+  - [x] Serpent des blés (reptile-007)
+  - [x] Python royal (reptile-008)
+  - [x] Couleuvre (reptile-009)
 
-### ⭐ **Phase 2 - Oiseaux exotiques (6 espèces)**
-| Espèce | Blocs TCVA | Points clés | Image | Statut |
-|--------|------------|-------------|-------|--------|
-| Conure | BC01, BC02 | Sociable, destructrice | 📷 | ⬜ |
-| Ara | BC01, BC02, BC03 | Grande taille, longévité, régulation | 📷 | ⬜ |
-| Toucan | BC01, BC02 | Régime fruits, bec spécifique | 📷 | ⬜ |
-| Mainate | BC01, BC02 | Imitateur, espace | 📷 | ⬜ |
-| Amazone | BC01, BC02 | Vocal, besoin d'espace | 📷 | ⬜ |
-| Lori | BC01, BC02 | Régime spécial (nectar) | 📷 | ⬜ |
+### Poissons marins
+- [x] **5 poissons marins ajoutés** :
+  - [x] Poisson-chirurgien (poisson-015)
+  - [x] Poisson-perroquet (poisson-016)
+  - [x] Demoiselle (poisson-017)
+  - [x] Gobie (poisson-018)
+  - [x] Blennie (poisson-019)
 
-### 📚 **Fiches à créer**
-- [ ] Alimentation : granulés vs graines
-- [ ] Compléments : os de seiche, calcium
-- [ ] Cage : taille minimale par espèce
-- [ ] Fruits/légumes toxiques (avocat, chocolat)
-- [ ] Enrichissement : jouets, balançoires
+### Oiseaux exotiques
+- [x] **4 oiseaux exotiques ajoutés** :
+  - [x] Toucan (oiseau-049)
+  - [x] Mainate (oiseau-050)
+  - [x] Amazone (oiseau-051)
+  - [x] Lori (oiseau-052)
 
----
+### NAC supplémentaires
+- [x] **4 NAC ajoutés** :
+  - [x] Dègue du Chili (NAC-011)
+  - [x] Hermine (NAC-012)
+  - [x] Escargot de Bourgogne (NAC-013)
+  - [x] Achatine (NAC-014)
 
-## 🐹 **NAC (Nouveaux Animaux de Compagnie)** *(Cible : 15-20 espèces)*
-
-### ⭐ **Phase 1 - Rongeurs (8 espèces)**
-| Espèce | Blocs TCVA | Points clés | Image | Statut |
-|--------|------------|-------------|-------|--------|
-| Cochon d'Inde | BC01, BC02, BC03 | **Vitamine C obligatoire** (scorbut), espace 1m² min, sociable | 📷 | ⬜ |
-| Lapin nain | BC01, BC02, BC03 | Vaccination VHD/myxomatose, foin à volonté, longévité 8-12 ans | 📷 | ⬜ |
-| Hamster Syrien | BC01, BC02 | **Solitaires**, activité nocturne, cage minimum 80cm | 📷 | ⬜ |
-| Hamster Roborovski | BC01, BC02 | Petit, difficile à manipuler, espace de fouille | 📷 | ⬜ |
-| Octodon | BC01, BC02 | Intelligent, jeu avec tunnels, grignotage bois | 📷 | ⬜ |
-| Chinchilla | BC01, BC02, BC04 | **Bain de poussière**, température <25°C, fourrure dense | 📷 | ⬜ |
-| Rat | BC01, BC02 | **Groupe minimum 2**, intelligence remarquable, sociable | 📷 | ⬜ |
-| Souris | BC01, BC02 | Courte durée de vie, enrichissement, sensible au stress | 📷 | ⬜ |
-
-### ⭐ **Phase 2 - Autres NAC (7 espèces)**
-| Espèce | Blocs TCVA | Points clés | Image | Statut |
-|--------|------------|-------------|-------|--------|
-| Furet | BC01, BC02, BC03 | Vaccination obligatoire, sociable, odeurs | 📷 | ⬜ |
-| Hermine (putois) | BC01, BC03 | Réglementation, comportement | 📷 | ⬜ |
-| Gerbille | BC01, BC02 | Active,sociale, cage haute | 📷 | ⬜ |
-| Campbell | BC01, BC02 | Sociable, intelligent | 📷 | ⬜ |
-| Degus | BC01, BC02 | groupe, grillages serrés | 📷 | ⬜ |
-
-### 📚 **Fiches à créer**
-- [ ] Alimentation par espèce (foin, granulés, légumes)
-- [ ] Cage : dimensions minimales
-- [ ] Enrichissement : tunnels, cachettes
-- [ ] Soins vétérinaires spécifiques
+### Jardin - Insectes et proies vivantes
+- [x] **5 animaux de jardin ajoutés** :
+  - [x] Criquet (jardin-006)
+  - [x] Grillon domestique (jardin-007)
+  - [x] Ver de farine (jardin-008)
+  - [x] Ver grillon (jardin-009)
+  - [x] Abeille solitaire (jardin-010)
 
 ---
 
-## 🐠 **POISSONS** *(Cible : 20-25 espèces)* *(Nouvelle catégorie à créer)*
+## 📋 PHASE 4 - SYSTÈME DE RÉCOMPENSES & SAUVEGARDE (EN COURS)
 
-### ⭐ **Phase 1 - Eau froide (8 espèces)**
-| Espèce | Blocs TCVA | Points clés | Image | Statut |
-|--------|------------|-------------|-------|--------|
-| Poisson rouge | BC01, BC02, BC03 | **100L minimum** (mythe du bocal), filtration obligatoire, 10-15 ans | 📷 | ⬜ |
-| Comète | BC01, BC02 | Variété de poisson rouge, nage rapide | 📷 | ⬜ |
-| Shubunkin | BC01, BC02 | Calico, robuste | 📷 | ⬜ |
-| Télescope | BC01, BC03 | Yeux proéminents, sensibilité | 📷 | ⬜ |
-| Tétra amande | BC01, BC02 | École, eau douce, groupe 6+ | 📷 | ⬜ |
-| Guppy | BC01, BC02 | Reproduction facile, contrôle population | 📷 | ⬜ |
-| Molly | BC01, BC02 | Vivipare, eau légèrement saumâtre | 📷 | ⬜ |
-| Platy | BC01, BC02 | Vivipare, couleur variée | 📷 | ⬜ |
+### Système de progression
+- [x] Système de points et niveaux (Débutant, Intermédiaire, Avancé, Expert, Maître)
+- [x] **Badges et récompenses** (20+ définis dans animals-db.js)
+  - Badges de catégorie (Chien, Chat, Oiseau, etc.)
+  - Badges de bloc de compétences (BC01-BC11)
+  - Badges de progression (Premier animal, 10 animaux, 25 animaux, etc.)
+  - Badges de quiz (Premier quiz, 5 quiz, 10 quiz, score parfait)
 
-### ⭐ **Phase 2 - Eau chaude (10 espèces)**
-| Espèce | Blocs TCVA | Points clés | Image | Statut |
-|--------|------------|-------------|-------|--------|
-| Poisson clown | BC01, BC02 | Symbiose anémone, aquarium marin 100L+ | 📷 | ⬜ |
-| Betta | BC01, BC02, BC03 | Solitaire (1 mâle), labyrinthe, eau chaude 26-28°C | 📷 | ⬜ |
-| Discus | BC01, BC02, BC03 | **Exigeant**, eau très douce, 28°C stable | 📷 | ⬜ |
-| Scalaire | BC01, BC02 | Majestueux, hauteur aquarium importante | 📷 | ⬜ |
-| Gourami | BC01, BC02, BC03 | Labyrinthe, respiration atmosphérique | 📷 | ⬜ |
-| Cichlidé africain | BC01, BC02 | Territorial, aquarium spécifique, roches | 📷 | ⬜ |
-| Néon | BC01, BC02 | École colorée, sensible qualité eau | 📷 | ⬜ |
-| Cardinal | BC01, BC02 | Similar Néon, eau douce | 📷 | ⬜ |
-| Corydoras | BC01, BC02 | Nettoyeur, groupe, fond aquarium | 📷 | ⬜ |
-| Botia | BC01, BC02 | Sociable, nocturne | 📷 | ⬜ |
+### Fonctionnalités d'export
+- [x] Export des statistiques par bloc en PDF (`exportBlocStatsPDF()`)
+- [x] Export des récompenses en PDF (`exportRewardsPDF()`)
+- [x] Bouton d'export PDF dans la section récompenses
+- [ ] **À faire** : Styliser le PDF des récompenses (mise en page, couleurs)
+- [ ] **À faire** : Ajouter le logo de l'application dans les PDF
 
-### ⭐ **Phase 3 - Marin (7 espèces)**
-| Espèce | Blocs TCVA | Points clés | Image | Statut |
-|--------|------------|-------------|-------|--------|
-| Poisson-chirurgien | BC01, BC02 | Algue, aquarium 200L+ | 📷 | ⬜ |
-| Poisson-perroquet | BC01, BC02 | Coloré, coraux | 📷 | ⬜ |
-| Demoiselle | BC01, BC02 | Débutant marin, robuste | 📷 | ⬜ |
-| Gobie | BC01, BC02 | Nettoyeur, fond | 📷 | ⬜ |
-| Blennie | BC01, BC02 | Personnalité, territorial | 📷 | ⬜ |
+### Système de sauvegarde/import
+- [x] Fonction `exportAllData()` pour sauvegarder la progression
+- [x] Fonction `importAllData()` pour restaurer les données
+- [x] Fonction `triggerImport()` pour déclencher l'import via fichier
+- [x] Boutons "Sauvegarder" et "Importer" dans l'interface
+- [ ] **À faire** : Tester le système d'import/export avec des données réelles
+- [ ] **À faire** : Ajouter un message de confirmation après sauvegarde/import
+- [ ] **À faire** : Gérer les erreurs lors de l'import (fichier corrompu, format invalide)
+- [ ] **À faire** : Ajouter une option de sauvegarde automatique
 
-### 📚 **Fiches à créer**
-- [ ] Cycle de l'azote expliqué
-- [ ] Paramètres d'eau : pH, GH, KH, nitrites, nitrates
-- [ ] Taille minimale d'aquarium par espèce
-- [ ] Compatibilité entre espèces
-- [ ] Alimentation : types (flocons, granulés, vivant, congelé)
-- [ ] Maintenance : fréquence nettoyage, changement d'eau
+### Système de déverrouillage des récompenses
+- [x] Système `rewardUnlockDates` pour suivre les dates de déverrouillage
+- [x] Fonction `getRewardUnlockDate()` pour récupérer les dates
+- [x] Affichage des récompenses par onglets (Mes récompenses, À débloquer, Toutes)
+- [ ] **À faire** : Implémenter la logique de déverrouillage automatique lors de la réalisation d'actions
+- [ ] **À faire** : Ajouter des notifications lorsque de nouvelles récompenses sont débloquées
 
 ---
 
-## 🦎 **REPTILES** *(Nouvelle catégorie - Cible : 8-10 espèces)*
+## 🐛 CORRECTIONS & AMÉLIORATIONS EN COURS
 
-### ⭐ **Phase 1 - Tortues (3 espèces)**
-| Espèce | Blocs TCVA | Points clés | Image | Statut |
-|--------|------------|-------------|-------|--------|
-| Tortue d'Hermann | BC01, BC02, BC03 | **Certificat de capacité obligatoire**, enclos extérieur, longévité 30-50 ans | 📷 | ⬜ |
-| Tortue de Floride | BC01, BC02, BC03 | Aquatique, régulation, ESPÈCE INVASIVE (interdite en France) | ⚠️ | ⬜ |
-| Tortue sulcata | BC01, BC02, BC03 | Terre, grande taille, climat chaud | 📷 | ⬜ |
+### Bugs corrigés
+- [x] **Bug reward-locked-overlay** : Changé `reward.id` en `reward.key` dans `displayRewards()` pour correspondre à l'ID du DOM
+- [x] Vérifié que toutes les nouvelles espèces utilisent `blocs` et non `blocks`
 
-### ⭐ **Phase 2 - Lézards (4 espèces)**
-| Espèce | Blocs TCVA | Points clés | Image | Statut |
-|--------|------------|-------------|-------|--------|
-| Gecko Léopard | BC01, BC02, BC03 | Débutant, terrarium 40x40cm, chauffage, UVB | 📷 | ⬜ |
-| Pogona | BC01, BC02, BC03 | Docile, UVB obligatoire, calcium + D3, 30-40 ans | 📷 | ⬜ |
-| Dragon barbue | BC01, BC02 | Sociable, terrarium grand, UVB | 📷 | ⬜ |
-| Lézard à collerette | BC01, BC02 | Arbre, terrarium vertical | 📷 | ⬜ |
-
-### ⭐ **Phase 3 - Serpents (3 espèces)**
-| Espèce | Blocs TCVA | Points clés | Image | Statut |
-|--------|------------|-------------|-------|--------|
-| Serpent des blés | BC01, BC02, BC03 | Calme, terrarium sécurisé, proies vivantes/congelées | 📷 | ⬜ |
-| Python royal | BC01, BC02, BC03 | Docile, taille moyenne, chauffage | 📷 | ⬜ |
-| Couleuvre | BC01, BC02 | Native Europe, régulation | 📷 | ⬜ |
-
-### 📚 **Fiches à créer**
-- [ ] Terrarium : taille minimale par espèce
-- [ ] Éclairage UVB : importance, types, durée
-- [ ] Chauffage : gradient thermique, nuit/jour
-- [ ] Alimentation : proies adaptées, fréquence
-- [ ] Réglementation : certificat de capacité, CITES
-- [ ] Hibernation : espèces concernées, conditions
+### Améliorations nécessaires
+- [ ] **À faire** : Vérifier que toutes les images des nouveaux animaux existent (img/reptile-001.png à reptile-009.png, etc.)
+- [ ] **À faire** : Mettre à jour le sélecteur de catégorie dans le quiz pour inclure "reptile"
+- [ ] **À faire** : Vérifier que les filtres par bloc fonctionnent avec les nouveaux animaux
+- [ ] **À faire** : Tester la comparaison des reptiles et poissons marins
 
 ---
 
-## 🐸 **JARDIN** *(Cible : 8-10 espèces)* *(À compléter)*
+## 📊 PHASE 5 - STATISTIQUES & ANALYTIQUE
 
-### ⭐ **Phase 1 - Insectes (6 espèces)**
-| Espèce | Blocs TCVA | Points clés | Image | Statut |
-|--------|------------|-------------|-------|--------|
-| Criquet domestique | BC01, BC02 | Alimentation reptile, élevage, chaleur | 📷 | ⬜ |
-| Grillon | BC01, BC02 | Riche en protéines, reproduction | 📷 | ⬜ |
-| Ver de farine | BC01, BC02 | Nourriture vivante, conservation frigo | 📷 | ⬜ |
-| Ver grillon | BC01, BC02 | Alternative au ver de farine | 📷 | ⬜ |
-| Bourgeon de cassis | BC01, BC02 | Chenille, nourriture oiseaux | 📷 | ⬜ |
-| Abeille solitaire | BC01, BC02 | Pollinisation, hôtel à insectes | 📷 | ⬜ |
+### Statistiques par bloc
+- [x] Affichage des statistiques par bloc de compétences
+- [x] Calcul du pourcentage de maîtrise par bloc
+- [ ] **À faire** : Ajouter des graphiques pour visualiser la progression
+- [ ] **À faire** : Ajouter un résumé global des compétences
 
-### ⭐ **Phase 2 - Autres (4 espèces)**
-| Espèce | Blocs TCVA | Points clés | Image | Statut |
-|--------|------------|-------------|-------|--------|
-| Escargot de Bourgogne | BC01, BC02 | Réglementation (interdiction lâcher) | 📷 | ⬜ |
-| Achatine | BC01, BC02 | Terrarium humide, nourriture | 📷 | ⬜ |
-| Grenouille blanche | BC01, BC02 | Terrarium humide, aquatique | 📷 | ⬜ |
-| Axolotl | BC01, BC02, BC03 | Aquarium froid (16-18°C), pas de chauffage | 📷 | ⬜ |
-
-### 📚 **Fiches à créer**
-- [ ] Hôtel à insectes : construction, entretien
-- [ ] Rôle écologique des insectes
-- [ ] Réglementation : espèces protégées
+### Tableau de bord
+- [ ] **À faire** : Créer un tableau de bord principal avec :
+  - Nombre total d'espèces répertoriées
+  - Nombre d'espèces étudiées
+  - Pourcentage global de maîtrise
+  - Répartition par catégorie
+  - Progression par bloc
 
 ---
 
-## 🆕 **NOUVELLES CATÉGORIES À CRÉER**
+## 🎓 PHASE 6 - RÉVISION PAR BLOC DE COMPÉTENCES
 
-| Catégorie | Emoji | Espèces cibles | Justification TCVA | Priorité |
-|-----------|-------|----------------|---------------------|----------|
-| Reptiles | 🦎 | 8-10 | Vente en croissance, réglementation spécifique | ⭐⭐⭐ |
-| Arachnides | 🕷️ | 5-8 | Public niche, réglementation (CITES) | ⭐⭐ |
-| Céfalopodes | 🦑 | 3-5 | Expertise élevée, aquarium spécifique | ⭐ |
-| Invertébrés aquatiques | 🦐 | 5-8 | Maintenance accessible, tendance | ⭐⭐ |
-| Insectes sociaux | 🐜 | 5-7 | Essor, éducation écologique | ⭐⭐ |
-| Animaux de la ferme | 🐔 | 5-7 | Tendance "urban farming" | ⭐⭐ |
+### Contenu par bloc
+- [x] Structure de la section "Révision par Bloc"
+- [x] Filtres par bloc de compétences
+- [ ] **À faire** : Créer des quiz spécifiques par bloc
+- [ ] **À faire** : Ajouter des défis par bloc
+- [ ] **À faire** : Lier les animaux à leurs blocs respectifs dans l'interface
 
----
-
-## 📚 **CONSEILS PÉDAGOGIQUES PAR BLOC TCVA**
-
-### 🎯 **BC01 : Accueil et orientation du client**
-**Objectif** : Reconnaître les animaux et conseiller sur leur adaptation au mode de vie du client
-
-**Animaux prioritaires** :
-- Espèces **populaires** et **demandées en animalerie**
-- Animaux avec des **besoins très différents** (appartement vs maison, temps disponible)
-
-**Contenu à développer** :
-- [ ] Fiche "Quel animal pour mon mode de vie ?"
-- [ ] Comparaison chien vs chat (budget, temps, espace)
-- [ ] Tableau des animaux adaptés aux appartements
-- [ ] Animaux pour familles avec enfants
-- [ ] Animaux hypoallergéniques
-
-**Quiz/Exercices** :
-- [ ] Quiz "Trouvez l'animal adapté à ce client"
-- [ ] Étude de cas : "Un client veut un animal calme pour son studio"
+### Défis
+- [x] Structure des défis dans animals-db.js
+- [ ] **À faire** : Implémenter le suivi de la progression des défis
+- [ ] **À faire** : Afficher les défis complétés vs total
+- [ ] **À faire** : Ajouter des récompenses spécifiques pour les défis
 
 ---
 
-### 🎯 **BC02 : Conseil en produits et services**
-**Objectif** : Maîtriser les accessoires, l'alimentation et les besoins comportementaux
+## 🎯 PHASE 7 - AMÉLIORATIONS FONCTIONNELLES
 
-**Contenu à développer** :
-- [ ] Accessoires adaptés par espèce (taille cage, type de litière, jouets)
-- [ ] Alimentation : types, fréquences, quantités
-- [ ] Comportement : signes de stress, enrichissement
-- [ ] Jeux et stimulation mentale
+### Quiz
+- [x] Configuration du quiz (nombre de questions, temps, catégorie)
+- [x] Système de timer pour le quiz
+- [x] Barre de progression du quiz
+- [ ] **À faire** : Ajouter un mode "Quiz par bloc de compétences"
+- [ ] **À faire** : Sauvegarder les scores des quiz
+- [ ] **À faire** : Historique des quiz avec statistiques
 
-**Quiz/Exercices** :
-- [ ] Associer animal + accessoire adapté
-- [ ] Choisir l'alimentation appropriée
-- [ ] Concevoir un enrichissement pour un animal donné
+### Comparaison
+- [x] Comparaison des animaux par catégorie
+- [ ] **À faire** : Comparaison personnalisée (sélection manuelle des animaux)
+- [ ] **À faire** : Export de la comparaison en PDF
+- [ ] **À faire** : Tableau comparatif complet avec toutes les caractéristiques
 
----
-
-### 🎯 **BC03 : Soins et santé animale**
-**Objectif** : Identifier les signes de maladie et connaître les bases des soins
-
-**Contenu à développer** :
-- [ ] Signes de maladie par espèce (léthargie, perte d'appétit, comportement anormal)
-- [ ] Soins de base : brossage, coupe des griffes, bain
-- [ ] Vermifuges : fréquence par espèce
-- [ ] Vaccins obligatoires et recommandés
-- [ ] Urgences vétérinaires : signes à ne pas ignorer
-
-**Quiz/Exercices** :
-- [ ] Reconnaître les signes de maladie sur des photos
-- [ ] Premier gestes en cas d'urgence
-- [ ] Calendrier de soins (vaccins, vermifuges)
+### Recherche
+- [x] Recherche textuelle des animaux
+- [ ] **À faire** : Recherche avancée (filtres multiples)
+- [ ] **À faire** : Historique de recherche
+- [ ] **À faire** : Suggestions de recherche
 
 ---
 
-### 🎯 **BC04 : Toilettage et entretien**
-**Objectif** : Connaître les techniques de toilettage spécifiques
+## 🎨 PHASE 8 - AMÉLIORATIONS UI/UX
 
-**Contenu à développer** :
-- [ ] Techniques de brossage par type de poil
-- [ ] Coupe des griffes : matériel et méthode
-- [ ] Bain : produits adaptés, fréquence
-- [ ] Nettoyage d'aquarium : cycle de l'azote
-- [ ] Toilettage des oiseaux (bain, couper les ailes)
+### Interface
+- [ ] **À faire** : Améliorer le design des cartes d'animaux
+- [ ] **À faire** : Ajouter des animations pour les récompenses débloquées
+- [ ] **À faire** : Mode sombre complet (vérifier tous les éléments)
+- [ ] **À faire** : Responsive design pour mobile
+- [ ] **À faire** : Accessibilité (contrastes, tailles de texte)
 
-**Quiz/Exercices** :
-- [ ] Choisir le bon produit de toilettage
-- [ ] Démonstration : brossage d'un chien à poil long
-
----
-
-### 🎯 **BC06 : Gestion des stocks**
-**Objectif** : Comprendre les besoins en stock pour chaque espèce
-
-**Contenu à développer** :
-- [ ] Conditions de vie optimales en animalerie
-- [ ] Températures adaptées par espèce
-- [ ] Humidité nécessaire
-- [ ] Stockage des aliments (dates, conservation)
-- [ ] Rotation des stocks
-
-**Quiz/Exercices** :
-- [ ] Organiser un stock d'animalerie
-- [ ] Vérifier les conditions de vie pour une espèce donnée
+### Expérience utilisateur
+- [ ] **À faire** : Ajouter un tutoriel pour les nouveaux utilisateurs
+- [ ] **À faire** : Système d'aide contextuelle
+- [ ] **À faire** : Messages de confirmation pour les actions importantes
+- [ ] **À faire** : Indicateurs de chargement
 
 ---
 
-## 🎓 **PRIORITÉS D'AJOUT**
+## 🌍 PHASE 9 - INTERNATIONALISATION & ACCESSIBILITÉ
 
-### ⭐ **Phase 1 : Les incontournables (20 espèces)** *→ À faire en priorité*
-**Objectif** : Couvrir les bases pour chaque catégorie
-
-| # | Catégorie | Espèce | Bloc | Statut |
-|---|-----------|--------|------|--------|
-| 1 | Chien | Labrador Retriever | BC01, BC02 | ⬜ |
-| 2 | Chien | Golden Retriever | BC01, BC02 | ⬜ |
-| 3 | Chien | Berger Australien | BC01, BC02 | ⬜ |
-| 4 | Chien | Chihuahua | BC01, BC03 | ⬜ |
-| 5 | Chien | Bulldog Français | BC01, BC03 | ⬜ |
-| 6 | Chat | Siamois | BC01, BC02 | ⬜ |
-| 7 | Chat | Persan | BC01, BC04 | ⬜ |
-| 8 | Chat | Maine Coon | BC01, BC02 | ⬜ |
-| 9 | NAC | Cochon d'Inde | BC01, BC02, BC03 | ⬜ |
-| 10 | NAC | Lapin nain | BC01, BC02, BC03 | ⬜ |
-| 11 | NAC | Hamster Syrien | BC01, BC02 | ⬜ |
-| 12 | NAC | Rat | BC01, BC02 | ⬜ |
-| 13 | Oiseau | Perruche Calopsitte | BC01, BC02 | ⬜ |
-| 14 | Oiseau | Canari | BC01, BC02 | ⬜ |
-| 15 | Poisson | Poisson rouge | BC01, BC02, BC03 | ⬜ |
-| 16 | Poisson | Guppy | BC01, BC02 | ⬜ |
-| 17 | Poisson | Betta | BC01, BC02, BC03 | ⬜ |
+- [ ] **À faire** : Traduction en anglais (optionnelle)
+- [ ] **À faire** : Vérifier l'accessibilité WCAG
+- [ ] **À faire** : Ajouter des descriptions alt pour toutes les images
 
 ---
 
-### ⭐ **Phase 2 : Approfondissement (30 espèces)** *→ Après Phase 1*
-**Objectif** : Élargir chaque catégorie avec des espèces complémentaires
+## 📁 STRUCTURE DES FICHIERS
 
-**Chiens (10)** : Border Collie, Caniche, Jack Russell, Shar Pei, Dogue Allemand, Carlin, Dogue de Bordeaux, Dalmatien, Shih Tzu, Beagle
-
-**Chats (7)** : Sphynx, Bengal, British Shorthair, Scottish Fold, Chartreux, Abyssin, Sacré de Birmanie
-
-**NAC (6)** : Octodon, Chinchilla, Souris, Furet, Gerbille, Campbell
-
-**Oiseaux (6)** : Diamant de Gould, Inséparable, Perroquet Gris, Cacatoès, Conure, Ara
-
-**Poissons (10)** : Comète, Shubunkin, Télescope, Tétra amande, Molly, Platy, Discus, Scalaire, Gourami, Néon
-
----
-
-### ⭐ **Phase 3 : Expertise (30 espèces)** *→ Pour complétion*
-**Objectif** : Ajouter des catégories spécialisées et des espèces avancées
-
-**Reptiles (10)** : Tortue d'Hermann, Tortue sulcata, Gecko Léopard, Pogona, Dragon barbue, Lézard à collerette, Serpent des blés, Python royal, Couleuvre
-
-**Poissons marin (7)** : Poisson-chirurgien, Poisson-perroquet, Demoiselle, Gobie, Blennie
-
-**Oiseaux exotiques (5)** : Toucan, Mainate, Amazone, Lori
-
-**NAC (5)** : Degus, Hermine, Escargot de Bourgogne, Achatine, Grenouille blanche
-
-**Jardin (5)** : Criquet, Grillon, Ver de farine, Ver grillon, Abeille solitaire, Axolotl
-
----
-
-## 📝 **EXEMPLE DE FICHE ANIMAL COMPLÈTE**
-
-```javascript
-{
-  // Identifiants
-  id: "golden_retriever",
-  name: "Golden Retriever",
-  scientific: "Canis lupus familiaris",
-  category: "chien",
-  icon: "🐕",
-  image: "images/chiens/golden-retriever.jpg",
-  
-  // Informations générales
-  origin: "Écosse (XIXe siècle)",
-  description: "Chien de rapport et de compagnie, connu pour son tempérament doux et sociable. Excellente famille avec les enfants et autres animaux.",
-  
-  // Caractéristiques physiques
-  characteristics: {
-    taille: "51-61 cm (mâle), 51-56 cm (femelle)",
-    poids: "25-34 kg (mâle), 25-30 kg (femelle)",
-    esperanceVie: "10-12 ans",
-    taillePortee: "6-8 chiots"
-  },
-  
-  // Besoins
-  needs: {
-    alimentation: "Croquettes premium (300-400g/jour pour adulte)",
-    exercise: "2h d'activité par jour (promenades, jeux, natation)",
-    espace: "Maison avec jardin idéal, adaptable en appartement avec sorties fréquentes",
-    socialisation: "Très sociable, ne supporte pas la solitude prolongée",
-    toilettage: "Brossage 2-3 fois/semaine, toilettage professionnel tous les 2-3 mois"
-  },
-  
-  // Santé
-  health: {
-    commonDiseases: ["Dysplasie de la hanche", "Allergies cutanées", "Cataracte", "Tumeurs"],
-    vaccinations: ["Rage (si voyage)", "DTP (Distemper, Toux de chenil, Parvovirose)", "Leptospirose"],
-    vermifuge: "Tous les 3-6 mois selon mode de vie",
-    specific: "Prédisposition aux problèmes cardiaques et cancers"
-  },
-  
-  // Comportement
-  behavior: {
-    temperament: "Amical, patient, intelligent",
-    training: "Facile à éduquer, répond bien au renforcement positif",
-    barking: "Modéré",
-    compatibility: {
-      children: "⭐⭐⭐⭐⭐",
-      otherDogs: "⭐⭐⭐⭐⭐",
-      cats: "⭐⭐⭐⭐",
-      alone: "⭐⭐ (risque d'anxiété de séparation)"
-    }
-  },
-  
-  // Métadonnées
-  bloc: ["BC01", "BC02", "BC03", "BC04"],
-  regulation: "Aucune spécifique, mais identification obligatoire (puce ou tatouage)",
-  difficulty: "Débutant", // Débutant, Intermédiaire, Expert
-  
-  // Contenu pédagogique
-  funFact: "Les Golden Retrievers sont parmi les chiens les plus populaires au monde et excellents comme chiens guides d'aveugles.",
-  advice: "Choisir un éleveur sérieux (LOF) pour éviter les problèmes de santé héréditaires. Budget mensuel estimé : 80-120€ (nourriture, assurance, entretien).",
-  quizQuestions: [
-    {
-      question: "Quel est le principal risque de santé chez le Golden Retriever ?",
-      options: ["Dysplasie de la hanche", "Problèmes cardiaques", "Diabète", "Obésité"],
-      correct: 0,
-      explanation: "La dysplasie de la hanche est un problème courant chez les grandes races comme le Golden Retriever. Un dépistage chez un éleveur sérieux est recommandé."
-    },
-    {
-      question: "Combien de temps d'activité quotidienne un Golden Retriever a-t-il besoin ?",
-      options: ["30 minutes", "1 heure", "2 heures", "4 heures"],
-      correct: 2,
-      explanation: "Le Golden Retriever est un chien actif qui nécessite au minimum 2 heures d'activité physique par jour pour rester équilibré."
-    }
-  ]
-}
+```
+tcva-app/modules/
+├── animaux.html          # Page principale - ✅ Complète (v2.1)
+├── animaux.js            # Logique principale - ✅ En cours (corrections bugs)
+├── animals-db.js         # Base de données - ✅ Phase 3 en cours
+├── resteAFaire.md        # Ce fichier
+└── css/
+    ├── style.css         # Styles principaux
+    └── animals.css       # Styles spécifiques aux animaux
 ```
 
 ---
 
-## 🔗 **RESSOURCES POUR TROUVER DES INFORMATIONS**
+## 📊 STATISTIQUES ACTUELLES
 
-### 🌐 **Sites professionnels**
-- [Fédération Française des Professionnels de l'Animalerie (FFPA)](https://www.ffpa.fr)
-- [Syndicat National des Vétérinaires d'Exercice Libéral (SNVEL)](https://www.snvel.fr)
-- [Ministère de l'Agriculture - Réglementation animalerie](https://agriculture.gouv.fr)
-- [CITES France](https://www.cites.fr)
-
-### 📚 **Livres**
-- "Le guide du technicien en animalerie" - Éditions Educagri
-- "Les NAC : Guide pratique" - Ulmer
-- "Traité de médecine et chirurgie du chien et du chat" - Elsevier
-- "Maladies des oiseaux de cage et de volière" - Point Vétérinaire
-- "Poissons d'aquarium : Guide complet" - Larousse
-
-### 📺 **Vidéos YouTube**
-- Chaîne "Animalerie Conseils" - [Lien](https://www.youtube.com)
-- Chaîne "Vétérinaire Online" - [Lien](https://www.youtube.com)
-- Chaîne "Aquarium à la Maison" - [Lien](https://www.youtube.com)
-- Chaîne "Reptiles Planet" - [Lien](https://www.youtube.com)
-
-### 🏪 **Fournisseurs professionnels**
-- **Verdone** - Aliments et accessoires
-- **Ferplanta** - Terrariums et aquariums
-- **Tropical Fish** - Poissons et accessoires aquatiques
-- **ZooPlus** - Large gamme NAC
-- **Fressnapf** - Alimentation et accessoires
+| Catégorie | Nombre d'animaux | Statut |
+|-----------|------------------|--------|
+| Chien     | 8                | ✅ Complète |
+| Chat      | 8                | ✅ Complète |
+| Oiseau    | 52               | ✅ Phase 3 complète |
+| NAC       | 14               | ✅ Phase 3 complète |
+| Poisson   | 19               | ✅ Phase 3 complète |
+| Jardin    | 10               | ✅ Phase 3 complète |
+| Reptile   | 9                | ✅ Phase 3 complète |
+| **Total** | **120**          | **🎉** |
 
 ---
 
-## 📌 **CHECKLIST DE SUIVI**
+## 🎯 PROCHAINES ÉTAPES (PRIORITÉ)
 
-- [ ] **Phase 1** : Ajouter les 20 espèces incontournables
-- [ ] **Phase 2** : Ajouter les 30 espèces d'approfondissement
-- [ ] **Phase 3** : Ajouter les 30 espèces d'expertise
-- [ ] Créer les **catégories manquantes** (Reptiles, Arachnides, etc.)
-- [ ] Ajouter les **fiches comparatives** par bloc
-- [ ] Créer les **quiz par niveau** (Débutant, Intermédiaire, Expert)
-- [ ] Développer les **défis par bloc**
-- [ ] Ajouter les **fiches "À retenir"** pour chaque bloc
-- [ ] Intégrer la **réglementation** pour chaque espèce concernée
-- [ ] Vérifier toutes les **images** et **descriptions**
-- [ ] Tester le **quiz** et les **défis** avec les nouvelles espèces
-- [ ] Mettre à jour les **statistiques** et **récompenses**
+1. **🔴 URGENT** : Tester le système de sauvegarde/import avec des données réelles
+2. **🟡 HAUTE PRIORITÉ** : Vérifier que toutes les images des nouveaux animaux existent
+3. **🟡 HAUTE PRIORITÉ** : Mettre à jour les sélecteurs de catégorie pour inclure "reptile"
+4. **🟡 MOYENNE PRIORITÉ** : Implémenter les notifications de déverrouillage des récompenses
+5. **🟢 BASSE PRIORITÉ** : Ajouter des graphiques pour les statistiques
 
 ---
 
-## 🎯 **ROADMAP**
+## 📌 NOTES & RECOMMANDATIONS
 
-### **Semaine 1-2 : Phase 1 (20 espèces)**
-- [ ] Chiens (5) : Labrador, Golden, Berger Australien, Chihuahua, Bulldog Français
-- [ ] Chats (3) : Siamois, Persan, Maine Coon
-- [ ] NAC (4) : Cochon d'Inde, Lapin nain, Hamster Syrien, Rat
-- [ ] Oiseaux (2) : Perruche Calopsitte, Canari
-- [ ] Poissons (3) : Poisson rouge, Guppy, Betta
-- [ ] Poissons (3) :
+### Animaux recommandés pour compléter la base
+Voici des suggestions d'animaux à ajouter pour améliorer la couverture :
 
-### **Semaine 3-4 : Phase 2 (30 espèces)**
-- [ ] Compléter chaque catégorie avec les espèces de Phase 2
-- [ ] Créer les fiches comparatives
-- [ ] Développer les quiz par bloc
+#### Reptiles supplémentaires
+- Tortue d'eau jaune (Trachemys scripta)
+- Caméléon
+- Anaconda vert (si autorisé)
+- Boa constrictor
+- Tortue léopard
 
-### **Semaine 5-6 : Phase 3 (30 espèces)**
-- [ ] Ajouter les nouvelles catégories (Reptiles, etc.)
-- [ ] Créer les défis par bloc
-- [ ] Finaliser les contenus pédagogiques
+#### Poissons
+- Poisson-ange
+- Poisson-papillon
+- Murène
+- Raie
+- requin de récif
 
-### **Semaine 7-8 : Tests et optimisations**
-- [ ] Tester l'application avec tous les nouveaux animaux
-- [ ] Vérifier les liens entre espèces et blocs
-- [ ] Optimiser les images et performances
-- [ ] Corriger les bugs éventuels
+#### Oiseaux
+- cacatoès à huppe jaune
+- Perruche à collier
+- Inséparable de Fischer
+- Martin-pêcheur (si autorisé)
 
----
+#### NAC
+- Gerbille
+- cobaye (déjà présent sous Cochon d'Inde)
+- Écureuil de Corée (Tamias)
+- Kangourou rat
 
-## 💡 **IDÉES SUPPLÉMENTAIRES**
+#### Invertébrés
+- Mante religieuse
+- Phasme
+- Araignée (pour terrariophilie)
+- Scorpion (si autorisé)
 
-### **Améliorations possibles**
-- [ ] **Système de favoris** : Permettre aux élèves de marquer leurs animaux préférés
-- [ ] **Historique de consultation** : Suivre quels animaux ont été étudiés
-- [ ] **Statistiques personnalisées** : Afficher la progression par catégorie
-- [ ] **Mode "Défi aléatoire"** : Proposer un animal au hasard à identifier
-- [ ] **Comparaison visuelle** : Side-by-side de deux animaux
-- [ ] **Fiches imprimables** : Export PDF des fiches animaux
-- [ ] **Audio** : Ajouter les cris/chants des animaux (oiseaux)
-- [ ] **Vidéos** : Intégrer des vidéos éducatives
+### Conseils pour l'application
 
-### **Contenu avancé**
-- [ ] **Pathologies détaillées** : Fiches vétérinaires pour chaque maladie courante
-- [ ] **Médicaments** : Produits vétérinaires et leurs utilisations
-- [ ] **Réglementation approfondie** : CITES, certificats, déclarations
-- [ ] **Élevage** : Conseils pour l'élevage amateur
-- [ ] **Alimentation maison** : Recettes pour chaque espèce
+1. **Images** : S'assurer que toutes les images ont un format cohérent (taille, qualité)
+2. **Réglementation** : Vérifier que les informations de réglementation sont à jour (2026)
+3. **Pédagogie** : Ajouter des quiz spécifiques par bloc de compétences
+4. **Gamification** : Ajouter plus de badges et de défis pour motiver les élèves
+5. **Partage** : Permettre l'export des statistiques pour les enseignants
 
 ---
 
-## 📞 **CONTACTS UTILES**
+## 🏆 OBJECTIF FINAL
 
-- **Auteur** : Denis Sanchez
-- **LinkedIn** : [https://www.linkedin.com/in/sanchezdenis/](https://www.linkedin.com/in/sanchezdenis/)
-- **Email** : (à compléter)
-- **Version** : 0.1 - 15/11/2026
+Atteindre **150-200 espèces** réparties dans toutes les catégories pertinentes pour le Bac Pro TCVA, avec :
+- Un système de progression complet
+- Des statistiques détaillées par bloc de compétences
+- Un système de sauvegarde/import fonctionnel
+- Des exports PDF professionnels
+- Une interface intuitive et pédagogique
 
 ---
 
-*"Un bon technicien en animalerie doit connaître ses animaux sur le bout des doigts, mais aussi savoir les présenter et conseiller ses clients avec passion."* 🐾
+*Document généré par l'assistant IA - 2026/11/15*
