@@ -110,6 +110,11 @@
     display: block;
 }
 
+/* Dark mode for sections */
+.dark-mode .animal-section {
+    background: transparent;
+}
+
 /* --- ANIMAL CATEGORIES --- */
 .animal-category {
     margin-bottom: 2rem;
@@ -469,6 +474,21 @@
     margin-bottom: 1rem;
 }
 
+/* Dark mode for learning mode */
+.dark-mode .learning-mode h3 {
+    color: #81C784;
+}
+
+/* Dark mode for animal categories */
+.dark-mode .animal-category {
+    background: #2d2d2d;
+    border-color: #444;
+}
+
+.dark-mode .animal-category h3 {
+    color: #81C784;
+}
+
 .animal-filters {
     display: flex;
     flex-wrap: wrap;
@@ -482,6 +502,12 @@
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-bottom: 1.5rem;
+}
+
+/* Dark mode for filters */
+.dark-mode .animal-filters,
+.dark-mode .bloc-filters {
+    background: transparent;
 }
 
 .bloc-filter-btn {
@@ -1912,3 +1938,781 @@
     }
 }
 
+/* ============================================
+   QUIZ HISTORY
+   ============================================ */
+
+.quiz-history-container {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.quiz-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.quiz-history-header h3 {
+    color: #4CAF50;
+    margin: 0;
+}
+
+.quiz-history-summary {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.quiz-history-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 1rem;
+    background: #F5F5F5;
+    border-radius: 8px;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.quiz-stat-item {
+    text-align: center;
+    min-width: 100px;
+}
+
+.quiz-stat-number {
+    font-size: 1.8rem;
+    font-weight: bold;
+    display: block;
+}
+
+.quiz-stat-label {
+    font-size: 0.8rem;
+    color: #666;
+    display: block;
+}
+
+.quiz-history-filters {
+    margin-bottom: 1.5rem;
+}
+
+.form-group-inline {
+    display: inline-block;
+    margin-right: 1rem;
+}
+
+.form-group-inline label {
+    margin-right: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group-inline select {
+    padding: 0.5rem;
+    border: 1px solid #CCC;
+    border-radius: 4px;
+    background: white;
+}
+
+.quiz-history-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.quiz-history-card {
+    background: white;
+    border: 2px solid #E0E0E0;
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.quiz-history-card:hover {
+    border-color: #4CAF50;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+}
+
+.quiz-history-card.perfect {
+    border-color: #FFD700;
+    background: #FFF9C4;
+}
+
+.quiz-history-card.perfect:hover {
+    background: #FFF59D;
+}
+
+.quiz-history-header-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.quiz-history-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.quiz-history-category {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.quiz-history-body {
+    margin-top: 1rem;
+}
+
+.quiz-history-score {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.score-display {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2196F3;
+}
+
+.score-percent {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+.quiz-history-progress {
+    height: 8px;
+    background: #EEE;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.quiz-progress-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.perfect-badge {
+    text-align: right;
+    color: #FFD700;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Dark mode for quiz history */
+.dark-mode .quiz-history-container {
+    background: #2d2d2d;
+}
+
+.dark-mode .quiz-history-card {
+    background: #2d2d2d;
+    border-color: #444;
+}
+
+.dark-mode .quiz-history-card.perfect {
+    background: #3a3a3a;
+    border-color: #FFD700;
+}
+
+.dark-mode .quiz-history-header h3 {
+    color: #f0f0f0;
+}
+
+.dark-mode .quiz-history-stats {
+    background: #3a3a3a;
+}
+
+.dark-mode .quiz-stat-number,
+.dark-mode .quiz-stat-label {
+    color: #f0f0f0;
+}
+
+.dark-mode .score-display {
+    color: #64B5F6;
+}
+
+.dark-mode .score-percent {
+    color: #81C784;
+}
+
+.dark-mode .quiz-history-category {
+    color: #b0b0b0;
+}
+
+/* ============================================
+   CUSTOM COMPARISON
+   ============================================ */
+
+.comparison-tabs {
+    display: flex;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #E0E0E0;
+    gap: 0.5rem;
+}
+
+.comparison-tab-btn {
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #666;
+    transition: all 0.3s ease;
+    border-radius: 4px 4px 0 0;
+}
+
+.comparison-tab-btn:hover {
+    background: #F5F5F5;
+    color: #333;
+}
+
+.comparison-tab-btn.active {
+    background: white;
+    color: #4CAF50;
+    border-bottom-color: #4CAF50;
+}
+
+.comparison-tab-content {
+    display: none;
+}
+
+.comparison-tab-content.active {
+    display: block;
+}
+
+.custom-comparison-container {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.custom-comparison-container h3 {
+    color: #4CAF50;
+    margin-bottom: 0.5rem;
+}
+
+.search-animal-for-comparison input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #E0E0E0;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.3s ease;
+}
+
+.search-animal-for-comparison input:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+.custom-comparison-selection {
+    margin-bottom: 1.5rem;
+}
+
+.animal-selection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.animal-selection-category-header {
+    grid-column: 1 / -1;
+    background: #F5F5F5;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.animal-selection-category-header h4 {
+    color: #4CAF50;
+    margin: 0;
+}
+
+.animal-selection-category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.75rem;
+}
+
+.animal-selection-card {
+    background: white;
+    border: 2px solid #E0E0E0;
+    border-radius: 8px;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.animal-selection-card:hover:not(.disabled) {
+    border-color: #4CAF50;
+    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.2);
+}
+
+.animal-selection-card.selected {
+    border-color: #2196F3;
+    background: #E3F2FD;
+}
+
+.animal-selection-card.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.animal-selection-image {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.animal-selection-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.animal-selection-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.animal-selection-name {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.animal-selection-category {
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.selected-animals-preview {
+    background: #F5F5F5;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.selected-animals-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.animal-chip {
+    background: #2196F3;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.remove-chip {
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+
+.custom-comparison-table-container {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.custom-comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.custom-comparison-table th,
+.custom-comparison-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #EEE;
+}
+
+.custom-comparison-table th {
+    background: #F5F5F5;
+    font-weight: 600;
+}
+
+.custom-comparison-table tbody tr:nth-child(even) {
+    background: #FAFAFA;
+}
+
+/* Dark mode for custom comparison */
+.dark-mode .custom-comparison-container {
+    background: #2d2d2d;
+}
+
+.dark-mode .comparison-tab-btn {
+    color: #999;
+    background: #3a3a3a;
+}
+
+.dark-mode .comparison-tab-btn.active {
+    background: #2d2d2d;
+    color: #81C784;
+}
+
+.dark-mode .search-animal-for-comparison input {
+    background: #2d2d2d;
+    border-color: #444;
+    color: #f0f0f0;
+}
+
+.dark-mode .animal-selection-card {
+    background: #2d2d2d;
+    border-color: #444;
+}
+
+.dark-mode .animal-selection-card.selected {
+    background: #1a237e;
+    border-color: #303F9F;
+}
+
+.dark-mode .custom-comparison-table {
+    background: #2d2d2d;
+}
+
+.dark-mode .custom-comparison-table th {
+    background: #3a3a3a;
+    color: #f0f0f0;
+}
+
+.dark-mode .custom-comparison-table td {
+    border-bottom-color: #444;
+    color: #f0f0f0;
+}
+
+.dark-mode .animal-chip {
+    background: #303F9F;
+}
+
+.remove-chip:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.dark-mode .remove-chip:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================
+   DARK MODE - STYLES GLOBAUX
+   ============================================ */
+
+/* Ensure dark mode is applied to all elements */
+.dark-mode {
+    --bg-primary: #2d2d2d;
+    --bg-secondary: #3a3a3a;
+    --text-primary: #f0f0f0;
+    --text-secondary: #b0b0b0;
+    --border-color: #444;
+    --accent-color: #4CAF50;
+}
+
+/* Override hard-coded white backgrounds */
+.dark-mode * {
+    background: inherit;
+}
+
+.dark-mode body {
+    background: #1a1a1a !important;
+    color: #f0f0f0 !important;
+}
+
+/* ============================================
+   DARK MODE - COMPLÉMENTS POUR TOUS LES ÉLÉMENTS
+   ============================================ */
+
+/* Form elements in dark mode */
+.dark-mode input[type="text"],
+.dark-mode input[type="number"] {
+    background: #2d2d2d;
+    border-color: #444;
+    color: #f0f0f0;
+}
+
+.dark-mode select {
+    background: #2d2d2d;
+    border-color: #444;
+    color: #f0f0f0;
+}
+
+/* Buttons in dark mode */
+.dark-mode .btn {
+    background: #4CAF50;
+    color: white;
+    border-color: #4CAF50;
+}
+
+.dark-mode .btn:hover {
+    background: #45a049;
+    border-color: #45a049;
+}
+
+.dark-mode .btn-secondary {
+    background: #607D8B;
+    color: white;
+    border-color: #607D8B;
+}
+
+.dark-mode .btn-secondary:hover {
+    background: #546E7A;
+    border-color: #546E7A;
+}
+
+.dark-mode .btn:disabled {
+    background: #555;
+    border-color: #555;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* Table styles in dark mode */
+.dark-mode table {
+    background: #2d2d2d;
+}
+
+.dark-mode th,
+.dark-mode .comparison-table th {
+    background: #3a3a3a;
+    color: #f0f0f0;
+}
+
+.dark-mode td,
+.dark-mode .comparison-table td {
+    border-bottom-color: #444;
+    color: #f0f0f0;
+}
+
+.dark-mode tr:nth-child(even) td,
+.dark-mode .comparison-table tbody tr:nth-child(even) td {
+    background: #3a3a3a;
+}
+
+.dark-mode tr:hover td,
+.dark-mode .comparison-table tbody tr:hover td {
+    background: #444;
+}
+
+/* Dashboard section in dark mode */
+.dark-mode .dashboard-section {
+    background: #2d2d2d;
+}
+
+.dark-mode .dashboard-card {
+    background: #2d2d2d;
+    border-color: #444;
+}
+
+.dark-mode .dashboard-card h4 {
+    color: #81C784;
+}
+
+.dark-mode .dashboard-header h3 {
+    color: #f0f0f0;
+}
+
+/* Animal cards in dark mode */
+.dark-mode .animal-card {
+    background: #2d2d2d;
+    border-color: #444;
+    color: #f0f0f0;
+}
+
+.dark-mode .animal-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Animal category in dark mode */
+.dark-mode .animal-category {
+    background: #2d2d2d;
+    border-color: #444;
+}
+
+.dark-mode .animal-category h3 {
+    color: #81C784;
+}
+
+/* Filter buttons in dark mode */
+.dark-mode .animal-filter-btn,
+.dark-mode .bloc-filter-btn {
+    background: #3a3a3a;
+    border-color: #444;
+    color: #b0b0b0;
+}
+
+.dark-mode .animal-filter-btn:hover,
+.dark-mode .bloc-filter-btn:hover {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: white;
+}
+
+.dark-mode .animal-filter-btn.active,
+.dark-mode .bloc-filter-btn.active {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: white;
+}
+
+/* Search input in dark mode */
+.dark-mode .search-animals input {
+    background: #2d2d2d;
+    border-color: #444;
+    color: #f0f0f0;
+}
+
+/* Stats in dark mode */
+.dark-mode .animal-stats {
+    background: #2d2d2d;
+}
+
+.dark-mode .stat-item {
+    background: #3a3a3a;
+}
+
+.dark-mode .stat-number {
+    color: #81C784;
+}
+
+.dark-mode .stat-label {
+    color: #b0b0b0;
+}
+
+/* Quiz section in dark mode */
+.dark-mode .animal-quiz-container,
+.dark-mode .animal-quiz-setup {
+    background: #2d2d2d;
+}
+
+.dark-mode .form-group label {
+    color: #b0b0b0;
+}
+
+.dark-mode .animal-option {
+    background: #2d2d2d;
+    border-color: #444;
+    color: #f0f0f0;
+}
+
+.dark-mode .animal-option:hover:not(.disabled) {
+    border-color: #4CAF50;
+    background: #3a3a3a;
+}
+
+.dark-mode .animal-option.correct {
+    background: #2E7D32;
+    border-color: #2E7D32;
+}
+
+.dark-mode .animal-option.incorrect {
+    background: #C62828;
+    border-color: #C62828;
+}
+
+.dark-mode .animal-option.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Quiz feedback in dark mode */
+.dark-mode .animal-quiz-feedback {
+    background: #2d2d2d;
+    color: #f0f0f0;
+}
+
+.dark-mode .animal-quiz-feedback.correct {
+    border-left-color: #4CAF50;
+}
+
+.dark-mode .animal-quiz-feedback.incorrect {
+    border-left-color: #F44336;
+}
+
+/* Progress bar in dark mode */
+.dark-mode .progress-bar-container {
+    background: #3a3a3a;
+}
+
+/* Modal in dark mode */
+.dark-mode .animal-modal-content {
+    background: #2d2d2d;
+    color: #f0f0f0;
+}
+
+/* Animal details in dark mode */
+.dark-mode .animal-detail-item {
+    border-bottom-color: #444;
+}
+
+.dark-mode .animal-detail-label {
+    color: #b0b0b0;
+}
+
+.dark-mode .animal-detail-value {
+    color: #f0f0f0;
+}
+
+/* Notification in dark mode */
+.dark-mode .notification {
+    background: #2d2d2d;
+    border-color: #4CAF50;
+    color: #f0f0f0;
+}
+
+/* Chart.js in dark mode */
+.dark-mode .category-chart-container,
+.dark-mode .bloc-chart-container {
+    background: #2d2d2d;
+    border-color: #444;
+}
+
+.dark-mode canvas {
+    filter: brightness(0.8) contrast(1.2);
+}
+
+/* Fix for white text on light background in charts */
+.dark-mode #categoryChart,
+.dark-mode #blocChart {
+    background: transparent;
+}

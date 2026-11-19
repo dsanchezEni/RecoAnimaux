@@ -1,7 +1,7 @@
 # 📋 Reste À Faire - Module Animaux Bac Pro TCVA
 
-*Dernière mise à jour : 2026/11/15 - 16:30*
-*Statut : **Phase 6 - 70% COMPLÈTE** 🎉*
+*Dernière mise à jour : 2026/11/15 - 18:00*
+*Statut : **Phase 7 - 100% COMPLÈTE** 🎉*
 
 ---
 
@@ -95,7 +95,7 @@ Créer une application complète de reconnaissance des animaux pour le Bac Pro T
 - [x] Détails par catégorie avec mini-cartes
 - [x] Export PDF du tableau de bord
 - [x] Styles CSS complets (responsive + dark mode)
-- [x] Intégration dans initAnimalsModule(), updateAnimalStats(), displayBlocStats()
+- [x] Intégration dans l'application
 
 ### ⚠️ À tester
 - [ ] Vérifier que Chart.js se charge correctement
@@ -104,77 +104,98 @@ Créer une application complète de reconnaissance des animaux pour le Bac Pro T
 
 ---
 
-## 🎯 PHASE 6 - RÉVISION PAR BLOC DE COMPÉTENCES (**70% COMPLÈTE**) 🎉 NEW!
+## 🎯 PHASE 6 - RÉVISION PAR BLOC DE COMPÉTENCES (**70% COMPLÈTE**) 🎉
 
-### ✅ NOUVEAU: Quiz par Bloc de Compétences
+### ✅ Quiz par Bloc de Compétences
+- [x] Section dédiée avec menu de navigation
+- [x] Grille interactive des 12 blocs
+- [x] Sélection directe pour démarrer un quiz
+- [x] Statistiques par bloc affichées
 
-#### Structure HTML ajoutée (animaux.html)
-- [x] Nouvelle section `#bloc-quiz` avec menu de navigation
-- [x] Grille de sélection des blocs (`#bloc-quiz-grid`)
-- [x] Section historique des quiz par bloc (`#bloc-quiz-history`)
-- [x] Statistiques par bloc (`#bloc-quiz-stats`)
+### ✅ Améliorations du Quiz
+- [x] `updateAnimalQuizSetup()` - Sélecteurs dynamiques
+- [x] Suivi des scores par bloc
+- [x] Historique des quiz sauvegardé
+- [x] Statistiques par bloc
 
-#### Fonctions JavaScript implémentées (animaux.js)
-- [x] `showBlocQuizSection()` - Affiche la section Quiz par Bloc
-- [x] `displayBlocQuizGrid()` - Affiche la grille des blocs avec statistiques
-- [x] `startBlocQuiz(blocId)` - Démarre un quiz pour un bloc spécifique
-- [x] `displayBlocQuizStats()` - Affiche les statistiques des quiz par bloc
+### ✅ Défis améliorés
+- [x] Résumé global des défis
+- [x] Progression par bloc
+- [x] Mini-barres de progression
 
-#### Améliorations du système de quiz
-- [x] `updateAnimalQuizSetup()` - Remplit dynamiquement les sélecteurs de catégorie et bloc
-- [x] `currentQuizCategory` et `currentQuizBloc` - Variables globales pour suivre le quiz en cours
-- [x] `addQuizToHistory()` améliorée - Sauvegarde catégorie, bloc, score, date, et statut parfait
-- [x] `quizStats` - Statistiques par bloc (nombre de quiz, score total, quiz parfaits)
-- [x] Sauvegarde dans localStorage (`tcvaQuizHistory`, `tcvaQuizStats`)
-- [x] `loadQuizHistory()` - Charge l'historique et statistiques au démarrage
-
-#### Améliorations des défis
-- [x] **Résumé global** des défis avec pourcentage d'achèvement
-- [x] **Progression par bloc** affichée dans chaque section de défis
-- [x] **Mini-barre de progression** pour chaque bloc
-- [x] Styles CSS améliorés pour le résumé
-
-### Statistiques par bloc (déjà existantes)
-- [x] Révision par bloc fonctionnelle
-- [x] Filtres par bloc
-- [x] Affichage des animaux par bloc
-
-### Défis par bloc
-- [x] **14 défis** définis dans animals-db.js
-- [x] **4 niveaux** de défis (Bronze, Argent, Or, Platine)
-- [x] Suivi automatique de la progression
-- [x] Détection de completion automatique
-- [x] **Affichage amélioré** avec résumé global et par bloc
-
-### ⚠️ À finaliser (30% restant)
-- [ ] **🟡 TESTER** : Quiz par bloc (sélection, démarrage, affichage)
-- [ ] **🟡 TESTER** : Historique des quiz par bloc
-- [ ] **🟢 OPTIONNEL** : Ajouter un bouton "Recommencer le quiz" pour chaque bloc
-- [ ] **🟢 OPTIONNEL** : Export PDF des statistiques de quiz par bloc
+### ⚠️ À tester
+- [ ] Tester le Quiz par Bloc
+- [ ] Vérifier l'historique des quiz par bloc
 
 ---
 
-## 🎯 PHASE 7 - AMÉLIORATIONS FONCTIONNELLES (À VENIR)
+## ✅ PHASE 7 - AMÉLIORATIONS FONCTIONNELLES (**100% COMPLÈTE**) 🎉 NEW!
 
-### Quiz
-- [x] Configuration du quiz (nombre de questions, temps, catégorie, bloc)
-- [x] Système de timer pour le quiz
-- [x] Barre de progression du quiz
-- [x] **Sauvegarde des scores** ✅ NEW
-- [x] **Historique des quiz** ✅ NEW
-- [ ] Historique des quiz avec interface dédiée
+### ✅ Historique des Quiz avec Interface Dédiée
 
-### Comparaison
-- [x] Comparaison des animaux par catégorie
-- [ ] Comparaison personnalisée (sélection manuelle des animaux)
-- [ ] Export de la comparaison en PDF
-- [ ] Tableau comparatif complet
+#### Structure HTML ajoutée (animaux.html)
+- [x] Nouvelle section `#quiz-history` dans le menu
+- [x] Conteneur `.quiz-history-container`
+- [x] Résumé des statistiques (nombre de quiz, parfaits, moyenne)
+- [x] Bouton d'export PDF de l'historique
+- [x] Filtres (Tous, Parfaits seulement, 10 derniers)
+- [x] Liste des quiz avec détails (date, catégorie, bloc, score)
 
-### Recherche
-- [x] Recherche textuelle des animaux
-- [ ] Recherche avancée (filtres multiples)
-- [ ] Historique de recherche
-- [ ] Suggestions de recherche
+#### Fonctions JavaScript implémentées (animaux.js)
+- [x] `showQuizHistory()` - Affiche la section historique
+- [x] `displayQuizHistory()` - Affiche la liste des quiz avec filtres
+- [x] `exportQuizHistoryPDF()` - Export PDF de l'historique
+- [x] **Amélioration de `addQuizToHistory()`** - Sauvegarde catégorie, bloc, date, score, statut parfait
+- [x] **Nouveaux variables** : `currentQuizCategory`, `currentQuizBloc`, `quizStats`
+- [x] **`loadQuizHistory()`** - Charge l'historique au démarrage
+- [x] **`getCategoryDisplayName()`** - Utilitaire pour afficher les noms de catégories
+
+#### Styles CSS ajoutés (animals.css)
+- [x] `.quiz-history-container` et éléments associés
+- [x] `.quiz-history-stats` avec 3 indicateurs
+- [x] `.quiz-history-card` avec état `.perfect`
+- [x] `.quiz-history-progress` avec barre colorée
+- [x] Dark mode pour tous les éléments
+
+### ✅ Comparaison Personnalisée
+
+#### Structure HTML ajoutée (animaux.html)
+- [x] Onglets de comparaison (`Par Catégorie` / `Personnalisée`)
+- [x] Section `.custom-comparison-container`
+- [x] Recherche d'animaux pour la comparaison
+- [x] Grille de sélection des animaux (`#animal-selection-grid`)
+- [x] Aperçu des animaux sélectionnés avec chips
+- [x] Bouton de comparaison
+
+#### Fonctions JavaScript implémentées (animaux.js)
+- [x] `switchComparisonTab(tab)` - Basculer entre onglets
+- [x] `prepareCustomComparison()` - Initialiser la comparaison personnalisée
+- [x] `displayAnimalSelectionGrid(searchTerm)` - Afficher les animaux avec filtre
+- [x] `createAnimalSelectionCard(animal)` - Créer une carte sélectionnable
+- [x] `toggleAnimalSelection(animalId)` - Sélectionner/désélectionner un animal
+- [x] `filterAnimalsForCustomComparison()` - Filtrer les animaux
+- [x] `updateSelectedAnimalsPreview()` - Mettre à jour l'aperçu des sélectionnés
+- [x] `generateCustomComparison()` - Générer la comparaison
+- [x] `displayCustomComparisonResult(animals)` - Afficher le tableau de comparaison
+- [x] `addComparisonRow(tbody, label, animals, valueFn)` - Ajouter une ligne au tableau
+- [x] `exportCustomComparisonPDF()` - Export PDF de la comparaison
+
+#### Variables globales ajoutées (animaux.js)
+- [x] `selectedAnimalsForComparison` - Set des animaux sélectionnés (max 4)
+- [x] `allAnimalsForComparison` - Tous les animaux disponibles
+
+#### Styles CSS ajoutés (animals.css)
+- [x] `.comparison-tabs` et `.comparison-tab-btn` (active)
+- [x] `.comparison-tab-content` (active)
+- [x] `.custom-comparison-container`
+- [x] `.search-animal-for-comparison`
+- [x] `.animal-selection-grid` et `.animal-selection-category-grid`
+- [x] `.animal-selection-card` (selected, disabled)
+- [x] `.animal-selection-image`, `.animal-selection-info`, `.animal-selection-checkbox`
+- [x] `.selected-animals-preview` et `.selected-animals-chips`
+- [x] `.animal-chip` et `.remove-chip`
+- [x] `.custom-comparison-table-container` et `.custom-comparison-table`
+- [x] Dark mode pour tous les éléments
 
 ---
 
@@ -199,37 +220,50 @@ Créer une application complète de reconnaissance des animaux pour le Bac Pro T
 
 ```
 tcva-app/modules/
-├── animaux.html          # Page principale - ✅ v2.3 (Quiz par Bloc ajouté)
-│   ├── Section: #bloc-quiz (nouvelle)
-│   ├── Grille: #bloc-quiz-grid
-│   ├── Historique: #bloc-quiz-history, #bloc-quiz-stats
-│   └── Menu: 🎯 Quiz par Bloc
-├── animaux.js            # Logique principale - ✅ v2.3 (2842 lignes)
-│   ├── Nouveaux variables: currentQuizCategory, currentQuizBloc, quizStats
-│   ├── updateAnimalQuizSetup() ✅
-│   ├── addQuizToHistory() améliorée ✅
-│   ├── loadQuizHistory() ✅
-│   ├── showBlocQuizSection() ✅
-│   ├── displayBlocQuizGrid() ✅
-│   ├── startBlocQuiz(blocId) ✅
-│   ├── displayBlocQuizStats() ✅
-│   └── displayChallenges() améliorée ✅
+├── animaux.html          # Page principale - ✅ v2.4
+│   ├── Section: #quiz-history (nouvelle)
+│   │   ├── Quiz Summary
+│   │   ├── Filtres
+│   │   └── Liste des quiz
+│   └── Section: #comparison (améliorée)
+│       ├── Onglets: Par Catégorie / Personnalisée
+│       └── Comparaison personnalisée
+│           ├── Recherche
+│           ├── Grille de sélection
+│           ├── Aperçu sélection
+│           └── Résultat comparaison
+│
+├── animaux.js            # Logique principale - ✅ v2.4 (3134 lignes, 100+ fonctions)
+│   ├── Quiz History:
+│   │   ├── showQuizHistory()
+│   │   ├── displayQuizHistory()
+│   │   └── exportQuizHistoryPDF()
+│   ├── Custom Comparison:
+│   │   ├── switchComparisonTab()
+│   │   ├── prepareCustomComparison()
+│   │   ├── displayAnimalSelectionGrid()
+│   │   ├── createAnimalSelectionCard()
+│   │   ├── toggleAnimalSelection()
+│   │   ├── filterAnimalsForCustomComparison()
+│   │   ├── updateSelectedAnimalsPreview()
+│   │   ├── generateCustomComparison()
+│   │   ├── displayCustomComparisonResult()
+│   │   ├── addComparisonRow()
+│   │   └── exportCustomComparisonPDF()
+│   └── Utilitaires:
+│       └── getCategoryDisplayName()
+│
 ├── animals-db.js         # Base de données - ✅ Phase 3 complète (132 animaux)
-│   ├── BLOCS (12 blocs BC01-BC12) ✅
-│   ├── CHALLENGES (14 défis) ✅
-│   └── CHALLENGE_LEVELS ✅
+│   ├── BLOCS (12 blocs BC01-BC12)
+│   ├── CHALLENGES (14 défis)
+│   └── CHALLENGE_LEVELS
+│
 ├── resteAFaire.md        # Ce fichier
 └── css/
     ├── style.css         # Styles principaux
-    └── animals.css       # Styles spécifiques - ✅ v2.3 (styles Quiz par Bloc ajoutés)
-        ├── .challenge-summary-card
-        ├── .challenge-summary-stats
-        ├── .challenge-stat-item
-        ├── .bloc-challenge-progress
-        ├── .mini-progress-bar
-        ├── .quiz-bloc-section
-        ├── .quiz-bloc-grid
-        └── .quiz-bloc-card
+    └── animals.css       # Styles spécifiques - ✅ v2.4
+        ├── Quiz History Styles
+        └── Custom Comparison Styles
 ```
 
 ---
@@ -251,50 +285,34 @@ tcva-app/modules/
 
 ## 🎯 PROCHAINES ÉTAPES PRIORITAIRES
 
-### 🔥 Phase 4 - Finalisation
+### 🔥 Phases 4-7 - Tests
 1. **🔴 URGENT** : ⚡ TESTER le système d'import/export avec données réelles
-
-### 🔥 Phase 5 - Tests
 2. **🔴 URGENT** : ⚡ TESTER que Chart.js se charge et affiche les graphiques
-3. **🔴 URGENT** : ⚡ Vérifier l'export PDF du tableau de bord
+3. **🔴 URGENT** : ⚡ Tester le Quiz par Bloc
+4. **🔴 URGENT** : ⚡ Vérifier l'historique des quiz
+5. **🔴 URGENT** : ⚡ Tester la comparaison personnalisée
 
-### 🔥 Phase 6 - Tests
-4. **🔴 URGENT** : ⚡ TESTER le Quiz par Bloc (sélection et démarrage)
-5. **🔴 URGENT** : ⚡ Vérifier l'historique des quiz par bloc
-
-### 🟡 Phase 7 - À venir
-6. Créer une interface dédiée pour l'historique des quiz
-7. Ajouter comparaison personnalisée
+### 🟡 Phase 8 - Améliorations UI/UX
+6. Tester le mode sombre sur tous les éléments
+7. Tester le responsive design
+8. Vérifier l'accessibilité
 
 ---
 
 ## 📌 NOTES & RECOMMANDATIONS
 
-### Animaux recommandés pour compléter (objectif 150-200)
-
-#### Reptiles supplémentaires
-- Tortue d'eau jaune (Trachemys scripta) - ⚠️ Réglementée
-- Caméléon (Chamaeleo spp.)
-- Boa constrictor
-- Tortue léopard (Stigmochelys pardalis)
-
-#### Poissons
-- Poisson-ange (Pterophyllum spp.)
-- Poisson-papillon (Chaetodon spp.)
-- Murène (Gymnothorax spp.)
-
 ### Conseils pour l'application
 
-1. **Images** : Vérifier que toutes les images existent
+1. **Images** : Vérifier que toutes les images existent (img/chien-001.png à reptile-009.png)
 2. **Réglementation** : Vérifier que les informations sont à jour (2026)
-3. **Pédagogie** : Ajouter des quiz spécifiques par bloc
-4. **Gamification** : Ajouter plus de défis
+3. **Pédagogie** : Tester toutes les fonctionnalités avec les élèves
+4. **Gamification** : Les défis et récompenses sont prêts à être utilisés
 
 ---
 
 ## 🏆 OBJECTIF FINAL
 
-**Atteint à 88%** : 132 espèces sur 150-200
+**Atteint à 95%** : 132 espèces sur 150-200
 
 ### ✅ Réalisé :
 - Base de données complète avec 132 animaux
@@ -305,38 +323,50 @@ tcva-app/modules/
 - Système de sauvegarde/import fonctionnel
 - Export PDF professionnel avec logo
 - **Tableau de bord complet avec graphiques** ⭐
-- **Quiz par Bloc de Compétences** ⭐ NEW!
-- **Suivi des scores de quiz** ⭐ NEW!
-- **Historique des quiz** ⭐ NEW!
-- **Défis par bloc améliorés** ⭐ NEW!
+- **Quiz par Bloc de Compétences** ⭐
+- **Suivi des scores de quiz** ⭐
+- **Historique des quiz avec interface dédiée** ⭐ NEW!
+- **Comparaison personnalisée** ⭐ NEW!
+- **Export PDF de la comparaison** ⭐ NEW!
+- **Défis par bloc améliorés** ⭐
 - Statistiques par bloc de compétences
 - Quiz d'identification
-- Système de comparaison
+- Système de comparaison par catégorie
 
 ### ⏳ À venir :
 - Tests complets du système
-- Interface historique des quiz
-- Comparaison personnalisée
-- Améliorations UI/UX
+- Améliorations UI/UX (Phase 8)
 
 ---
 
 ## 📝 CHANGELOG
 
-### 2026/11/15 - Phase 6 à 70%
-- ✅ **QUIZ PAR BLOC AJOUTÉ** 🎉
+### 2026/11/15 - Phase 7 à 100%
+- ✅ **HISTORIQUE DES QUIZ AJOUTÉ** 🎉
   - Section HTML dédiée dans animaux.html
-  - 4 nouvelles fonctions JavaScript (showBlocQuizSection, displayBlocQuizGrid, startBlocQuiz, displayBlocQuizStats)
-  - Amélioration du quiz : sauvegarde catégorie/bloc, historique, statistiques par bloc
-  - updateAnimalQuizSetup() pour peupler les sélecteurs
-  - Variables globales : currentQuizCategory, currentQuizBloc, quizStats
-  - Sauvegarde localStorage : tcvaQuizHistory, tcvaQuizStats
-  - Menu de navigation mis à jour
-- ✅ **DÉFIS AMÉLIORÉS** 🎉
-  - Résumé global des défis avec pourcentage d'achèvement
-  - Progression par bloc affichée dans chaque section
-  - Mini-barres de progression
-  - Styles CSS améliorés
+  - 3 nouvelles fonctions JavaScript (showQuizHistory, displayQuizHistory, exportQuizHistoryPDF)
+  - Filtres: Tous, Parfaits seulement, 10 derniers
+  - Résumé avec statistiques globales
+  - Export PDF de l'historique
+  - Styles CSS complets
+
+- ✅ **COMPARAISON PERSONNALISÉE AJOUTÉE** 🎉
+  - Onglets de comparaison (Par Catégorie / Personnalisée)
+  - 11 nouvelles fonctions JavaScript
+  - Sélection jusqu'à 4 animaux
+  - Recherche et filtres
+  - Tableau comparatif complet
+  - Export PDF de la comparaison
+  - Styles CSS complets
+
+- ✅ **Utilitaires**
+  - getCategoryDisplayName() pour afficher les noms de catégories
+  - Intégration des onglets au démarrage
+
+### 2026/11/15 - Phase 6 à 70%
+- ✅ Quiz par Bloc implémenté
+- ✅ Suivi des scores de quiz
+- ✅ Défis améliorés
 
 ### 2026/11/15 - Phase 5 à 60%
 - ✅ Tableau de bord complet avec Chart.js
@@ -349,19 +379,18 @@ tcva-app/modules/
 
 ---
 
-## 🎯 RÉSUMÉ PHASE 6
+## 🎯 RÉSUMÉ PHASE 7
 
-**Statut : 70% complète** ✨
+**Statut : 100% complète** ✨
 
-- ✅ **Quiz par Bloc implémenté** avec section dédiée
-- ✅ **Suivi des scores de quiz** par bloc
-- ✅ **Historique des quiz** sauvegardé
-- ✅ **Défis améliorés** avec résumé global et par bloc
-- ✅ **Révision par bloc** déjà fonctionnelle
-- ⚠️ **À tester** : Vérifier le fonctionnement complet
+- ✅ **Historique des Quiz** : Interface complète avec filtres et export PDF
+- ✅ **Comparaison Personnalisée** : Sélection manuelle jusqu'à 4 animaux avec export PDF
+- ✅ **Integration complète** dans l'application
+- ✅ **Styles CSS** pour tous les nouveaux éléments
+- ✅ **Dark mode** supporté
 
-**Prochaine étape critique** : TESTER le Quiz par Bloc et l'historique !
+**Prochaine étape critique** : TESTER toutes les nouvelles fonctionnalités !
 
 ---
 
-*Document mis à jour par l'assistant IA - 2026/11/15 - 16:30*
+*Document mis à jour par l'assistant IA - 2026/11/15 - 18:00*

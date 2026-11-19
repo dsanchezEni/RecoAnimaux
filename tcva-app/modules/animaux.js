@@ -17,6 +17,8 @@ let timeLeftAnimal = 0;
 let currentQuizCategory = 'all';
 let currentQuizBloc = 'all';
 let quizStats = {};
+let selectedAnimalsForComparison = new Set();
+let allAnimalsForComparison = [];
 let viewedAnimals = new Set();
 let favoriteAnimals = new Set();
 let viewedAnimalsByBloc = {};
@@ -52,6 +54,13 @@ function initAnimalsModule() {
     displayAnimalCategories();
     displayAnimalGroups();
     displayComparisonCategories();
+    
+    // Initialiser les onglets de comparaison
+    if (!document.querySelector('.comparison-tab-btn.active')) {
+        document.querySelector('.comparison-tab-btn')?.classList.add('active');
+        document.querySelector('.comparison-tab-content')?.classList.add('active');
+    }
+    
     updateAnimalStats();
     displayBlocStats();
     initDashboard();
@@ -1329,6 +1338,469 @@ function startBlocQuiz(blocId) {
     startAnimalQuiz();
 }
 
+// Afficher l'historique des quiz
+function showQuizHistory() {
+    showAnimalSection('quiz-history');
+    displayQuizHistory();
+}
+
+// Afficher la liste des quiz de l'historique
+function displayQuizHistory() {
+    const container = document.getElementById('quiz-history-list');
+    const summaryContainer = document.getElementById('quiz-history-summary');
+    const filter = document.getElementById('quiz-history-filter')?.value || 'all';
+    
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    // Filtrer l'historique
+    let filteredHistory = [...quizHistory];
+    
+    switch (filter) {
+        case 'perfect':
+            filteredHistory = filteredHistory.filter(q => q.isPerfect);
+            break;
+        case 'recent':
+            filteredHistory = filteredHistory.slice(-10);
+            break;
+    }
+    
+    // Calculer les statistiques pour le résumé
+    const totalQuiz = filteredHistory.length;
+    const perfectQuiz = filteredHistory.filter(q => q.isPerfect).length;
+    const avgScore = totalQuiz > 0 ? 
+        Math.round(filteredHistory.reduce((sum, q) => sum + q.percent, 0) / totalQuiz) : 0;
+    
+    // Afficher le résumé
+    if (summaryContainer) {
+        summaryContainer.innerHTML = `
+            <div class="quiz-history-stats">
+                <div class="quiz-stat-item">
+                    <div class="quiz-stat-number">${totalQuiz}</div>
+                    <div class="quiz-stat-label">Quiz totaux</div>
+                </div>
+                <div class="quiz-stat-item">
+                    <div class="quiz-stat-number">${perfectQuiz}</div>
+                    <div class="quiz-stat-label">Parfaits ⭐</div>
+                </div>
+                <div class="quiz-stat-item">
+                    <div class="quiz-stat-number">${avgScore}%</div>
+                    <div class="quiz-stat-label">Moyenne</div>
+                </div>
+            </div>
+        `;
+    }
+    
+    if (filteredHistory.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: #666; padding: 2rem;">Aucun quiz trouvé. Passez un quiz pour commencer !</p>';
+        return;
+    }
+    
+    // Trier par date (plus récent en premier)
+    filteredHistory.sort((a, b) => new Date(b.date) - new Date(a.date));
+    
+    // Afficher chaque quiz
+    filteredHistory.forEach((quiz, index) => {
+        const quizCard = document.createElement('div');
+        quizCard.className = `quiz-history-card ${quiz.isPerfect ? 'perfect' : ''}`;
+        
+        const date = new Date(quiz.date);
+        const dateStr = date.toLocaleDateString('fr-FR') + ' ' + date.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+        
+        quizCard.innerHTML = `
+            <div class="quiz-history-header-card">
+                <div class="quiz-history-info">
+                    <strong>Quiz #${totalQuiz - index}</strong>
+                    <span style="color: #666; margin-left: 1rem;">${dateStr}</span>
+                </div>
+                <div class="quiz-history-category">
+                    ${quiz.category !== 'all' ? getCategoryDisplayName(quiz.category) + ' ' : ''}
+                    ${quiz.bloc !== 'all' ? BLOCS.find(b => b.id === quiz.bloc)?.icon + ' ' + BLOCS.find(b => b.id === quiz.bloc)?.name : 'Tous les blocs'}
+                </div>
+            </div>
+            <div class="quiz-history-body">
+                <div class="quiz-history-score">
+                    <div class="score-display">${quiz.score}/${quiz.total}</div>
+                    <div class="score-percent">${quiz.percent}%</div>
+                </div>
+                <div class="quiz-history-progress">
+                    <div class="quiz-progress-bar" style="width: ${quiz.percent}%; background: ${quiz.percent >= 80 ? '#4CAF50' : quiz.percent >= 60 ? '#FFD700' : quiz.percent >= 40 ? '#FF9800' : '#F44336'};"></div>
+                </div>
+                ${quiz.isPerfect ? '<div class="perfect-badge">⭐ Score Parfait !</div>' : ''}
+            </div>
+        `;
+        
+        container.appendChild(quizCard);
+    });
+}
+
+// ============================================
+// COMPARAISON PERSONNALISÉE
+// ============================================
+
+// Basculer entre les onglets de comparaison
+function switchComparisonTab(tab) {
+    document.querySelectorAll('.comparison-tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+    
+    document.querySelectorAll('.comparison-tab-content').forEach(content => {
+        content.classList.remove('active');
+    });
+    document.getElementById(`comparison-${tab}-tab`).classList.add('active');
+    
+    if (tab === 'custom') {
+        prepareCustomComparison();
+    }
+}
+
+// Préparer la comparaison personnalisée
+function prepareCustomComparison() {
+    selectedAnimalsForComparison.clear();
+    
+    allAnimalsForComparison = [];
+    Object.values(window.ANIMALS_DB).forEach(categoryAnimals => {
+        allAnimalsForComparison.push(...categoryAnimals);
+    });
+    
+    displayAnimalSelectionGrid();
+    updateSelectedAnimalsPreview();
+}
+
+// Afficher la grille de sélection des animaux
+function displayAnimalSelectionGrid(searchTerm = '') {
+    const container = document.getElementById('animal-selection-grid');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    let filteredAnimals = [...allAnimalsForComparison];
+    if (searchTerm) {
+        const term = searchTerm.toLowerCase();
+        filteredAnimals = filteredAnimals.filter(animal => 
+            animal.name.toLowerCase().includes(term) ||
+            animal.scientific.toLowerCase().includes(term) ||
+            animal.id.toLowerCase().includes(term)
+        );
+    }
+    
+    const categories = {};
+    filteredAnimals.forEach(animal => {
+        if (!categories[animal.category]) {
+            categories[animal.category] = [];
+        }
+        categories[animal.category].push(animal);
+    });
+    
+    Object.entries(categories).forEach(([category, animals]) => {
+        const categoryHeader = document.createElement('div');
+        categoryHeader.className = 'animal-selection-category-header';
+        categoryHeader.innerHTML = `<h4>${getCategoryDisplayName(category)}</h4>`;
+        container.appendChild(categoryHeader);
+        
+        const categoryGrid = document.createElement('div');
+        categoryGrid.className = 'animal-selection-category-grid';
+        
+        animals.forEach(animal => {
+            const card = createAnimalSelectionCard(animal);
+            categoryGrid.appendChild(card);
+        });
+        
+        container.appendChild(categoryGrid);
+    });
+    
+    if (filteredAnimals.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: #666; padding: 2rem;">Aucun animal trouvé.</p>';
+    }
+}
+
+// Créer une carte de sélection d'animal
+function createAnimalSelectionCard(animal) {
+    const card = document.createElement('div');
+    card.className = 'animal-selection-card';
+    card.id = `selection-${animal.id}`;
+    
+    const isSelected = selectedAnimalsForComparison.has(animal.id);
+    const isDisabled = selectedAnimalsForComparison.size >= 4 && !isSelected;
+    
+    card.innerHTML = `
+        <div class="animal-selection-image">
+            <img src="${animal.image || 'https://via.placeholder.com/100x100'}" 
+                 alt="${animal.name}" 
+                 loading="lazy"
+                 decoding="async">
+        </div>
+        <div class="animal-selection-info">
+            <div class="animal-selection-name">${animal.icon} ${animal.name}</div>
+            <div class="animal-selection-category">${getCategoryDisplayName(animal.category)}</div>
+        </div>
+        <div class="animal-selection-checkbox">
+            <input type="checkbox" 
+                   id="select-${animal.id}" 
+                   ${isSelected ? 'checked' : ''}
+                   ${isDisabled ? 'disabled' : ''}
+                   onchange="toggleAnimalSelection('${animal.id}')">
+            <label for="select-${animal.id}"></label>
+        </div>
+    `;
+    
+    if (isSelected) {
+        card.classList.add('selected');
+    }
+    if (isDisabled) {
+        card.classList.add('disabled');
+    }
+    
+    return card;
+}
+
+// Basculer la sélection d'un animal
+function toggleAnimalSelection(animalId) {
+    if (selectedAnimalsForComparison.has(animalId)) {
+        selectedAnimalsForComparison.delete(animalId);
+    } else {
+        if (selectedAnimalsForComparison.size < 4) {
+            selectedAnimalsForComparison.add(animalId);
+        }
+    }
+    
+    displayAnimalSelectionGrid(document.getElementById('custom-comparison-search')?.value || '');
+    updateSelectedAnimalsPreview();
+}
+
+// Filtrer les animaux pour la comparaison personnalisée
+function filterAnimalsForCustomComparison() {
+    const searchTerm = document.getElementById('custom-comparison-search')?.value || '';
+    displayAnimalSelectionGrid(searchTerm);
+}
+
+// Mettre à jour l'aperçu des animaux sélectionnés
+function updateSelectedAnimalsPreview() {
+    const container = document.getElementById('selected-animals-preview');
+    const btn = document.getElementById('custom-comparison-btn');
+    
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    if (selectedAnimalsForComparison.size === 0) {
+        container.innerHTML = '<p style="color: #999; font-style: italic;">Aucun animal sélectionné (max 4)</p>';
+        if (btn) btn.disabled = true;
+        return;
+    }
+    
+    const selectedAnimals = [];
+    allAnimalsForComparison.forEach(animal => {
+        if (selectedAnimalsForComparison.has(animal.id)) {
+            selectedAnimals.push(animal);
+        }
+    });
+    
+    const chipsContainer = document.createElement('div');
+    chipsContainer.className = 'selected-animals-chips';
+    
+    selectedAnimals.forEach(animal => {
+        const chip = document.createElement('div');
+        chip.className = 'animal-chip';
+        chip.innerHTML = `
+            ${animal.icon} ${animal.name}
+            <span class="remove-chip" onclick="selectedAnimalsForComparison.delete('${animal.id}'); updateSelectedAnimalsPreview(); displayAnimalSelectionGrid(document.getElementById('custom-comparison-search')?.value || '');">✕</span>
+        `;
+        chipsContainer.appendChild(chip);
+    });
+    
+    container.appendChild(chipsContainer);
+    
+    if (btn) {
+        btn.disabled = selectedAnimalsForComparison.size < 2;
+    }
+}
+
+// Générer la comparaison personnalisée
+function generateCustomComparison() {
+    if (selectedAnimalsForComparison.size < 2) {
+        alert('Veuillez sélectionner au moins 2 animaux à comparer.');
+        return;
+    }
+    
+    const selectedAnimals = [];
+    allAnimalsForComparison.forEach(animal => {
+        if (selectedAnimalsForComparison.has(animal.id)) {
+            selectedAnimals.push(animal);
+        }
+    });
+    
+    displayCustomComparisonResult(selectedAnimals);
+}
+
+// Afficher le résultat de la comparaison personnalisée
+function displayCustomComparisonResult(animals) {
+    const container = document.getElementById('custom-comparison-result');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    const tableContainer = document.createElement('div');
+    tableContainer.className = 'custom-comparison-table-container';
+    
+    const table = document.createElement('table');
+    table.className = 'comparison-table custom-comparison-table';
+    
+    const thead = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+    headerRow.innerHTML = `<th>Caractéristique</th>${animals.map(animal => `<th>${animal.icon} ${animal.name}</th>`).join('')}`;
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+    
+    const tbody = document.createElement('tbody');
+    addComparisonRow(tbody, 'Catégorie', animals, a => getCategoryDisplayName(a.category));
+    addComparisonRow(tbody, 'Nom scientifique', animals, a => a.scientific);
+    addComparisonRow(tbody, 'Origine', animals, a => a.origin);
+    addComparisonRow(tbody, 'Taille', animals, a => a.characteristics.taille);
+    addComparisonRow(tbody, 'Poids', animals, a => a.characteristics.poids);
+    addComparisonRow(tbody, 'Espérance de vie', animals, a => a.characteristics.esperanceVie);
+    addComparisonRow(tbody, 'Alimentation', animals, a => a.needs.alimentation);
+    addComparisonRow(tbody, 'Espace requis', animals, a => a.needs.espace);
+    addComparisonRow(tbody, 'Exercice', animals, a => a.needs.exercice);
+    addComparisonRow(tbody, 'Tempérament', animals, a => a.behavior.temperament);
+    addComparisonRow(tbody, 'Enfants', animals, a => a.behavior.compatibility.children);
+    addComparisonRow(tbody, 'Autres chiens', animals, a => a.behavior.compatibility.otherDogs);
+    addComparisonRow(tbody, 'Réglementation', animals, a => a.regulation);
+    addComparisonRow(tbody, 'Blocs', animals, a => a.bloc.join(', '));
+    
+    table.appendChild(tbody);
+    tableContainer.appendChild(table);
+    container.appendChild(tableContainer);
+    
+    const exportBtn = document.createElement('div');
+    exportBtn.style.cssText = 'text-align: center; margin-top: 1.5rem;';
+    exportBtn.innerHTML = '<button class="btn btn-secondary" onclick="exportCustomComparisonPDF()">📄 Exporter la Comparaison</button>';
+    container.appendChild(exportBtn);
+}
+
+// Ajouter une ligne au tableau de comparaison
+function addComparisonRow(tbody, label, animals, valueFn) {
+    const row = document.createElement('tr');
+    const labelCell = document.createElement('td');
+    labelCell.textContent = label;
+    labelCell.style.fontWeight = 'bold';
+    row.appendChild(labelCell);
+    
+    animals.forEach(animal => {
+        const valueCell = document.createElement('td');
+        const value = valueFn(animal);
+        
+        if (Array.isArray(value)) {
+            valueCell.innerHTML = value.map(v => `• ${v}`).join('<br>');
+        } else if (value && value.length > 50) {
+            valueCell.textContent = value.substring(0, 50) + '...';
+            valueCell.title = value;
+        } else {
+            valueCell.textContent = value || '-';
+        }
+        
+        row.appendChild(valueCell);
+    });
+    
+    tbody.appendChild(row);
+}
+
+// Export de la comparaison personnalisée en PDF
+function exportCustomComparisonPDF() {
+    if (selectedAnimalsForComparison.size < 2) {
+        alert('Veuillez sélectionner au moins 2 animaux à comparer.');
+        return;
+    }
+    
+    const selectedAnimals = [];
+    allAnimalsForComparison.forEach(animal => {
+        if (selectedAnimalsForComparison.has(animal.id)) {
+            selectedAnimals.push(animal);
+        }
+    });
+    
+    const tempDiv = document.createElement('div');
+    tempDiv.className = 'pdf-export-container';
+    
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('fr-FR');
+    const timeStr = now.toLocaleTimeString('fr-FR');
+    const animalNames = selectedAnimals.map(a => a.name).join(', ');
+    
+    tempDiv.innerHTML = `
+        <div style="text-align: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 3px solid #4CAF50;">
+            <img src="../favicon.png" alt="Logo TCVA" style="width: 60px; height: 60px; object-fit: contain;">
+            <h1 style="color: #2C3E50; margin-bottom: 8px; font-size: 28px; font-weight: bold;">⚖️ Comparaison Personnalisée</h1>
+            <h2 style="color: #3498DB; margin-bottom: 8px; font-size: 20px;">Bac Pro TCVA - Animalerie</h2>
+            <p style="color: #7F8C8D; font-size: 14px; margin-top: 5px;">Généré le ${dateStr} à ${timeStr}</p>
+            <p style="color: #666; font-size: 12px; margin-top: 5px;">Animaux comparés: ${animalNames}</p>
+        </div>
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                <thead>
+                    <tr style="background: #F5F5F5;">
+                        <th style="padding: 12px; text-align: left; border: 1px solid #DDD;">Caractéristique</th>
+                        ${selectedAnimals.map(animal => `<th style="padding: 12px; text-align: left; border: 1px solid #DDD;">${animal.icon} ${animal.name}</th>`).join('')}
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #DDD; font-weight: bold;">Catégorie</td>
+                        ${selectedAnimals.map(animal => `<td style="padding: 10px; border: 1px solid #DDD;">${getCategoryDisplayName(animal.category)}</td>`).join('')}
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #DDD; font-weight: bold;">Nom scientifique</td>
+                        ${selectedAnimals.map(animal => `<td style="padding: 10px; border: 1px solid #DDD;">${animal.scientific}</td>`).join('')}
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #DDD; font-weight: bold;">Origine</td>
+                        ${selectedAnimals.map(animal => `<td style="padding: 10px; border: 1px solid #DDD;">${animal.origin}</td>`).join('')}
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #DDD; font-weight: bold;">Taille</td>
+                        ${selectedAnimals.map(animal => `<td style="padding: 10px; border: 1px solid #DDD;">${animal.characteristics.taille}</td>`).join('')}
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #DDD; font-weight: bold;">Poids</td>
+                        ${selectedAnimals.map(animal => `<td style="padding: 10px; border: 1px solid #DDD;">${animal.characteristics.poids}</td>`).join('')}
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #DDD; font-weight: bold;">Espérance de vie</td>
+                        ${selectedAnimals.map(animal => `<td style="padding: 10px; border: 1px solid #DDD;">${animal.characteristics.esperanceVie}</td>`).join('')}
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #DDD; font-weight: bold;">Alimentation</td>
+                        ${selectedAnimals.map(animal => `<td style="padding: 10px; border: 1px solid #DDD; font-size: 0.85rem;">${animal.needs.alimentation}</td>`).join('')}
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="text-align: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid #CCC; color: #666; font-size: 0.8rem;">
+            Application TCVA - Bac Pro Technicien Conseil-Vente en Animalerie | V1.0 | 2026
+        </div>
+    `;
+    
+    document.body.appendChild(tempDiv);
+    
+    const opt = {
+        margin: 10,
+        filename: 'comparaison-tcva-' + new Date().toISOString().split('T')[0] + '.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+    };
+    
+    html2pdf().from(tempDiv).set(opt).save().then(() => {
+        document.body.removeChild(tempDiv);
+    }).catch((error) => {
+        console.error('Erreur lors de l\'export PDF:', error);
+        alert('❌ Erreur lors de l\'export: ' + error.message);
+        document.body.removeChild(tempDiv);
+    });
+}
+
 // Afficher les statistiques des quiz par bloc
 function displayBlocQuizStats() {
     const container = document.getElementById('bloc-quiz-stats');
@@ -1590,6 +2062,110 @@ async function exportDashboardPDF() {
         alert('❌ Erreur lors de l\'export du tableau de bord: ' + error.message);
         tempElement.remove();
     }
+}
+
+// Export de l'historique des quiz en PDF
+function exportQuizHistoryPDF() {
+    // Créer un élément temporaire pour le PDF
+    const tempDiv = document.createElement('div');
+    tempDiv.className = 'pdf-export-container';
+    
+    const filter = document.getElementById('quiz-history-filter')?.value || 'all';
+    let filteredHistory = [...quizHistory];
+    
+    switch (filter) {
+        case 'perfect':
+            filteredHistory = filteredHistory.filter(q => q.isPerfect);
+            break;
+        case 'recent':
+            filteredHistory = filteredHistory.slice(-10);
+            break;
+    }
+    
+    filteredHistory.sort((a, b) => new Date(b.date) - new Date(a.date));
+    
+    // Calculer les statistiques
+    const totalQuiz = filteredHistory.length;
+    const perfectQuiz = filteredHistory.filter(q => q.isPerfect).length;
+    const avgScore = totalQuiz > 0 ? 
+        Math.round(filteredHistory.reduce((sum, q) => sum + q.percent, 0) / totalQuiz) : 0;
+    
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('fr-FR');
+    const timeStr = now.toLocaleTimeString('fr-FR');
+    
+    tempDiv.innerHTML = `
+        <div style="text-align: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 3px solid #4CAF50;">
+            <img src="../favicon.png" alt="Logo TCVA" style="width: 60px; height: 60px; object-fit: contain;">
+            <h1 style="color: #2C3E50; margin-bottom: 8px; font-size: 28px; font-weight: bold;">📊 Historique des Quiz</h1>
+            <h2 style="color: #3498DB; margin-bottom: 8px; font-size: 20px;">Bac Pro TCVA - Animalerie</h2>
+            <p style="color: #7F8C8D; font-size: 14px; margin-top: 5px;">Généré le ${dateStr} à ${timeStr}</p>
+        </div>
+        
+        <div style="display: flex; justify-content: space-around; margin-bottom: 20px; padding: 15px; background: #F5F5F5; border-radius: 8px;">
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; font-weight: bold; color: #4CAF50;">${totalQuiz}</div>
+                <div style="color: #666;">Quiz totaux</div>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; font-weight: bold; color: #FFD700;">${perfectQuiz}</div>
+                <div style="color: #666;">Parfaits ⭐</div>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; font-weight: bold; color: #2196F3;">${avgScore}%</div>
+                <div style="color: #666;">Moyenne</div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 10px;">
+            ${filteredHistory.map((quiz, index) => {
+                const date = new Date(quiz.date);
+                const dateStr = date.toLocaleDateString('fr-FR') + ' ' + date.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+                const categoryName = quiz.category !== 'all' ? getCategoryDisplayName(quiz.category) : 'Tous';
+                const blocName = quiz.bloc !== 'all' ? BLOCS.find(b => b.id === quiz.bloc)?.name : 'Tous les blocs';
+                const blocIcon = quiz.bloc !== 'all' ? BLOCS.find(b => b.id === quiz.bloc)?.icon : '';
+                
+                return `
+                    <div style="background: ${index % 2 === 0 ? '#FFFFFF' : '#F9F9F9'}; padding: 15px; margin-bottom: 8px; border-radius: 4px; border: 1px solid #EEE;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <strong>Quiz #${totalQuiz - index}</strong>
+                            <span style="color: #666; font-size: 0.9rem;">${dateStr}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: #666;">${categoryName} - ${blocIcon} ${blocName}</span>
+                            <span style="font-weight: bold; font-size: 1.1rem;">${quiz.score}/${quiz.total} (${quiz.percent}%)</span>
+                        </div>
+                        <div style="height: 8px; background: #EEE; border-radius: 4px; overflow: hidden;">
+                            <div style="width: ${quiz.percent}%; height: 100%; background: ${quiz.percent >= 80 ? '#4CAF50' : quiz.percent >= 60 ? '#FFD700' : quiz.percent >= 40 ? '#FF9800' : '#F44336'}; border-radius: 4px;"></div>
+                        </div>
+                        ${quiz.isPerfect ? '<div style="text-align: right; margin-top: 8px; color: #FFD700; font-weight: bold;">⭐ Score Parfait !</div>' : ''}
+                    </div>
+                `;
+            }).join('')}
+        </div>
+        
+        <div style="text-align: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid #CCC; color: #666; font-size: 0.8rem;">
+            Application TCVA - Bac Pro Technicien Conseil-Vente en Animalerie | V1.0 | 2026
+        </div>
+    `;
+    
+    document.body.appendChild(tempDiv);
+    
+    const opt = {
+        margin: 10,
+        filename: 'historique-quiz-tcva-' + new Date().toISOString().split('T')[0] + '.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+    
+    html2pdf().from(tempDiv).set(opt).save().then(() => {
+        document.body.removeChild(tempDiv);
+    }).catch((error) => {
+        console.error('Erreur lors de l\'export PDF:', error);
+        alert('❌ Erreur lors de l\'export: ' + error.message);
+        document.body.removeChild(tempDiv);
+    });
 }
 
 // ============================================
@@ -2920,6 +3496,20 @@ function triggerImport() {
 // ============================================
 // UTILITAIRES
 // ============================================
+
+// Obtenir le nom affichable d'une catégorie
+function getCategoryDisplayName(categoryId) {
+    const categoryMap = {
+        'chien': 'Chiens',
+        'chat': 'Chats',
+        'oiseau': 'Oiseaux',
+        'NAC': 'NAC',
+        'poisson': 'Poissons',
+        'jardin': 'Jardin',
+        'reptile': 'Reptiles'
+    };
+    return categoryMap[categoryId] || categoryId;
+}
 
 function shuffleArray(array) {
     const newArray = [...array];

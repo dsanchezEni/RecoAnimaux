@@ -25,6 +25,7 @@
                     <li><a href="#" onclick="showAnimalSection('bloc-revision')">Révision par Bloc</a></li>
                     <li><a href="#" onclick="showAnimalSection('quiz')">Quiz</a></li>
                     <li><a href="#" onclick="showBlocQuizSection()">🎯 Quiz par Bloc</a></li>
+                    <li><a href="#" onclick="showQuizHistory()">📊 Historique Quiz</a></li>
                     <li><a href="#" onclick="showAnimalSection('comparison')">Comparaison</a></li>
                     <li><a href="#" onclick="showAnimalSection('groups')">Groupes</a></li>
                     <li><a href="../index.html#outils">Outils</a></li>
@@ -233,18 +234,97 @@
                 </div>
             </div>
 
+            <!-- SECTION HISTORIQUE DES QUIZ -->
+            <div id="quiz-history" class="animal-section">
+                <h2>📊 Historique des Quiz</h2>
+                
+                <div class="quiz-history-container">
+                    <div class="quiz-history-header">
+                        <h3>Tous vos quiz et scores</h3>
+                        <div class="quiz-history-summary" id="quiz-history-summary">
+                            <!-- Résumé sera affiché ici -->
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="exportQuizHistoryPDF()" style="margin-left: auto;">
+                            📄 Exporter l'Historique
+                        </button>
+                    </div>
+                    
+                    <div class="quiz-history-filters">
+                        <div class="form-group-inline">
+                            <label for="quiz-history-filter">Filtrer par :</label>
+                            <select id="quiz-history-filter" onchange="displayQuizHistory()">
+                                <option value="all">Tous les quiz</option>
+                                <option value="perfect">Quiz parfaits seulement</option>
+                                <option value="recent">10 derniers quiz</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-history-list" id="quiz-history-list">
+                        <!-- Liste des quiz sera affichée ici -->
+                    </div>
+                </div>
+            </div>
+
             <!-- SECTION COMPARAISON -->
             <div id="comparison" class="animal-section">
                 <h2>⚖️ Comparaison des espèces</h2>
                 
+                <div class="comparison-tabs">
+                    <button class="comparison-tab-btn active" data-tab="category" onclick="switchComparisonTab('category')">
+                        Par Catégorie
+                    </button>
+                    <button class="comparison-tab-btn" data-tab="custom" onclick="switchComparisonTab('custom')">
+                        Personnalisée
+                    </button>
+                </div>
+                
                 <div class="animal-comparison">
-                    <h3>Comparer des animaux par catégorie</h3>
-                    <div class="comparison-grid" id="comparison-categories">
-                        <!-- Les catégories de comparaison seront affichées ici -->
+                    <!-- Onglet Par Catégorie -->
+                    <div id="comparison-category-tab" class="comparison-tab-content active">
+                        <h3>Comparer des animaux par catégorie</h3>
+                        <div class="comparison-grid" id="comparison-categories">
+                            <!-- Les catégories de comparaison seront affichées ici -->
+                        </div>
+                        
+                        <div id="comparison-table-container" style="margin-top: 2rem;">
+                            <!-- Le tableau de comparaison sera affiché ici -->
+                        </div>
                     </div>
                     
-                    <div id="comparison-table-container" style="margin-top: 2rem;">
-                        <!-- Le tableau de comparaison sera affiché ici -->
+                    <!-- Onglet Personnalisée -->
+                    <div id="comparison-custom-tab" class="comparison-tab-content">
+                        <div class="custom-comparison-container">
+                            <h3>Comparaison personnalisée</h3>
+                            <p style="color: #666; margin-bottom: 1rem;">Sélectionnez jusqu'à 4 animaux à comparer</p>
+                            
+                            <div class="custom-comparison-selection">
+                                <div class="search-animal-for-comparison">
+                                    <input type="text" id="custom-comparison-search" 
+                                           placeholder="🔍 Rechercher un animal..." 
+                                           oninput="filterAnimalsForCustomComparison()">
+                                </div>
+                                
+                                <div class="animal-selection-grid" id="animal-selection-grid">
+                                    <!-- Les animaux seront affichés ici -->
+                                </div>
+                            </div>
+                            
+                            <div class="selected-animals-preview" id="selected-animals-preview">
+                                <!-- Aperçu des animaux sélectionnés -->
+                            </div>
+                            
+                            <div style="text-align: center; margin-top: 1.5rem;">
+                                <button class="btn" id="custom-comparison-btn" 
+                                        onclick="generateCustomComparison()" disabled>
+                                    Comparer les animaux sélectionnés
+                                </button>
+                            </div>
+                            
+                            <div id="custom-comparison-result" style="margin-top: 2rem;">
+                                <!-- Résultat de la comparaison sera affiché ici -->
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
