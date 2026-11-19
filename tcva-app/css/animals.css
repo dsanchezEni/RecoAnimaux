@@ -2,6 +2,23 @@
    STYLES SPÉCIFIQUES POUR LE MODULE RECONNAISSANCE ANIMAUX
    ============================================ */
 
+/* CSS Variables for theming */
+:root {
+    --primary-color: #4CAF50;
+    --secondary-color: #2196F3;
+    --accent-color: #FFC107;
+    --error-color: #F44336;
+    --success-color: #8BC34A;
+}
+
+.dark-mode {
+    --primary-color: #81C784;
+    --secondary-color: #64B5F6;
+    --accent-color: #FFD700;
+    --error-color: #E57373;
+    --success-color: #9CCC65;
+}
+
 /* ============================================
    NEW HEADER & BURGER MENU STYLES
    ============================================ */
@@ -1007,6 +1024,7 @@
 
 .dark-mode .bloc-stat-card {
     background: #3a3a3a;
+    color: #f0f0f0;
 }
 
 .dark-mode .bloc-stat-header h4 {
@@ -1018,15 +1036,15 @@
 }
 
 .dark-mode .bloc-viewed {
-    color: #d0d0d0;
+    color: #f0f0f0;
 }
 
 .dark-mode .bloc-percent {
-    color: #4CAF50;
+    color: #81C784;
 }
 
 .dark-mode .bloc-stat-description {
-    color: #d0d0d0;
+    color: #f0f0f0;
 }
 
 /* --- ANIMAL COMPARISON --- */
@@ -1310,6 +1328,9 @@
 
 .dark-mode .revision-stat-label {
     color: #b0b0b0;
+}
+.dark-mode .bloc-progress-bar {
+    background: #81C784;
 }
 
 /* --- CHALLENGES --- */
@@ -2751,9 +2772,9 @@
 }
 
 /* Override hard-coded white backgrounds */
-.dark-mode * {
+/*.dark-mode * {
     background: inherit;
-}
+}*/
 
 .dark-mode body {
     background: #1a1a1a !important;
@@ -3007,11 +3028,10 @@
 /* Chart.js in dark mode */
 .dark-mode .category-chart-container,
 .dark-mode .bloc-chart-container {
-    background: #2d2d2d;
+    background: #1a1a1a;
     border-color: #444;
 }
 
-/* Remove canvas filter to preserve chart colors in dark mode */
 .dark-mode .category-chart-container canvas,
 .dark-mode .bloc-chart-container canvas {
     filter: none !important;

@@ -98,7 +98,7 @@ function toggleDarkMode() {
         toggleBtn.title = isDark ? 'Mode clair' : 'Mode sombre';
     }
     
-    // Recréer les graphiques avec les nouvelles couleurs
+    // Recréer les graphiques et les stats avec les nouvelles couleurs
     if (typeof Chart !== 'undefined') {
         if (typeof createCategoryChart === 'function') {
             createCategoryChart();
@@ -106,6 +106,9 @@ function toggleDarkMode() {
         if (typeof createBlocChart === 'function') {
             createBlocChart();
         }
+    }
+    if (typeof displayBlocStats === 'function') {
+        displayBlocStats();
     }
 }
 
@@ -120,6 +123,10 @@ function initDarkMode() {
         if (toggleBtn) {
             toggleBtn.textContent = '☀️';
             toggleBtn.title = 'Mode clair';
+        }
+        // Rafraîchir les stats par bloc avec les couleurs sombres
+        if (typeof displayBlocStats === 'function') {
+            displayBlocStats();
         }
     }
 }
