@@ -826,6 +826,70 @@ const QUESTIONS_TCVA = [
         explanation: "Face à un client mécontent, il faut écouter attentivement ses doléances, s'excuser si l'erreur vient de l'entreprise, et proposer une solution adaptée (remboursement, échange, bon d'achat, etc.).",
         niveau: "Facile",
         animal: "all"
+    },
+    {
+        id: 51,
+        bloc: "BC11",
+        bloc_name: "Mettre en œuvre des pratiques professionnelles liées aux produits d'animalerie",
+        question: "Quelle température doit atteindre le point chaud du terrarium d'un Pogona (dragon barbue) ?",
+        options: [
+            "38-42°C",
+            "20-24°C",
+            "28-30°C",
+            "45-50°C"
+        ],
+        correct: 0,
+        explanation: "Le point chaud du terrarium d'un Pogona doit atteindre 38-42°C le jour, avec une zone fraîche à 24-28°C, afin d'assurer une bonne digestion et un métabolisme optimal.",
+        niveau: "Intermédiaire",
+        animal: "reptile"
+    },
+    {
+        id: 52,
+        bloc: "BC11",
+        bloc_name: "Mettre en œuvre des pratiques professionnelles liées aux produits d'animalerie",
+        question: "Quelle est l'alimentation principale d'un Gecko léopard adulte ?",
+        options: [
+            "Des insectes variés (grillons, blattes, vers de farine) supplémentés en calcium avec vitamine D3",
+            "Uniquement des légumes verts",
+            "Des rongeurs vivants",
+            "Des croquettes pour chien"
+        ],
+        correct: 0,
+        explanation: "Le Gecko léopard est insectivore : il se nourrit d'insectes variés (grillons majoritaires, blattes, vers de farine occasionnels), avec un apport de calcium et vitamine D3 2 à 3 fois par semaine.",
+        niveau: "Facile",
+        animal: "reptile"
+    },
+    {
+        id: 53,
+        bloc: "BC11",
+        bloc_name: "Mettre en œuvre des pratiques professionnelles liées aux produits d'animalerie",
+        question: "Pourquoi faut-il nourrir un serpent (python royal, serpent des blés) uniquement avec des rongeurs congelés puis décongelés ?",
+        options: [
+            "Une proie vivante peut mordre ou griffer le serpent et provoquer des blessures graves, voire une infection",
+            "C'est strictement interdit par la loi en France",
+            "Le serpent refuse systématiquement les proies vivantes",
+            "Cela n'a aucun inconvénient particulier"
+        ],
+        correct: 0,
+        explanation: "Il faut toujours proposer des rongeurs congelés puis décongelés, de taille adaptée : une proie vivante peut mordre ou griffer le serpent et causer des blessures graves, parfois mortelles.",
+        niveau: "Intermédiaire",
+        animal: "reptile"
+    },
+    {
+        id: 54,
+        bloc: "BC11",
+        bloc_name: "Mettre en œuvre des pratiques professionnelles liées aux produits d'animalerie",
+        question: "Quelle est l'espérance de vie moyenne d'une Tortue d'Hermann bien maintenue en captivité ?",
+        options: [
+            "30 à 50 ans (record : 80 ans)",
+            "5 à 10 ans",
+            "2 à 3 ans",
+            "100 à 150 ans"
+        ],
+        correct: 0,
+        explanation: "La Tortue d'Hermann vit en moyenne 30 à 50 ans, avec des records jusqu'à 80 ans : c'est un achat qui engage sur le très long terme, d'où l'importance de bien conseiller le client.",
+        niveau: "Facile",
+        animal: "reptile"
     }
 ];
 
@@ -859,6 +923,7 @@ const ANIMAL_CATEGORIES = [
     { id: "NAC", name: "Petits mammifères NAC", icon: "🐹", description: "Nouveaux Animaux de Compagnie (rongeurs, lapins, etc.)" },
     { id: "poisson", name: "Aquariophilie", icon: "🐠", description: "Poissons d'eau douce et d'eau de mer" },
     { id: "jardin", name: "Jardin aquatique", icon: "🐸", description: "Étangs, bassins et plantes aquatiques" },
+    { id: "reptile", name: "Reptiles", icon: "🦎", description: "Tortues, lézards, serpents" },
     { id: "all", name: "Tous les animaux", icon: "🐾", description: "Toutes les catégories" }
 ];
 
