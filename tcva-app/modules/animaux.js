@@ -1225,6 +1225,9 @@ async function exportBlocStatsPDF() {
     
     tempElement.innerHTML = `
         <div class="pdf-header">
+            <div style="text-align: center; margin-bottom: 10px;">
+                <img src="../favicon.png" alt="Logo TCVA" style="width: 60px; height: 60px; object-fit: contain;">
+            </div>
             <h1>📊 Statistiques par Bloc de Compétences</h1>
             <h2>Bac Pro TCVA - Reconnaissances Animaux</h2>
             <p>Généré le ${dateStr} à ${timeStr}</p>
@@ -1242,15 +1245,15 @@ async function exportBlocStatsPDF() {
                         <h3>${bloc.icon} ${bloc.name}</h3>
                         <p><strong>Description:</strong> ${bloc.description}</p>
                         <p><strong>Progression:</strong> ${viewedCount}/${total} (${percent}%)</p>
-                        <div class="pdf-progress-bar" style="width: ${percent}%; background: ${percent >= 75 ? '#4CAF50' : percent >= 50 ? '#FFC107' : '#F44336'};"></div>
+                        <div class="pdf-progress-bar" style="width: ${percent}%; background: ${percent >= 75 ? '#4CAF50' : percent >= 50 ? '#FFC107' : percent >= 25 ? '#FF9800' : '#F44336'};"></div>
                     </div>
                 `;
             }).join('')}
         </div>
         
         <div class="pdf-footer" style="margin-top: 2rem; text-align: center; padding: 1rem; border-top: 1px solid #ddd;">
-            <p>Application de révision - Bac Pro TCVA</p>
-            <p>Denis Sanchez - 2026</p>
+            <p style="color: #7F8C8D; font-size: 12px; margin: 5px 0;">Application de révision - Bac Pro TCVA</p>
+            <p style="color: #7F8C8D; font-size: 12px; margin: 5px 0;">Denis Sanchez - 2026 | v1.0</p>
         </div>
     `;
     
@@ -1365,6 +1368,9 @@ async function exportRewardsPDF() {
     
     tempElement.innerHTML = `
         <div class="pdf-header">
+            <div style="text-align: center; margin-bottom: 10px;">
+                <img src="../favicon.png" alt="Logo TCVA" style="width: 60px; height: 60px; object-fit: contain;">
+            </div>
             <h1>🎖️ Mes Récompenses & Badges</h1>
             <h2>Bac Pro TCVA - Reconnaissances Animaux</h2>
             <p>Généré le ${dateStr} à ${timeStr}</p>
