@@ -482,6 +482,7 @@ function createAnimalCategoryDiv(category, animals) {
 function createAnimalCard(animal) {
     const card = document.createElement('div');
     card.className = 'animal-card';
+    card.dataset.animalId = animal.id;
     card.onclick = () => showAnimalModal(animal);
     
     // Conteneur pour l'image et le bouton favoris
@@ -2616,6 +2617,22 @@ function displayBlocRevisionContent(blocId) {
             ` : ''}
         </div>
     `;
+    
+    // Réattacher les gestionnaires de clic (perdus lors du innerHTML via outerHTML)
+    container.querySelectorAll('.animal-card').forEach(card => {
+        const animal = findAnimalById(card.dataset.animalId);
+        if (!animal) return;
+        card.onclick = () => showAnimalModal(animal);
+        const favBtn = card.querySelector('.animal-favorite-btn');
+        if (favBtn) {
+            favBtn.onclick = (e) => {
+                e.stopPropagation();
+                toggleFavorite(animal.id);
+                favBtn.innerHTML = isFavorite(animal.id) ? '⭐' : '☆';
+                favBtn.title = isFavorite(animal.id) ? 'Retirer des favoris' : 'Ajouter aux favoris';
+            };
+        }
+    });
 }
 
 // ============================================
