@@ -40,6 +40,20 @@ let quizHistory = window.quizHistory;
 
 document.addEventListener('DOMContentLoaded', () => {
     initAnimalsModule();
+    
+    // Close burger menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.burger-menu-btn') && !e.target.closest('.burger-menu')) {
+            closeBurgerMenu();
+        }
+    });
+    
+    // Close burger menu when window is resized to desktop
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 1024) {
+            closeBurgerMenu();
+        }
+    });
 });
 
 function initAnimalsModule() {
@@ -101,6 +115,72 @@ function initDarkMode() {
 }
 
 // ============================================
+// BURGER MENU FUNCTIONS
+// ============================================
+
+// Toggle burger menu
+function toggleBurgerMenu() {
+    const burgerMenu = document.getElementById('burger-menu');
+    const burgerOverlay = document.getElementById('burger-overlay');
+    
+    if (burgerMenu && burgerOverlay) {
+        burgerMenu.classList.toggle('active');
+        burgerOverlay.classList.toggle('active');
+        
+        // Close all submenus when opening/closing main menu
+        if (burgerMenu.classList.contains('active')) {
+            closeAllBurgerSubmenus();
+        }
+    }
+}
+
+// Toggle burger submenu
+function toggleBurgerSubmenu(submenuId) {
+    const submenu = document.getElementById(submenuId + '-submenu');
+    const parentItem = document.querySelector(`#${submenuId}-submenu`).parentElement;
+    
+    if (submenu && parentItem) {
+        // Close all other submenus
+        closeAllBurgerSubmenus();
+        
+        // Toggle current submenu
+        submenu.classList.toggle('active');
+        parentItem.classList.toggle('open');
+    }
+}
+
+// Close all burger submenus
+function closeAllBurgerSubmenus() {
+    const submenus = document.querySelectorAll('.burger-submenu');
+    const parentItems = document.querySelectorAll('.burger-parent');
+    
+    submenus.forEach(submenu => {
+        submenu.classList.remove('active');
+    });
+    
+    parentItems.forEach(item => {
+        item.classList.remove('open');
+    });
+}
+
+// Close burger menu when clicking outside
+function closeBurgerMenu() {
+    const burgerMenu = document.getElementById('burger-menu');
+    const burgerOverlay = document.getElementById('burger-overlay');
+    
+    if (burgerMenu && burgerOverlay) {
+        burgerMenu.classList.remove('active');
+        burgerOverlay.classList.remove('active');
+        closeAllBurgerSubmenus();
+    }
+}
+
+// Mettre à jour l'état actif du menu
+function updateNavActiveState(sectionName) {
+    // No longer needed with burger menu, but keep for compatibility
+}
+
+// ============================================
 // GESTION DES SECTIONS
 // ============================================
 
@@ -115,14 +195,24 @@ function showAnimalSection(sectionName) {
         targetSection.classList.add('active');
     }
     
+    // Fermer le menu burger après sélection
+    closeBurgerMenu();
+    
     // Mettre à jour les liens de navigation
-    const navLinks = document.querySelectorAll('.nav-links a');
+    const navLinks = document.querySelectorAll('.nav-link');
     navLinks.forEach(link => {
         const onclick = link.getAttribute('onclick');
-        if (onclick && onclick.includes(sectionName)) {
+        const href = link.getAttribute('href');
+        
+        // Retirer la classe active de tous les liens
+        link.classList.remove('active');
+        
+        // Ajouter active si le lien correspond à la section
+        if ((onclick && onclick.includes(sectionName)) || 
+            (href && href.includes(sectionName)) ||
+            (onclick && onclick.includes('showBlocQuizSection') && sectionName === 'bloc-quiz') ||
+            (onclick && onclick.includes('showQuizHistory') && sectionName === 'quiz-history')) {
             link.classList.add('active');
-        } else {
-            link.classList.remove('active');
         }
     });
     
@@ -1109,6 +1199,9 @@ function displayBlocStats() {
 let categoryChart = null;
 let blocChart = null;
 
+// Variable pour stocker les animaux actuellement comparés
+let currentComparisonAnimals = [];
+
 // Initialiser le tableau de bord
 function initDashboard() {
     // Vérifier que Chart.js est chargé
@@ -1289,9 +1382,28 @@ function createBlocChart() {
 
 // Afficher le Quiz par Bloc
 function showBlocQuizSection() {
-    showAnimalSection('bloc-quiz');
+    // Masquer toutes les sections d'animaux
+    const sections = document.querySelectorAll('.animal-section');
+    sections.forEach(section => {
+        section.classList.remove('active');
+    });
+    
+    // Afficher la section bloc-quiz
+    const blocQuizSection = document.getElementById('bloc-quiz');
+    if (blocQuizSection) {
+        blocQuizSection.classList.add('active');
+    }
+    
+    // Fermer le menu burger
+    closeBurgerMenu();
+    
+    // Mettre à jour l'état actif du menu
+    updateNavActiveState('bloc-quiz');
+    
     displayBlocQuizGrid();
     displayBlocQuizStats();
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // Afficher la grille de sélection des blocs pour le quiz
@@ -1340,8 +1452,27 @@ function startBlocQuiz(blocId) {
 
 // Afficher l'historique des quiz
 function showQuizHistory() {
-    showAnimalSection('quiz-history');
+    // Masquer toutes les sections d'animaux
+    const sections = document.querySelectorAll('.animal-section');
+    sections.forEach(section => {
+        section.classList.remove('active');
+    });
+    
+    // Afficher la section quiz-history
+    const quizHistorySection = document.getElementById('quiz-history');
+    if (quizHistorySection) {
+        quizHistorySection.classList.add('active');
+    }
+    
+    // Fermer le menu burger
+    closeBurgerMenu();
+    
+    // Mettre à jour l'état actif du menu
+    updateNavActiveState('quiz-history');
+    
     displayQuizHistory();
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // Afficher la liste des quiz de l'historique
@@ -1620,6 +1751,10 @@ function updateSelectedAnimalsPreview() {
 
 // Générer la comparaison personnalisée
 function generateCustomComparison() {
+    console.log('generateCustomComparison called');
+    console.log('selectedAnimalsForComparison:', selectedAnimalsForComparison);
+    console.log('selectedAnimalsForComparison.size:', selectedAnimalsForComparison.size);
+    
     if (selectedAnimalsForComparison.size < 2) {
         alert('Veuillez sélectionner au moins 2 animaux à comparer.');
         return;
@@ -1632,13 +1767,24 @@ function generateCustomComparison() {
         }
     });
     
+    console.log('Selected animals for comparison:', selectedAnimals);
+    
     displayCustomComparisonResult(selectedAnimals);
 }
 
 // Afficher le résultat de la comparaison personnalisée
 function displayCustomComparisonResult(animals) {
+    console.log('displayCustomComparisonResult called with animals:', animals);
+    
     const container = document.getElementById('custom-comparison-result');
-    if (!container) return;
+    if (!container) {
+        console.error('Container custom-comparison-result not found!');
+        return;
+    }
+    
+    // Stocker les animaux actuellement comparés
+    currentComparisonAnimals = animals;
+    console.log('currentComparisonAnimals set to:', currentComparisonAnimals);
     
     container.innerHTML = '';
     
@@ -1709,95 +1855,160 @@ function addComparisonRow(tbody, label, animals, valueFn) {
 
 // Export de la comparaison personnalisée en PDF
 function exportCustomComparisonPDF() {
-    if (selectedAnimalsForComparison.size < 2) {
+    console.log('=== exportCustomComparisonPDF v4.0 START ===');
+    
+    // Utiliser les animaux actuellement comparés
+    const selectedAnimals = currentComparisonAnimals;
+    
+    if (!selectedAnimals || selectedAnimals.length < 2) {
         alert('Veuillez sélectionner au moins 2 animaux à comparer.');
         return;
     }
     
-    const selectedAnimals = [];
-    allAnimalsForComparison.forEach(animal => {
-        if (selectedAnimalsForComparison.has(animal.id)) {
-            selectedAnimals.push(animal);
-        }
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('fr-FR').replace(/\//g, '-');
+    
+    // Create simple HTML for PDF
+    const properties = [
+        { key: 'category', label: 'Catégorie', fn: a => getCategoryDisplayName(a.category) },
+        { key: 'scientific', label: 'Nom scientifique', fn: a => a.scientific || '-' },
+        { key: 'origin', label: 'Origine', fn: a => a.origin || '-' },
+        { key: 'taille', label: 'Taille', fn: a => a.characteristics?.taille || '-' },
+        { key: 'poids', label: 'Poids', fn: a => a.characteristics?.poids || '-' },
+        { key: 'esperanceVie', label: 'Espérance de vie', fn: a => a.characteristics?.esperanceVie || '-' },
+        { key: 'alimentation', label: 'Alimentation', fn: a => a.needs?.alimentation || '-' },
+        { key: 'bloc', label: 'Bloc de compétences', fn: a => a.bloc || '-' }
+    ];
+    
+    // Build header row
+    let headers = '<tr><th style="border: 1px solid #000; padding: 8px; text-align: left;">Caractéristique</th>';
+    selectedAnimals.forEach(animal => {
+        headers += `<th style="border: 1px solid #000; padding: 8px; text-align: left;">${animal.name}</th>`;
+    });
+    headers += '</tr>';
+    
+    // Build data rows
+    let rows = '';
+    properties.forEach(prop => {
+        rows += '<tr>';
+        rows += `<td style="border: 1px solid #000; padding: 8px; font-weight: bold;">${prop.label}</td>`;
+        selectedAnimals.forEach(animal => {
+            const value = prop.fn(animal);
+            rows += `<td style="border: 1px solid #000; padding: 8px;">${value ? String(value).substring(0, 100) : '-'}</td>`;
+        });
+        rows += '</tr>';
     });
     
-    const tempDiv = document.createElement('div');
-    tempDiv.className = 'pdf-export-container';
+    // Create PDF element
+    const pdfDiv = document.createElement('div');
+    pdfDiv.id = 'pdf-comparison-temp';
+    pdfDiv.style.position = 'absolute';
+    pdfDiv.style.left = '-9999px';
+    pdfDiv.style.top = '0';
+    pdfDiv.style.width = '1000px';
+    pdfDiv.style.background = 'white';
+    pdfDiv.style.padding = '20px';
+    pdfDiv.style.boxSizing = 'border-box';
+    
+    pdfDiv.innerHTML = `
+        <div style="text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px;">
+            <h2 style="margin: 0; color: #2C3E50;">Comparaison TCVA</h2>
+            <p style="margin: 5px 0 0 0; color: #666;">Bac Pro Animalerie - ${dateStr}</p>
+        </div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 11px; font-family: Arial, sans-serif;">
+            <thead>${headers}</thead>
+            <tbody>${rows}</tbody>
+        </table>
+        <div style="text-align: center; margin-top: 20px; padding-top: 10px; border-top: 1px solid #000; font-size: 10px; color: #666;">
+            TCVA - Technicien Conseil-Vente en Animalerie | 2026
+        </div>
+    `;
+    
+    document.body.appendChild(pdfDiv);
+    
+    // Force render
+    setTimeout(() => {
+        console.log('PDF div rendered, width:', pdfDiv.offsetWidth, 'height:', pdfDiv.offsetHeight);
+        
+        const opt = {
+            margin: 10,
+            filename: 'comparaison-tcva-' + dateStr + '.pdf',
+            image: { type: 'png', quality: 1.0 },
+            html2canvas: { 
+                scale: 2, 
+                logging: true, 
+                useCORS: true,
+                allowTaint: true,
+                scrollX: 0,
+                scrollY: 0
+            },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+        };
+        
+        console.log('Calling html2pdf with options:', opt);
+        
+        html2pdf().from(pdfDiv).set(opt).save().then(() => {
+            console.log('=== PDF GENERATED SUCCESSFULLY v4.0 ===');
+            document.body.removeChild(pdfDiv);
+        }).catch((error) => {
+            console.error('html2pdf FAILED:', error);
+            document.body.removeChild(pdfDiv);
+            alert('❌ Échec de l\'export PDF: ' + (error.message || String(error)));
+        });
+    }, 300);
+}
+
+// Fallback export function
+function fallbackExport(selectedAnimals) {
+    console.log('Fallback export called');
+    
+    const pdfDiv = document.createElement('div');
+    pdfDiv.id = 'fallback-pdf';
+    pdfDiv.style.cssText = 'position: fixed; left: -9999px; top: 0; width: 1000px; background: white; padding: 20px; font-family: Arial; font-size: 10px;';
     
     const now = new Date();
     const dateStr = now.toLocaleDateString('fr-FR');
     const timeStr = now.toLocaleTimeString('fr-FR');
-    const animalNames = selectedAnimals.map(a => a.name).join(', ');
     
-    tempDiv.innerHTML = `
-        <div style="text-align: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 3px solid #4CAF50;">
-            <img src="../favicon.png" alt="Logo TCVA" style="width: 60px; height: 60px; object-fit: contain;">
-            <h1 style="color: #2C3E50; margin-bottom: 8px; font-size: 28px; font-weight: bold;">⚖️ Comparaison Personnalisée</h1>
-            <h2 style="color: #3498DB; margin-bottom: 8px; font-size: 20px;">Bac Pro TCVA - Animalerie</h2>
-            <p style="color: #7F8C8D; font-size: 14px; margin-top: 5px;">Généré le ${dateStr} à ${timeStr}</p>
-            <p style="color: #666; font-size: 12px; margin-top: 5px;">Animaux comparés: ${animalNames}</p>
-        </div>
-        <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
-                <thead>
-                    <tr style="background: #F5F5F5;">
-                        <th style="padding: 12px; text-align: left; border: 1px solid #DDD;">Caractéristique</th>
-                        ${selectedAnimals.map(animal => `<th style="padding: 12px; text-align: left; border: 1px solid #DDD;">${animal.icon} ${animal.name}</th>`).join('')}
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #DDD; font-weight: bold;">Catégorie</td>
-                        ${selectedAnimals.map(animal => `<td style="padding: 10px; border: 1px solid #DDD;">${getCategoryDisplayName(animal.category)}</td>`).join('')}
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #DDD; font-weight: bold;">Nom scientifique</td>
-                        ${selectedAnimals.map(animal => `<td style="padding: 10px; border: 1px solid #DDD;">${animal.scientific}</td>`).join('')}
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #DDD; font-weight: bold;">Origine</td>
-                        ${selectedAnimals.map(animal => `<td style="padding: 10px; border: 1px solid #DDD;">${animal.origin}</td>`).join('')}
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #DDD; font-weight: bold;">Taille</td>
-                        ${selectedAnimals.map(animal => `<td style="padding: 10px; border: 1px solid #DDD;">${animal.characteristics.taille}</td>`).join('')}
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #DDD; font-weight: bold;">Poids</td>
-                        ${selectedAnimals.map(animal => `<td style="padding: 10px; border: 1px solid #DDD;">${animal.characteristics.poids}</td>`).join('')}
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #DDD; font-weight: bold;">Espérance de vie</td>
-                        ${selectedAnimals.map(animal => `<td style="padding: 10px; border: 1px solid #DDD;">${animal.characteristics.esperanceVie}</td>`).join('')}
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #DDD; font-weight: bold;">Alimentation</td>
-                        ${selectedAnimals.map(animal => `<td style="padding: 10px; border: 1px solid #DDD; font-size: 0.85rem;">${animal.needs.alimentation}</td>`).join('')}
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div style="text-align: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid #CCC; color: #666; font-size: 0.8rem;">
-            Application TCVA - Bac Pro Technicien Conseil-Vente en Animalerie | V1.0 | 2026
-        </div>
+    // Simple table without emojis
+    const headers = ['Caractéristique', ...selectedAnimals.map(a => a.name)];
+    const rows = [
+        ['Catégorie', ...selectedAnimals.map(a => getCategoryDisplayName(a.category))],
+        ['Nom scientifique', ...selectedAnimals.map(a => a.scientific || '-')],
+        ['Origine', ...selectedAnimals.map(a => a.origin || '-')],
+        ['Taille', ...selectedAnimals.map(a => a.characteristics.taille || '-')],
+        ['Poids', ...selectedAnimals.map(a => a.characteristics.poids || '-')],
+        ['Espérance de vie', ...selectedAnimals.map(a => a.characteristics.esperanceVie || '-')],
+        ['Alimentation', ...selectedAnimals.map(a => a.needs.alimentation || '-')]
+    ];
+    
+    let tableHTML = '<table style="width: 100%; border-collapse: collapse;">';
+    tableHTML += '<thead><tr>' + headers.map(h => `<th style="padding: 5px; border: 1px solid #ccc;">${h}</th>`).join('') + '</tr></thead>';
+    tableHTML += '<tbody>' + rows.map(row => '<tr>' + row.map(cell => `<td style="padding: 5px; border: 1px solid #ccc;">${cell || '-'}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+    
+    pdfDiv.innerHTML = `
+        <h2 style="text-align: center;">Comparaison TCVA - ${dateStr}</h2>
+        ${tableHTML}
+        <p style="text-align: center; margin-top: 10px;">Bac Pro Animalerie | 2026</p>
     `;
     
-    document.body.appendChild(tempDiv);
+    document.body.appendChild(pdfDiv);
     
     const opt = {
         margin: 10,
-        filename: 'comparaison-tcva-' + new Date().toISOString().split('T')[0] + '.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2 },
+        filename: 'comparaison-tcva-fallback-' + new Date().toISOString().split('T')[0] + '.pdf',
+        image: { type: 'jpeg', quality: 0.9 },
+        html2canvas: { scale: 1.5, logging: false, useCORS: true },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
     };
     
-    html2pdf().from(tempDiv).set(opt).save().then(() => {
-        document.body.removeChild(tempDiv);
+    html2pdf().from(pdfDiv).set(opt).save().then(() => {
+        console.log('Fallback PDF generated');
+        document.body.removeChild(pdfDiv);
     }).catch((error) => {
-        console.error('Erreur lors de l\'export PDF:', error);
-        alert('❌ Erreur lors de l\'export: ' + error.message);
-        document.body.removeChild(tempDiv);
+        console.error('Fallback also failed:', error);
+        document.body.removeChild(pdfDiv);
+        alert('❌ Échec de toutes les méthodes d\'export. Vérifiez que vous avez bien généré une comparaison et que votre navigateur est à jour.');
     });
 }
 

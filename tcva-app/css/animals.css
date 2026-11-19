@@ -2,6 +2,296 @@
    STYLES SPÉCIFIQUES POUR LE MODULE RECONNAISSANCE ANIMAUX
    ============================================ */
 
+/* ============================================
+   NEW HEADER & BURGER MENU STYLES
+   ============================================ */
+
+.new-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 1000;
+}
+
+.new-header .header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.logo-icon {
+    font-size: 28px;
+}
+
+.logo-text h1 {
+    margin: 0;
+    font-size: 18px;
+    color: white;
+    white-space: nowrap;
+}
+
+.logo-text p {
+    margin: 2px 0 0 0;
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    white-space: nowrap;
+}
+
+.header-content .dark-mode-toggle,
+.burger-menu-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-content .dark-mode-toggle:hover,
+.burger-menu-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* ============================================
+   BURGER MENU STYLES
+   ============================================ */
+
+.burger-menu-btn {
+    z-index: 1001;
+    position: relative;
+}
+
+.burger-icon {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Burger Menu Container */
+.burger-menu {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 80%;
+    max-width: 350px;
+    height: 100vh;
+    background: white;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+    overflow-y: auto;
+}
+
+.burger-menu.active {
+    left: 0;
+}
+
+.burger-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.burger-menu-title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.burger-close-btn {
+    background: rgba(255,255,255,0.3);
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.burger-close-btn:hover {
+    background: rgba(255,255,255,0.5);
+}
+
+.burger-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.burger-menu-item {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.burger-menu-item a {
+    display: block;
+    padding: 15px 20px;
+    color: #2C3E50;
+    text-decoration: none;
+    font-size: 15px;
+    transition: background 0.2s ease;
+}
+
+.burger-menu-item a:hover {
+    background: #f5f7fa;
+}
+
+/* Submenu items */
+.burger-parent > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.burger-submenu {
+    display: none;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: #f9f9f9;
+}
+
+.burger-submenu.active {
+    display: block;
+}
+
+.burger-submenu li {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.burger-submenu li:last-child {
+    border-bottom: none;
+}
+
+.burger-submenu a {
+    display: block;
+    padding: 12px 20px 12px 35px;
+    color: #444;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.burger-submenu a:hover {
+    background: #f0f0f0;
+}
+
+.burger-submenu-arrow {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.burger-parent.open .burger-submenu-arrow {
+    transform: rotate(90deg);
+}
+
+/* Burger Overlay */
+.burger-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.burger-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Dark Mode for Burger Menu */
+.dark-mode .burger-menu {
+    background: #1a1a1a;
+    color: #f0f0f0;
+}
+
+.dark-mode .burger-menu-item a {
+    color: #f0f0f0;
+}
+
+.dark-mode .burger-menu-item a:hover {
+    background: #2d2d2d;
+}
+
+.dark-mode .burger-submenu {
+    background: #252525;
+}
+
+.dark-mode .burger-submenu a {
+    color: #d0d0d0;
+}
+
+.dark-mode .burger-submenu a:hover {
+    background: #2d2d2d;
+}
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+}
+
+.dark-mode .dropdown-menu a {
+    color: #f0f0f0;
+    border-bottom-color: #444;
+}
+
+.dark-mode .dropdown-menu a:hover {
+    background: #3a3a3a;
+    color: #4CAF50;
+}
+
+.dark-mode .dropdown-menu a.active {
+    background: #3498DB;
+    color: white;
+}
+
+/* Dark Mode for Header */
+.dark-mode .new-header {
+    background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+}
+
+.dark-mode .logo-text h1 {
+    color: #f0f0f0;
+}
+
+.dark-mode .logo-text p {
+    color: rgba(255,255,255,0.6);
+}
+
+.dark-mode .header-content .dark-mode-toggle {
+    background: rgba(255,255,255,0.15);
+    color: #f0f0f0;
+}
+
+.dark-mode .header-content .dark-mode-toggle:hover {
+    background: rgba(255,255,255,0.25);
+}
+
 /* Dark Mode Overrides for Animals Module */
 .dark-mode .animal-category,
 .dark-mode .animal-comparison,
@@ -2715,4 +3005,62 @@
 .dark-mode #categoryChart,
 .dark-mode #blocChart {
     background: transparent;
+}
+
+/* ============================================
+   IMPROVED NAVIGATION MENU - COMPACT DESIGN
+   ============================================ */
+
+/* Make menu more compact - only prevent wrapping for desktop */
+.nav-menu {
+    flex-wrap: nowrap;
+}
+
+/* Ensure dropdowns are visible on desktop hover */
+.nav-item:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav-item:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* Mobile menu improvements */
+@media (max-width: 1024px) {
+    .nav-menu {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    
+    .nav-link {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+    
+    /* On mobile, dropdowns are shown via JS click */
+    .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        background: rgba(0,0,0,0.05);
+        border-radius: 0;
+        padding: 8px;
+        margin-top: 4px;
+        margin-left: 10px;
+        display: none;
+    }
+    
+    .dropdown-menu a {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+    
+    /* Show dropdown when opened via JS */
+    .dropdown-menu.active-mobile {
+        display: block;
+    }
 }

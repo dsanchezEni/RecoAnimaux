@@ -6,33 +6,72 @@
     <title>Reconnaissance Animaux - Bac Pro TCVA</title>
     <link rel="icon" type="image/png" href="../favicon.png" sizes="32x32">
     <link rel="stylesheet" href="../css/style.css?v=6.0">
-    <link rel="stylesheet" href="../css/animals.css?v=6.0">
+    <link rel="stylesheet" href="../css/animals.css?v=10.0">
 </head>
 <body>
-    <header id="site-header">
+    <header id="site-header" class="new-header">
         <div class="header-content">
             <div class="logo">
                 <span class="logo-icon">🐾</span>
-                <h1>Reconnaissance Animaux</h1>
-                <p>Module spécial Bac Pro TCVA</p>
+                <div class="logo-text">
+                    <h1>Reconnaissance Animaux</h1>
+                    <p>Module Bac Pro TCVA</p>
+                </div>
             </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="../index.html">Retour à l'accueil</a></li>
-                    <li><a href="#" onclick="showAnimalSection('learning')" class="active">Apprentissage</a></li>
-                    <li><a href="#" onclick="showAnimalSection('rewards')">🎖️ Récompenses</a></li>
-                    <li><a href="#" onclick="showAnimalSection('challenges')">🏆 Défis</a></li>
-                    <li><a href="#" onclick="showAnimalSection('bloc-revision')">Révision par Bloc</a></li>
-                    <li><a href="#" onclick="showAnimalSection('quiz')">Quiz</a></li>
-                    <li><a href="#" onclick="showBlocQuizSection()">🎯 Quiz par Bloc</a></li>
-                    <li><a href="#" onclick="showQuizHistory()">📊 Historique Quiz</a></li>
-                    <li><a href="#" onclick="showAnimalSection('comparison')">Comparaison</a></li>
-                    <li><a href="#" onclick="showAnimalSection('groups')">Groupes</a></li>
-                    <li><a href="../index.html#outils">Outils</a></li>
-                </ul>
-            </nav>
+            <button class="burger-menu-btn" onclick="toggleBurgerMenu()" title="Menu">
+                <span class="burger-icon">☰</span>
+            </button>
             <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Mode sombre">🌙</button>
         </div>
+        
+        <!-- Menu Burger (caché par défaut) -->
+        <nav class="burger-menu" id="burger-menu">
+            <div class="burger-menu-header">
+                <span class="burger-menu-title">Menu</span>
+                <button class="burger-close-btn" onclick="toggleBurgerMenu()">✕</button>
+            </div>
+            <ul class="burger-menu-list">
+                <li class="burger-menu-item">
+                    <a href="../index.html" onclick="toggleBurgerMenu()">🏠 Accueil</a>
+                </li>
+                
+                <li class="burger-menu-item burger-parent">
+                    <a href="#" onclick="toggleBurgerSubmenu('learning')">📚 Apprentissage <span class="burger-submenu-arrow">▶</span></a>
+                    <ul class="burger-submenu" id="learning-submenu">
+                        <li><a href="#" onclick="showAnimalSection('learning'); toggleBurgerMenu();">→ Tous les animaux</a></li>
+                        <li><a href="#" onclick="showAnimalSection('learning'); toggleBurgerMenu(); setTimeout(() => { document.querySelector('.dashboard-section')?.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 100);">→ Tableau de Bord</a></li>
+                        <li><a href="#" onclick="showAnimalSection('learning'); toggleBurgerMenu(); setTimeout(() => { document.querySelector('.bloc-stats-section')?.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 100);">→ Statistiques par Bloc</a></li>
+                        <li><a href="#" onclick="showAnimalSection('groups'); toggleBurgerMenu();">→ Groupes d'animaux</a></li>
+                    </ul>
+                </li>
+                
+                <li class="burger-menu-item burger-parent">
+                    <a href="#" onclick="toggleBurgerSubmenu('quiz')">🎯 Évaluation <span class="burger-submenu-arrow">▶</span></a>
+                    <ul class="burger-submenu" id="quiz-submenu">
+                        <li><a href="#" onclick="showAnimalSection('quiz'); toggleBurgerMenu();">→ Quiz d'identification</a></li>
+                        <li><a href="#" onclick="showBlocQuizSection(); toggleBurgerMenu();">→ Quiz par Bloc</a></li>
+                        <li><a href="#" onclick="showQuizHistory(); toggleBurgerMenu();">→ Historique des Quiz</a></li>
+                    </ul>
+                </li>
+                
+                <li class="burger-menu-item">
+                    <a href="#" onclick="showAnimalSection('comparison'); toggleBurgerMenu();">🔍 Comparaison d'espèces</a>
+                </li>
+                
+                <li class="burger-menu-item burger-parent">
+                    <a href="#" onclick="toggleBurgerSubmenu('gamification')">🎮 Gamification <span class="burger-submenu-arrow">▶</span></a>
+                    <ul class="burger-submenu" id="gamification-submenu">
+                        <li><a href="#" onclick="showAnimalSection('rewards'); toggleBurgerMenu();">→ Récompenses</a></li>
+                        <li><a href="#" onclick="showAnimalSection('challenges'); toggleBurgerMenu();">→ Défis</a></li>
+                    </ul>
+                </li>
+                
+                <li class="burger-menu-item">
+                    <a href="#" onclick="showAnimalSection('bloc-revision'); toggleBurgerMenu();">📖 Révision par Bloc</a>
+                </li>
+            </ul>
+        </nav>
+        <div class="burger-overlay" id="burger-overlay" onclick="toggleBurgerMenu()"></div>
     </header>
 
     <main>
@@ -424,8 +463,8 @@
     <script src="../modules/animals-db.js?v=1.0"></script>
     <!-- Librairie pour les graphiques -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <script src="animaux.js?v=2.2"></script>
-    <!-- Librairie pour l'export PDF -->
+    <!-- Librairie pour l'export PDF (doit être chargée AVANT animaux.js) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="animaux.js?v=5.0"></script>
 </body>
 </html>
