@@ -3064,3 +3064,414 @@
         display: block;
     }
 }
+
+/* ============================================
+   PHASE 8 - AMÉLIORATIONS UI/UX
+   ============================================ */
+
+/* ============================================
+   1. MODE SOMBRE COMPLET
+   ============================================ */
+
+/* Dark mode for animal card elements */
+.dark-mode .animal-name {
+    color: #f0f0f0;
+}
+
+.dark-mode .animal-scientific {
+    color: #b0b0b0;
+}
+
+.dark-mode .animal-origin {
+    color: #909090;
+}
+
+.dark-mode .animal-characteristics {
+    color: #b0b0b0;
+}
+
+.dark-mode .animal-category {
+    background: #2d2d2d;
+    border-color: #444;
+}
+
+.dark-mode .animal-category h3 {
+    color: #8BC34A;
+    border-color: #4CAF50;
+}
+
+.dark-mode .animal-category .category-icon {
+    color: #8BC34A;
+}
+
+.dark-mode .animal-image {
+    background: #3a3a3a;
+}
+
+/* Dark mode for comparison table */
+.dark-mode .custom-comparison-table {
+    background: #2d2d2d;
+    color: #f0f0f0;
+    border-color: #444;
+}
+
+.dark-mode .custom-comparison-table th {
+    background: #388E3C;
+    color: white;
+    border-color: #444;
+}
+
+.dark-mode .custom-comparison-table td {
+    border-color: #444;
+    background: #2d2d2d;
+    color: #f0f0f0;
+}
+
+.dark-mode .custom-comparison-table tr:nth-child(even) td {
+    background: #3a3a3a;
+}
+
+/* Dark mode for burger menu items */
+.dark-mode .burger-menu {
+    background: #2d2d2d;
+    color: #f0f0f0;
+}
+
+.dark-mode .burger-menu-header {
+    background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+    color: #f0f0f0;
+}
+
+.dark-mode .burger-close-btn {
+    background: rgba(255,255,255,0.15);
+    color: #f0f0f0;
+}
+
+.dark-mode .burger-menu-item a {
+    color: #f0f0f0;
+}
+
+.dark-mode .burger-menu-item a:hover {
+    background: #3a3a3a;
+}
+
+.dark-mode .burger-submenu {
+    background: #3a3a3a;
+}
+
+.dark-mode .burger-submenu a {
+    color: #d0d0d0;
+}
+
+.dark-mode .burger-submenu a:hover {
+    background: #444;
+}
+
+/* Dark mode for quiz elements */
+.dark-mode .animal-quiz-container {
+    background: #2d2d2d;
+    color: #f0f0f0;
+    border-color: #444;
+}
+
+.dark-mode .animal-quiz-question {
+    background: #2d2d2d;
+    color: #f0f0f0;
+    border-color: #444;
+}
+
+.dark-mode .animal-quiz-options {
+    background: #2d2d2d;
+}
+
+.dark-mode .animal-option {
+    background: #3a3a3a;
+    color: #f0f0f0;
+    border-color: #444;
+}
+
+.dark-mode .animal-option:hover {
+    background: #444;
+    color: #f0f0f0;
+}
+
+.dark-mode .animal-option.selected {
+    background: #388E3C;
+    color: white;
+    border-color: #4CAF50;
+}
+
+/* Dark mode for rewards */
+.dark-mode .rewards-container {
+    background: #2d2d2d;
+    color: #f0f0f0;
+}
+
+.dark-mode .reward-card {
+    background: #3a3a3a;
+    border-color: #444;
+    color: #f0f0f0;
+}
+
+.dark-mode .reward-card.locked {
+    background: #444;
+}
+
+/* Dark mode for challenges */
+.dark-mode .challenges-container {
+    background: #2d2d2d;
+    color: #f0f0f0;
+}
+
+.dark-mode .challenge-card {
+    background: #3a3a3a;
+    border-color: #444;
+    color: #f0f0f0;
+}
+
+/* Dark mode for dashboard */
+.dark-mode .dashboard-section {
+    background: #2d2d2d;
+    color: #f0f0f0;
+}
+
+.dark-mode .dashboard-card {
+    background: #3a3a3a;
+    border-color: #444;
+    color: #f0f0f0;
+}
+
+/* Dark mode for bloc elements */
+.dark-mode .bloc-revision-container {
+    background: #2d2d2d;
+    color: #f0f0f0;
+}
+
+.dark-mode .bloc-card {
+    background: #3a3a3a;
+    border-color: #444;
+    color: #f0f0f0;
+}
+
+/* ============================================
+   2. DESIGN AMÉLIORÉ DES CARTES D'ANIMAUX
+   ============================================ */
+
+/* Enhanced animal card design */
+.animal-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid #E0E0E0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+    position: relative;
+    overflow: hidden;
+}
+
+.animal-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.animal-card:hover::before {
+    transform: scaleX(1);
+}
+
+.animal-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(76, 175, 80, 0.18);
+}
+
+.animal-card.selected {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+    box-shadow: 0 6px 12px rgba(76, 175, 80, 0.15);
+}
+
+.animal-card.selected::before {
+    transform: scaleX(1);
+}
+
+.animal-image {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    background: #F5F5F5;
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.animal-card:hover .animal-image {
+    transform: scale(1.05);
+}
+
+.animal-name {
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    font-size: 1.15rem;
+    transition: color 0.3s ease;
+}
+
+.animal-card:hover .animal-name {
+    color: var(--primary-dark);
+}
+
+.animal-scientific {
+    color: #666666;
+    font-size: 0.85rem;
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 0.75rem;
+}
+
+.animal-origin {
+    color: #888888;
+    font-size: 0.85rem;
+    text-align: center;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+}
+
+.animal-characteristics {
+    font-size: 0.85rem;
+    color: #555555;
+    line-height: 1.5;
+    margin-top: 0.5rem;
+}
+
+/* Enhanced category section */
+.animal-category {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #E0E0E0;
+}
+
+.animal-category h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.animal-category .category-icon {
+    font-size: 1.5rem;
+}
+
+/* Enhanced grid */
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Animation for animal cards */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animal-card {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.animal-card:nth-child(1) { animation-delay: 0.05s; }
+.animal-card:nth-child(2) { animation-delay: 0.1s; }
+.animal-card:nth-child(3) { animation-delay: 0.15s; }
+.animal-card:nth-child(4) { animation-delay: 0.2s; }
+.animal-card:nth-child(5) { animation-delay: 0.25s; }
+.animal-card:nth-child(6) { animation-delay: 0.3s; }
+
+/* Dark mode for enhanced cards */
+.dark-mode .animal-card {
+    background: #2d2d2d;
+    border-color: #444;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.dark-mode .animal-card::before {
+    background: linear-gradient(90deg, #4CAF50, #2196F3);
+}
+
+.dark-mode .animal-card:hover {
+    border-color: #667eea;
+    box-shadow: 0 12px 24px rgba(102, 126, 234, 0.3);
+}
+
+.dark-mode .animal-card.selected {
+    background: linear-gradient(135deg, #3a3a3a 0%, #2d2d2d 100%);
+    border-color: #4CAF50;
+}
+
+.dark-mode .animal-image {
+    background: #3a3a3a;
+}
+
+/* ============================================
+   3. ANIMATIONS POUR LES RÉCOMPENSES
+   ============================================ */
+
+/* Reward unlock animation */
+@keyframes bounceIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.1); opacity: 1; }
+    70% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4); }
+    50% { box-shadow: 0 0 0 15px rgba(76, 175, 80, 0); }
+}
+
+.reward-card.unlocked-animation {
+    animation: bounceIn 0.6s ease, pulseGlow 1.5s ease infinite;
+}
+
+/* Badge notification animation */
+@keyframes notifyPop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+.badge-notification {
+    animation: notifyPop 0.3s ease;
+}
+
+/* Fade in for notifications */
+@keyframes fadeInNotification {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.notification {
+    animation: fadeInNotification 0.3s ease forwards;
+}
