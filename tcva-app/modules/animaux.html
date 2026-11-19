@@ -54,6 +54,38 @@
                     </div>
                 </div>
                 
+                <!-- TABLEAU DE BORD PRINCIPAL -->
+                <div class="dashboard-section" id="dashboard">
+                    <div class="dashboard-header">
+                        <h3>📊 Tableau de Bord</h3>
+                        <button class="btn btn-secondary btn-sm" onclick="exportDashboardPDF()">
+                            📄 Exporter le Tableau de Bord
+                        </button>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <!-- Graphique de répartition par catégorie -->
+                        <div class="dashboard-card">
+                            <h4>📈 Répartition par Catégorie</h4>
+                            <div class="category-chart-container" id="category-chart-container">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Graphique de progression par bloc -->
+                        <div class="dashboard-card">
+                            <h4>🎯 Progression par Bloc de Compétences</h4>
+                            <div class="bloc-chart-container" id="bloc-chart-container">
+                                <canvas id="blocChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-details" id="dashboard-details">
+                        <!-- Détails supplémentaires seront affichés ici -->
+                    </div>
+                </div>
+                
                 <!-- STATISTIQUES PAR BLOC -->
                 <div class="bloc-stats-section" id="bloc-stats">
                     <div class="bloc-stats-header">
@@ -287,7 +319,9 @@
     </footer>
 
     <script src="../modules/animals-db.js?v=1.0"></script>
-    <script src="animaux.js?v=2.1"></script>
+    <!-- Librairie pour les graphiques -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="animaux.js?v=2.2"></script>
     <!-- Librairie pour l'export PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </body>

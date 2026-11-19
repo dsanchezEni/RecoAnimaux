@@ -50,6 +50,7 @@ function initAnimalsModule() {
     displayComparisonCategories();
     updateAnimalStats();
     displayBlocStats();
+    initDashboard();
 }
 
 // ============================================
@@ -892,6 +893,11 @@ function updateAnimalStats() {
     if (totalEl) totalEl.textContent = totalAnimals;
     if (viewedEl) viewedEl.textContent = viewedCount;
     if (masteryEl) masteryEl.textContent = `${masteryPercent}%`;
+    
+    // Mettre à jour le tableau de bord
+    if (typeof displayDashboard === 'function') {
+        displayDashboard();
+    }
 }
 
 // ============================================
@@ -1041,6 +1047,422 @@ function displayBlocStats() {
         
         container.appendChild(card);
     });
+    
+    // Mettre à jour le tableau de bord
+    if (typeof displayDashboard === 'function') {
+        displayDashboard();
+    }
+}
+
+// ============================================
+// TABLEAU DE BORD
+// ============================================
+
+// Variables pour les graphiques
+let categoryChart = null;
+let blocChart = null;
+
+// Initialiser le tableau de bord
+function initDashboard() {
+    // Vérifier que Chart.js est chargé
+    if (typeof Chart === 'undefined') {
+        console.warn('Chart.js non chargé. Les graphiques ne seront pas affichés.');
+        return;
+    }
+    
+    // Initialiser les graphiques
+    createCategoryChart();
+    createBlocChart();
+    displayDashboard();
+}
+
+// Créer le graphique de répartition par catégorie
+function createCategoryChart() {
+    if (typeof Chart === 'undefined' || !window.ANIMALS_DB) return;
+    
+    const ctx = document.getElementById('categoryChart');
+    if (!ctx) return;
+    
+    // Compter les animaux par catégorie
+    const categories = Object.keys(window.ANIMALS_DB);
+    const viewedByCategory = {};
+    const totalByCategory = {};
+    
+    categories.forEach(category => {
+        const animals = window.ANIMALS_DB[category];
+        totalByCategory[category] = animals.length;
+        viewedByCategory[category] = animals.filter(a => viewedAnimals.has(a.id)).length;
+    });
+    
+    const labels = categories.map(cat => {
+        const catObj = window.ANIMAL_CATEGORIES.find(c => c.id === cat);
+        return catObj ? catObj.name : cat;
+    });
+    
+    const data = {
+        labels: labels,
+        datasets: [
+            {
+                label: 'Animaux étudiés',
+                data: categories.map(cat => viewedByCategory[cat]),
+                backgroundColor: 'rgba(76, 175, 80, 0.7)',
+                borderColor: 'rgba(76, 175, 80, 1)',
+                borderWidth: 1
+            },
+            {
+                label: 'Animaux restants',
+                data: categories.map(cat => totalByCategory[cat] - viewedByCategory[cat]),
+                backgroundColor: 'rgba(244, 67, 54, 0.7)',
+                borderColor: 'rgba(244, 67, 54, 1)',
+                borderWidth: 1
+            }
+        ]
+    };
+    
+    const config = {
+        type: 'bar',
+        data: data,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                tooltip: {
+                    callbacks: {
+                        afterBody: function(context) {
+                            const category = context[0].label;
+                            const total = totalByCategory[category.toLowerCase()] || 0;
+                            const viewed = viewedByCategory[category.toLowerCase()] || 0;
+                            const percent = total > 0 ? Math.round((viewed / total) * 100) : 0;
+                            return `Total: ${total} | Étudiés: ${viewed} | ${percent}%`;
+                        }
+                    }
+                }
+            }
+        }
+    };
+    
+    // Détruire l'ancien graphique s'il existe
+    if (categoryChart) {
+        categoryChart.destroy();
+    }
+    
+    categoryChart = new Chart(ctx, config);
+}
+
+// Créer le graphique de progression par bloc
+function createBlocChart() {
+    if (typeof Chart === 'undefined' || !BLOCS) return;
+    
+    const ctx = document.getElementById('blocChart');
+    if (!ctx) return;
+    
+    const labels = BLOCS.map(bloc => bloc.name);
+    const data = BLOCS.map(bloc => {
+        const blocData = viewedAnimalsByBloc[bloc.id] || { viewed: new Set(), total: 0 };
+        const percent = blocData.total > 0 ? Math.round((blocData.viewed.size / blocData.total) * 100) : 0;
+        return percent;
+    });
+    
+    const backgroundColors = data.map(percent => {
+        if (percent >= 75) return 'rgba(76, 175, 80, 0.7)';
+        if (percent >= 50) return 'rgba(255, 193, 7, 0.7)';
+        if (percent >= 25) return 'rgba(255, 152, 0, 0.7)';
+        return 'rgba(244, 67, 54, 0.7)';
+    });
+    
+    const borderColors = data.map(percent => {
+        if (percent >= 75) return 'rgba(76, 175, 80, 1)';
+        if (percent >= 50) return 'rgba(255, 193, 7, 1)';
+        if (percent >= 25) return 'rgba(255, 152, 0, 1)';
+        return 'rgba(244, 67, 54, 1)';
+    });
+    
+    const config = {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Progression (%)',
+                data: data,
+                backgroundColor: backgroundColors,
+                borderColor: borderColors,
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: {
+                        stepSize: 25
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return `${context.parsed.y}% de maîtrise`;
+                        },
+                        afterBody: function(context) {
+                            const blocId = BLOCS[context[0].dataIndex].id;
+                            const blocData = viewedAnimalsByBloc[blocId] || { viewed: new Set(), total: 0 };
+                            return `Animaux: ${blocData.viewed.size}/${blocData.total}`;
+                        }
+                    }
+                }
+            }
+        }
+    };
+    
+    // Détruire l'ancien graphique s'il existe
+    if (blocChart) {
+        blocChart.destroy();
+    }
+    
+    blocChart = new Chart(ctx, config);
+}
+
+// Afficher le tableau de bord
+function displayDashboard() {
+    // Le tableau de bord est affiché via le HTML
+    // Les graphiques sont mis à jour automatiquement
+    // On peut ajouter des détails supplémentaires ici si besoin
+    
+    // Mettre à jour les détails du tableau de bord
+    updateDashboardDetails();
+}
+
+// Mettre à jour les détails du tableau de bord
+function updateDashboardDetails() {
+    const container = document.getElementById('dashboard-details');
+    if (!container || !window.ANIMALS_DB) return;
+    
+    const categories = Object.keys(window.ANIMALS_DB);
+    let html = '<div class="dashboard-details-grid">';
+    
+    categories.forEach(category => {
+        const animals = window.ANIMALS_DB[category];
+        const total = animals.length;
+        const viewed = animals.filter(a => viewedAnimals.has(a.id)).length;
+        const percent = total > 0 ? Math.round((viewed / total) * 100) : 0;
+        const catObj = window.ANIMAL_CATEGORIES.find(c => c.id === category);
+        const catName = catObj ? catObj.name : category;
+        const catIcon = catObj ? catObj.icon : '📊';
+        
+        html += `
+            <div class="dashboard-detail-card">
+                <div class="detail-header">
+                    <span class="detail-icon">${catIcon}</span>
+                    <span class="detail-name">${catName}</span>
+                </div>
+                <div class="detail-progress">
+                    <div class="detail-progress-bar" style="width: ${percent}%; background: ${percent >= 75 ? '#4CAF50' : percent >= 50 ? '#FFC107' : percent >= 25 ? '#FF9800' : '#F44336'};"></div>
+                </div>
+                <div class="detail-stats">
+                    <span>${viewed}/${total}</span>
+                    <span>${percent}%</span>
+                </div>
+            </div>
+        `;
+    });
+    
+    html += '</div>';
+    container.innerHTML = html;
+}
+
+// Exporter le tableau de bord en PDF
+async function exportDashboardPDF() {
+    const container = document.getElementById('dashboard');
+    if (!container) {
+        alert('Impossible d\'exporter: le tableau de bord n\'est pas disponible.');
+        return;
+    }
+    
+    // Créer un élément temporaire avec le tableau de bord
+    const tempElement = document.createElement('div');
+    tempElement.className = 'pdf-export-container';
+    
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('fr-FR');
+    const timeStr = now.toLocaleTimeString('fr-FR');
+    
+    // Cloner le contenu du tableau de bord
+    tempElement.innerHTML = container.innerHTML;
+    
+    // Ajouter un en-tête personnalisé
+    const header = document.createElement('div');
+    header.className = 'pdf-header';
+    header.innerHTML = `
+        <div style="text-align: center; margin-bottom: 10px;">
+            <img src="../favicon.png" alt="Logo TCVA" style="width: 60px; height: 60px; object-fit: contain;">
+        </div>
+        <h1 style="color: #2C3E50; margin-bottom: 8px; font-size: 28px; font-weight: bold;">📊 Tableau de Bord - Bac Pro TCVA</h1>
+        <h2 style="color: #3498DB; margin-bottom: 8px; font-size: 20px;">Reconnaissance Animaux</h2>
+        <p style="color: #7F8C8D; font-size: 14px; margin-top: 5px;">Généré le ${dateStr} à ${timeStr}</p>
+    `;
+    tempElement.insertBefore(header, tempElement.firstChild);
+    
+    // Ajouter un pied de page
+    const footer = document.createElement('div');
+    footer.className = 'pdf-footer';
+    footer.style.cssText = 'margin-top: 2rem; text-align: center; padding: 1rem; border-top: 1px solid #ECF0F1;';
+    footer.innerHTML = `
+        <p style="color: #7F8C8D; font-size: 12px; margin: 5px 0;">Application de révision - Bac Pro TCVA</p>
+        <p style="color: #7F8C8D; font-size: 12px; margin: 5px 0;">Denis Sanchez - 2026 | v1.0</p>
+    `;
+    tempElement.appendChild(footer);
+    
+    // Ajouter les styles pour le PDF
+    const styleElement = document.createElement('style');
+    styleElement.textContent = `
+        .pdf-export-container {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #2C3E50;
+            background: white;
+        }
+        .pdf-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498DB;
+            padding-bottom: 20px;
+        }
+        .pdf-header h1 {
+            color: #2C3E50;
+            margin-bottom: 8px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .pdf-header h2 {
+            color: #3498DB;
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+        .pdf-header p {
+            color: #7F8C8D;
+            font-size: 14px;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .dashboard-card {
+            border: 1px solid #ECF0F1;
+            border-radius: 12px;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .dashboard-card h4 {
+            color: #2C3E50;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .category-chart-container, .bloc-chart-container {
+            position: relative;
+            height: 300px;
+        }
+        .dashboard-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .dashboard-detail-card {
+            border: 1px solid #ECF0F1;
+            border-radius: 8px;
+            padding: 15px;
+            background: white;
+        }
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #2C3E50;
+        }
+        .detail-icon {
+            font-size: 20px;
+        }
+        .detail-progress {
+            height: 8px;
+            border-radius: 4px;
+            background: #ECF0F1;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+        .detail-progress-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+        .detail-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #7F8C8D;
+        }
+        .pdf-footer {
+            font-size: 12px;
+            color: #7F8C8D;
+            margin-top: 30px;
+        }
+        .pdf-footer p {
+            margin: 5px 0;
+        }
+        @media print {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    `;
+    tempElement.appendChild(styleElement);
+    
+    // Ajouter l'élément temporaire au body
+    document.body.appendChild(tempElement);
+    
+    try {
+        // Utiliser html2pdf pour générer le PDF
+        const opt = {
+            margin: 10,
+            filename: `tableau-de-bord-TCVA-${dateStr}.pdf`,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2 },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        
+        await html2pdf().from(tempElement).set(opt).save();
+        
+        // Nettoyer
+        tempElement.remove();
+    } catch (error) {
+        console.error('Erreur lors de l\'export PDF:', error);
+        alert('❌ Erreur lors de l\'export du tableau de bord: ' + error.message);
+        tempElement.remove();
+    }
 }
 
 // ============================================
