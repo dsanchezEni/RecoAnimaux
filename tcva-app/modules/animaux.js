@@ -97,6 +97,16 @@ function toggleDarkMode() {
         toggleBtn.textContent = isDark ? '☀️' : '🌙';
         toggleBtn.title = isDark ? 'Mode clair' : 'Mode sombre';
     }
+    
+    // Recréer les graphiques avec les nouvelles couleurs
+    if (typeof Chart !== 'undefined') {
+        if (typeof createCategoryChart === 'function') {
+            createCategoryChart();
+        }
+        if (typeof createBlocChart === 'function') {
+            createBlocChart();
+        }
+    }
 }
 
 // Charger le dark mode au démarrage
@@ -1216,6 +1226,57 @@ function initDashboard() {
     displayDashboard();
 }
 
+// Obtenir les options Chart.js avec couleurs adaptées au mode sombre
+function getChartOptions(type = 'bar') {
+    const isDarkMode = document.body.classList.contains('dark-mode');
+    const textColor = isDarkMode ? '#f0f0f0' : '#666';
+    const gridColor = isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+    const tooltipBg = isDarkMode ? '#1a1a1a' : 'rgba(0, 0, 0, 0.8)';
+    const tooltipBorder = isDarkMode ? '#444' : '#ddd';
+    
+    return {
+        responsive: true,
+        maintainAspectRatio: false,
+        color: textColor,
+        font: {
+            size: 12
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    color: textColor
+                },
+                grid: {
+                    color: gridColor
+                }
+            },
+            x: {
+                ticks: {
+                    color: textColor
+                },
+                grid: {
+                    color: gridColor
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                labels: {
+                    color: textColor
+                }
+            },
+            tooltip: {
+                backgroundColor: tooltipBg,
+                titleColor: textColor,
+                bodyColor: textColor,
+                borderColor: tooltipBorder,
+                borderWidth: 1
+            }
+        }
+    };
+}
+
 // Créer le graphique de répartition par catégorie
 function createCategoryChart() {
     if (typeof Chart === 'undefined' || !window.ANIMALS_DB) return;
@@ -1259,25 +1320,33 @@ function createCategoryChart() {
         ]
     };
     
+    // Obtenir les options de base adaptées au mode sombre
+    const baseOptions = getChartOptions('bar');
+    
     const config = {
         type: 'bar',
         data: data,
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
+            ...baseOptions,
             scales: {
+                ...baseOptions.scales,
                 y: {
+                    ...baseOptions.scales.y,
                     beginAtZero: true,
                     ticks: {
+                        ...baseOptions.scales.y.ticks,
                         stepSize: 1
                     }
                 }
             },
             plugins: {
+                ...baseOptions.plugins,
                 legend: {
-                    position: 'top',
+                    ...baseOptions.plugins.legend,
+                    position: 'top'
                 },
                 tooltip: {
+                    ...baseOptions.plugins.tooltip,
                     callbacks: {
                         afterBody: function(context) {
                             const category = context[0].label;
@@ -1328,6 +1397,9 @@ function createBlocChart() {
         return 'rgba(244, 67, 54, 1)';
     });
     
+    // Obtenir les options de base adaptées au mode sombre
+    const baseOptions = getChartOptions('bar');
+    
     const config = {
         type: 'bar',
         data: {
@@ -1341,22 +1413,27 @@ function createBlocChart() {
             }]
         },
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
+            ...baseOptions,
             scales: {
+                ...baseOptions.scales,
                 y: {
+                    ...baseOptions.scales.y,
                     beginAtZero: true,
                     max: 100,
                     ticks: {
+                        ...baseOptions.scales.y.ticks,
                         stepSize: 25
                     }
                 }
             },
             plugins: {
+                ...baseOptions.plugins,
                 legend: {
+                    ...baseOptions.plugins.legend,
                     display: false
                 },
                 tooltip: {
+                    ...baseOptions.plugins.tooltip,
                     callbacks: {
                         label: function(context) {
                             return `${context.parsed.y}% de maîtrise`;
