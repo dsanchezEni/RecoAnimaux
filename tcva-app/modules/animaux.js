@@ -14,6 +14,9 @@ let currentAnimalQuizIndex = 0;
 let animalQuizScore = 0;
 let animalTimer = null;
 let timeLeftAnimal = 0;
+let currentQuizCategory = 'all';
+let currentQuizBloc = 'all';
+let quizStats = {};
 let viewedAnimals = new Set();
 let favoriteAnimals = new Set();
 let viewedAnimalsByBloc = {};
@@ -43,6 +46,7 @@ function initAnimalsModule() {
     loadBlocStats();
     loadChallengeProgress();
     loadRewardProgress();
+    loadQuizHistory();
     initDarkMode();
     initAnimalSelectOptions();
     displayAnimalCategories();
@@ -262,6 +266,36 @@ function resetQuizFilters() {
     
     // Mettre à jour l'affichage
     updateAnimalQuizSetup();
+}
+
+// Mettre à jour les options du quiz (catégories et blocs)
+function updateAnimalQuizSetup() {
+    const categorySelect = document.getElementById('animal-quiz-category');
+    const blocSelect = document.getElementById('animal-quiz-bloc');
+    
+    if (!categorySelect || !blocSelect || !window.ANIMALS_DB || !window.BLOCS) return;
+    
+    // Peupler les catégories
+    const currentCategory = categorySelect.value;
+    categorySelect.innerHTML = '<option value="all">Tous les animaux</option>';
+    Object.keys(window.ANIMALS_DB).forEach(category => {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = getCategoryDisplayName(category);
+        categorySelect.appendChild(option);
+    });
+    categorySelect.value = currentCategory;
+    
+    // Peupler les blocs
+    const currentBloc = blocSelect.value;
+    blocSelect.innerHTML = '<option value="all">Tous les blocs</option>';
+    window.BLOCS.forEach(bloc => {
+        const option = document.createElement('option');
+        option.value = bloc.id;
+        option.textContent = `${bloc.icon} ${bloc.name}`;
+        blocSelect.appendChild(option);
+    });
+    blocSelect.value = currentBloc;
 }
 
 function displayAnimalCategories() {
@@ -492,6 +526,10 @@ function startAnimalQuiz() {
     const bloc = document.getElementById('animal-quiz-bloc').value;
     const count = parseInt(document.getElementById('animal-quiz-count').value);
     const timeLimit = parseInt(document.getElementById('animal-quiz-time').value);
+    
+    // Sauvegarder les paramètres du quiz pour l'historique
+    currentQuizCategory = category;
+    currentQuizBloc = bloc;
     
     currentAnimalQuizQuestions = generateAnimalQuizQuestions(category, bloc, count);
     
@@ -1238,6 +1276,95 @@ function createBlocChart() {
     }
     
     blocChart = new Chart(ctx, config);
+}
+
+// Afficher le Quiz par Bloc
+function showBlocQuizSection() {
+    showAnimalSection('bloc-quiz');
+    displayBlocQuizGrid();
+    displayBlocQuizStats();
+}
+
+// Afficher la grille de sélection des blocs pour le quiz
+function displayBlocQuizGrid() {
+    const container = document.getElementById('bloc-quiz-grid');
+    if (!container || !BLOCS) return;
+    
+    container.innerHTML = '';
+    
+    BLOCS.forEach(bloc => {
+        const card = document.createElement('div');
+        card.className = 'quiz-bloc-card';
+        card.onclick = () => startBlocQuiz(bloc.id);
+        
+        // Obtenir les statistiques pour ce bloc
+        const stats = quizStats[bloc.id] || { count: 0, totalScore: 0, perfectCount: 0 };
+        const avgScore = stats.count > 0 ? Math.round(stats.totalScore / stats.count) : 0;
+        
+        card.innerHTML = `
+            <div class="bloc-icon">${bloc.icon}</div>
+            <h4>${bloc.name}</h4>
+            <div class="quiz-bloc-stats">
+                <small>${stats.count} quiz</small>
+                ${stats.perfectCount > 0 ? '<span style="color: #FFD700; margin-left: 0.5rem;">⭐ ' + stats.perfectCount + ' parfait</span>' : ''}
+                ${stats.count > 0 ? '<br><small>Moyenne: ' + avgScore + '%</small>' : ''}
+            </div>
+        `;
+        
+        container.appendChild(card);
+    });
+}
+
+// Démarrer un quiz pour un bloc spécifique
+function startBlocQuiz(blocId) {
+    currentQuizBloc = blocId;
+    currentQuizCategory = 'all';
+    
+    // Remplir les champs du quiz
+    document.getElementById('animal-quiz-category').value = 'all';
+    document.getElementById('animal-quiz-bloc').value = blocId;
+    
+    // Démarrer le quiz
+    showAnimalSection('quiz');
+    startAnimalQuiz();
+}
+
+// Afficher les statistiques des quiz par bloc
+function displayBlocQuizStats() {
+    const container = document.getElementById('bloc-quiz-stats');
+    if (!container) return;
+    
+    const statsContainer = document.getElementById('bloc-quiz-history');
+    if (!statsContainer) return;
+    
+    // Vérifier s'il y a des statistiques
+    const hasStats = Object.keys(quizStats).length > 0;
+    statsContainer.style.display = hasStats ? 'block' : 'none';
+    
+    if (!hasStats) return;
+    
+    container.innerHTML = '';
+    
+    BLOCS.forEach(bloc => {
+        const stats = quizStats[bloc.id];
+        if (!stats || stats.count === 0) return;
+        
+        const avgScore = Math.round(stats.totalScore / stats.count);
+        
+        const statCard = document.createElement('div');
+        statCard.className = 'stat-card';
+        statCard.innerHTML = `
+            <div style="font-size: 2rem; text-align: center;">${bloc.icon}</div>
+            <div style="text-align: center; margin-top: 0.5rem;"><strong>${bloc.name}</strong></div>
+            <div style="text-align: center; margin-top: 0.5rem; font-size: 0.9rem;">
+                <div>${stats.count} quiz</div>
+                <div>Moyenne: ${avgScore}%</div>
+                <div>${stats.perfectCount} ⭐ parfaits</div>
+            </div>
+        `;
+        
+        container.appendChild(statCard);
+    });
 }
 
 // Afficher le tableau de bord
@@ -2010,15 +2137,57 @@ function displayChallenges() {
     
     container.innerHTML = '';
     
+    // Ajouter un résumé global des défis
+    const summaryCard = document.createElement('div');
+    summaryCard.className = 'challenge-summary-card';
+    const totalChallenges = CHALLENGES.length;
+    const completedCount = completedChallenges.size;
+    const completionPercent = totalChallenges > 0 ? Math.round((completedCount / totalChallenges) * 100) : 0;
+    
+    summaryCard.innerHTML = `
+        <div class="challenge-summary-header">
+            <h3>📊 Progression Globale des Défis</h3>
+            <div class="challenge-summary-stats">
+                <div class="challenge-stat-item">
+                    <div class="challenge-stat-number">${completedCount}</div>
+                    <div class="challenge-stat-label">Défis complétés</div>
+                </div>
+                <div class="challenge-stat-item">
+                    <div class="challenge-stat-number">${totalChallenges}</div>
+                    <div class="challenge-stat-label">Défis totaux</div>
+                </div>
+                <div class="challenge-stat-item">
+                    <div class="challenge-stat-number">${completionPercent}%</div>
+                    <div class="challenge-stat-label">Achèvement</div>
+                </div>
+            </div>
+            <div class="challenge-progress-bar-container">
+                <div class="challenge-progress-bar" style="width: ${completionPercent}%; background: ${completionPercent >= 75 ? '#4CAF50' : completionPercent >= 50 ? '#FFD700' : completionPercent >= 25 ? '#FF9800' : '#F44336'};"></div>
+            </div>
+        </div>
+    `;
+    container.appendChild(summaryCard);
+    
     // Afficher les défis par bloc
     BLOCS.forEach(bloc => {
         const blocChallenges = CHALLENGES.filter(c => c.blocId === bloc.id);
         if (blocChallenges.length === 0) return;
         
+        // Calculer la progression pour ce bloc
+        const blocCompleted = blocChallenges.filter(c => completedChallenges.has(c.id)).length;
+        const blocPercent = blocChallenges.length > 0 ? Math.round((blocCompleted / blocChallenges.length) * 100) : 0;
+        
         const blocHeader = document.createElement('div');
         blocHeader.className = 'challenge-bloc-header';
         blocHeader.innerHTML = `
             <h3>${bloc.icon} ${bloc.name}</h3>
+            <div class="bloc-challenge-progress">
+                <span>${blocCompleted}/${blocChallenges.length} défis</span>
+                <div class="mini-progress-bar" style="width: 100px; height: 8px; background: #ddd; border-radius: 4px; margin-left: 10px;">
+                    <div style="width: ${blocPercent}%; height: 100%; background: ${blocPercent >= 75 ? '#4CAF50' : blocPercent >= 50 ? '#FFD700' : blocPercent >= 25 ? '#FF9800' : '#F44336'}; border-radius: 4px;"></div>
+                </div>
+                <span style="margin-left: 10px;">${blocPercent}%</span>
+            </div>
         `;
         container.appendChild(blocHeader);
         
@@ -2140,9 +2309,57 @@ function updateChallengeSummary() {
     }
 }
 
+// Afficher les statistiques de quiz par bloc
+function displayQuizStats() {
+    const container = document.getElementById('challenges-grid');
+    if (!container) return;
+    
+    // Si on est dans la section défis, ne pas afficher les stats de quiz
+    const section = document.querySelector('.animal-section.active');
+    if (section && section.id === 'challenges') {
+        return;
+    }
+}
+
+// Afficher les quiz par bloc de compétences
+function displayBlocQuizzes() {
+    const container = document.getElementById('bloc-revision-content');
+    if (!container || !BLOCS) return;
+    
+    // Ne pas afficher si on est dans la révision par bloc
+    const section = document.querySelector('.animal-section.active');
+    if (section && section.id === 'bloc-revision') {
+        return;
+    }
+}
+
 // ============================================
 // RÉCOMPENSES
 // ============================================
+
+// Charger l'historique et statistiques des quiz
+function loadQuizHistory() {
+    const savedHistory = localStorage.getItem('tcvaQuizHistory');
+    const savedStats = localStorage.getItem('tcvaQuizStats');
+    
+    if (savedHistory) {
+        try {
+            quizHistory = JSON.parse(savedHistory);
+            window.quizHistory = quizHistory;
+        } catch (e) {
+            quizHistory = [];
+            window.quizHistory = [];
+        }
+    }
+    
+    if (savedStats) {
+        try {
+            quizStats = JSON.parse(savedStats);
+        } catch (e) {
+            quizStats = {};
+        }
+    }
+}
 
 // Charger la progression des récompenses
 function loadRewardProgress() {
@@ -2495,17 +2712,41 @@ function updateGlobalLevel() {
 
 // Ajouter un résultat de quiz à l'historique
 function addQuizToHistory(score, total) {
+    const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+    
     quizHistory.push({
         date: new Date().toISOString(),
+        category: currentQuizCategory,
+        bloc: currentQuizBloc,
         score: score,
         total: total,
-        percent: total > 0 ? Math.round((score / total) * 100) : 0
+        percent: percent,
+        isPerfect: percent === 100
     });
+    
+    // Mettre à jour les statistiques par bloc
+    if (currentQuizBloc !== 'all') {
+        quizStats[currentQuizBloc] = quizStats[currentQuizBloc] || {
+            count: 0,
+            totalScore: 0,
+            perfectCount: 0
+        };
+        quizStats[currentQuizBloc].count++;
+        quizStats[currentQuizBloc].totalScore += score;
+        if (percent === 100) {
+            quizStats[currentQuizBloc].perfectCount++;
+        }
+    }
     
     // Garder seulement les 50 derniers quiz
     if (quizHistory.length > 50) {
         quizHistory.shift();
     }
+    
+    // Sauvegarder l'historique
+    window.quizHistory = quizHistory;
+    localStorage.setItem('tcvaQuizHistory', JSON.stringify(quizHistory));
+    localStorage.setItem('tcvaQuizStats', JSON.stringify(quizStats));
     
     saveRewardProgress();
     checkAndAwardRewards();

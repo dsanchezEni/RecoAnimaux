@@ -24,6 +24,7 @@
                     <li><a href="#" onclick="showAnimalSection('challenges')">🏆 Défis</a></li>
                     <li><a href="#" onclick="showAnimalSection('bloc-revision')">Révision par Bloc</a></li>
                     <li><a href="#" onclick="showAnimalSection('quiz')">Quiz</a></li>
+                    <li><a href="#" onclick="showBlocQuizSection()">🎯 Quiz par Bloc</a></li>
                     <li><a href="#" onclick="showAnimalSection('comparison')">Comparaison</a></li>
                     <li><a href="#" onclick="showAnimalSection('groups')">Groupes</a></li>
                     <li><a href="../index.html#outils">Outils</a></li>
@@ -206,6 +207,28 @@
                         <button class="btn" onclick="startAnimalQuiz()">
                             Commencer le Quiz
                         </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION QUIZ PAR BLOC -->
+            <div id="bloc-quiz" class="animal-section">
+                <h2>🎯 Quiz par Bloc de Compétences</h2>
+                
+                <div class="quiz-bloc-section">
+                    <div class="quiz-bloc-header">
+                        <h3>Sélectionnez un bloc pour commencer un quiz</h3>
+                        <p>Testez vos connaissances sur des blocs spécifiques du Bac Pro TCVA</p>
+                    </div>
+                    <div class="quiz-bloc-grid" id="bloc-quiz-grid">
+                        <!-- Les blocs seront affichés ici -->
+                    </div>
+                </div>
+                
+                <div id="bloc-quiz-history" style="margin-top: 2rem; display: none;">
+                    <h3>📊 Historique des Quiz par Bloc</h3>
+                    <div id="bloc-quiz-stats" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                        <!-- Les statistiques par bloc seront affichées ici -->
                     </div>
                 </div>
             </div>

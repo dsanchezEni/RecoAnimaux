@@ -1148,6 +1148,162 @@
     color: #FFD700;
 }
 
+/* Challenge Summary Card */
+.challenge-summary-card {
+    background: linear-gradient(135deg, #66BB6A 0%, #4CAF50 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.challenge-summary-header {
+    text-align: center;
+}
+
+.challenge-summary-header h3 {
+    margin: 0 0 1rem;
+    font-size: 1.4rem;
+}
+
+.challenge-summary-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.challenge-stat-item {
+    text-align: center;
+    min-width: 80px;
+}
+
+.challenge-stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+}
+
+.challenge-stat-label {
+    font-size: 0.8rem;
+    opacity: 0.9;
+    display: block;
+}
+
+.challenge-progress-bar-container {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.challenge-progress-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.bloc-challenge-progress {
+    display: flex;
+    align-items: center;
+    margin-left: 1rem;
+    flex-wrap: wrap;
+}
+
+.mini-progress-bar {
+    height: 8px;
+    background: #E0E0E0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Quiz by Bloc Section */
+.quiz-bloc-section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+}
+
+.quiz-bloc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.quiz-bloc-card {
+    background: white;
+    border: 2px solid #E0E0E0;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quiz-bloc-card:hover {
+    border-color: #2196F3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(33, 150, 243, 0.2);
+}
+
+.quiz-bloc-card .bloc-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.quiz-bloc-card h4 {
+    margin: 0;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.quiz-bloc-card .quiz-bloc-stats {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Dark mode for new elements */
+.dark-mode .challenge-summary-card {
+    background: linear-gradient(135deg, #4A5D4A 0%, #384D38 100%);
+}
+
+.dark-mode .challenge-summary-header h3 {
+    color: #f0f0f0;
+}
+
+.dark-mode .challenge-stat-number,
+.dark-mode .challenge-stat-label {
+    color: #f0f0f0;
+}
+
+.dark-mode .challenge-progress-bar-container {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .quiz-bloc-section {
+    background: #2d2d2d;
+}
+
+.dark-mode .quiz-bloc-card {
+    background: #2d2d2d;
+    border-color: #444;
+}
+
+.dark-mode .quiz-bloc-card:hover {
+    border-color: #2196F3;
+    background: #3a3a3a;
+}
+
+.dark-mode .quiz-bloc-card h4 {
+    color: #f0f0f0;
+}
+
 /* Dark mode for challenges */
 .dark-mode .challenges-container {
     background: #2d2d2d;
