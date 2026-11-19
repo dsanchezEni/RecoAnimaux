@@ -1855,7 +1855,7 @@ function addComparisonRow(tbody, label, animals, valueFn) {
 
 // Export de la comparaison personnalisée en PDF
 function exportCustomComparisonPDF() {
-    console.log('=== exportCustomComparisonPDF v4.0 START ===');
+    console.log('=== exportCustomComparisonPDF v7.0 START ===');
     
     // Utiliser les animaux actuellement comparés
     const selectedAnimals = currentComparisonAnimals;
@@ -1868,75 +1868,86 @@ function exportCustomComparisonPDF() {
     const now = new Date();
     const dateStr = now.toLocaleDateString('fr-FR').replace(/\//g, '-');
     
-    // Create simple HTML for PDF
-    const properties = [
-        { key: 'category', label: 'Catégorie', fn: a => getCategoryDisplayName(a.category) },
-        { key: 'scientific', label: 'Nom scientifique', fn: a => a.scientific || '-' },
-        { key: 'origin', label: 'Origine', fn: a => a.origin || '-' },
-        { key: 'taille', label: 'Taille', fn: a => a.characteristics?.taille || '-' },
-        { key: 'poids', label: 'Poids', fn: a => a.characteristics?.poids || '-' },
-        { key: 'esperanceVie', label: 'Espérance de vie', fn: a => a.characteristics?.esperanceVie || '-' },
-        { key: 'alimentation', label: 'Alimentation', fn: a => a.needs?.alimentation || '-' },
-        { key: 'bloc', label: 'Bloc de compétences', fn: a => a.bloc || '-' }
-    ];
+    // Get the existing comparison container from the DOM
+    const comparisonContainer = document.getElementById('custom-comparison-result');
+    const comparisonTable = comparisonContainer ? comparisonContainer.querySelector('.custom-comparison-table') : null;
     
-    // Build header row
-    let headers = '<tr><th style="border: 1px solid #000; padding: 8px; text-align: left;">Caractéristique</th>';
-    selectedAnimals.forEach(animal => {
-        headers += `<th style="border: 1px solid #000; padding: 8px; text-align: left;">${animal.name}</th>`;
-    });
-    headers += '</tr>';
+    if (!comparisonContainer || !comparisonTable) {
+        alert('Erreur: Tableau de comparaison non trouvé. Veuillez d\'abord générer une comparaison.');
+        return;
+    }
     
-    // Build data rows
-    let rows = '';
-    properties.forEach(prop => {
-        rows += '<tr>';
-        rows += `<td style="border: 1px solid #000; padding: 8px; font-weight: bold;">${prop.label}</td>`;
-        selectedAnimals.forEach(animal => {
-            const value = prop.fn(animal);
-            rows += `<td style="border: 1px solid #000; padding: 8px;">${value ? String(value).substring(0, 100) : '-'}</td>`;
-        });
-        rows += '</tr>';
+    // CLONE the existing table and create a clean PDF container
+    // This ensures we capture the already-rendered content
+    const tableClone = comparisonTable.cloneNode(true);
+    
+    // Remove emojis from the cloned table to avoid rendering issues
+    const cells = tableClone.querySelectorAll('th, td');
+    cells.forEach(cell => {
+        // Remove emoji spans but keep text
+        const emojiSpan = cell.querySelector('.animal-icon, .animal-emoji');
+        if (emojiSpan) {
+            emojiSpan.remove();
+        }
+        // Also remove any emoji characters from text
+        cell.textContent = cell.textContent.replace(/[\uD800-\uDBFF\uDC00-\uDFFF]/g, '');
     });
     
-    // Create PDF element
-    const pdfDiv = document.createElement('div');
-    pdfDiv.id = 'pdf-comparison-temp';
-    pdfDiv.style.position = 'absolute';
-    pdfDiv.style.left = '-9999px';
-    pdfDiv.style.top = '0';
-    pdfDiv.style.width = '1000px';
-    pdfDiv.style.background = 'white';
-    pdfDiv.style.padding = '20px';
-    pdfDiv.style.boxSizing = 'border-box';
+    // Create a wrapper div for the PDF
+    const pdfWrapper = document.createElement('div');
+    pdfWrapper.id = 'pdf-export-wrapper';
+    pdfWrapper.style.position = 'fixed';
+    pdfWrapper.style.left = '0';
+    pdfWrapper.style.top = '0';
+    pdfWrapper.style.width = '100vw';
+    pdfWrapper.style.height = '100vh';
+    pdfWrapper.style.background = 'white';
+    pdfWrapper.style.zIndex = '999999';
+    pdfWrapper.style.overflow = 'auto';
+    pdfWrapper.style.padding = '20px';
+    pdfWrapper.style.boxSizing = 'border-box';
     
-    pdfDiv.innerHTML = `
-        <div style="text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px;">
-            <h2 style="margin: 0; color: #2C3E50;">Comparaison TCVA</h2>
-            <p style="margin: 5px 0 0 0; color: #666;">Bac Pro Animalerie - ${dateStr}</p>
-        </div>
-        <table style="width: 100%; border-collapse: collapse; font-size: 11px; font-family: Arial, sans-serif;">
-            <thead>${headers}</thead>
-            <tbody>${rows}</tbody>
-        </table>
-        <div style="text-align: center; margin-top: 20px; padding-top: 10px; border-top: 1px solid #000; font-size: 10px; color: #666;">
-            TCVA - Technicien Conseil-Vente en Animalerie | 2026
-        </div>
+    // Add header
+    const header = document.createElement('div');
+    header.style.textAlign = 'center';
+    header.style.marginBottom = '20px';
+    header.style.borderBottom = '2px solid #000';
+    header.style.paddingBottom = '10px';
+    header.innerHTML = `
+        <h2 style="margin: 0; color: #2C3E50; font-size: 18px;">Comparaison TCVA</h2>
+        <p style="margin: 5px 0 0 0; color: #666;">Bac Pro Animalerie - ${dateStr}</p>
     `;
+    pdfWrapper.appendChild(header);
     
-    document.body.appendChild(pdfDiv);
+    // Add the cloned table
+    tableClone.style.width = '100%';
+    tableClone.style.marginBottom = '20px';
+    pdfWrapper.appendChild(tableClone);
+    
+    // Add footer
+    const footer = document.createElement('div');
+    footer.style.textAlign = 'center';
+    footer.style.paddingTop = '10px';
+    footer.style.borderTop = '1px solid #000';
+    footer.style.fontSize = '11px';
+    footer.style.color = '#666';
+    footer.textContent = 'TCVA - Technicien Conseil-Vente en Animalerie | 2026';
+    pdfWrapper.appendChild(footer);
+    
+    document.body.appendChild(pdfWrapper);
+    document.body.style.overflow = 'hidden';
     
     // Force render
     setTimeout(() => {
-        console.log('PDF div rendered, width:', pdfDiv.offsetWidth, 'height:', pdfDiv.offsetHeight);
+        console.log('PDF wrapper rendered, width:', pdfWrapper.offsetWidth, 'height:', pdfWrapper.offsetHeight);
         
         const opt = {
-            margin: 10,
+            margin: 15,
             filename: 'comparaison-tcva-' + dateStr + '.pdf',
-            image: { type: 'png', quality: 1.0 },
+            image: { type: 'jpeg', quality: 0.98 },
             html2canvas: { 
-                scale: 2, 
-                logging: true, 
+                scale: 2,
+                logging: true,
                 useCORS: true,
                 allowTaint: true,
                 scrollX: 0,
@@ -1945,16 +1956,31 @@ function exportCustomComparisonPDF() {
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
         };
         
-        console.log('Calling html2pdf with options:', opt);
+        console.log('Calling html2pdf with existing table clone...');
         
-        html2pdf().from(pdfDiv).set(opt).save().then(() => {
-            console.log('=== PDF GENERATED SUCCESSFULLY v4.0 ===');
-            document.body.removeChild(pdfDiv);
-        }).catch((error) => {
-            console.error('html2pdf FAILED:', error);
-            document.body.removeChild(pdfDiv);
-            alert('❌ Échec de l\'export PDF: ' + (error.message || String(error)));
-        });
+        try {
+            const worker = html2pdf();
+            worker.from(pdfWrapper).set(opt).save().then(() => {
+                console.log('=== PDF GENERATED SUCCESSFULLY v7.0 ===');
+                cleanup();
+            }).catch((error) => {
+                console.error('html2pdf FAILED:', error);
+                cleanup();
+                alert('❌ Échec de l\'export PDF: ' + (error.message || String(error)));
+            });
+        } catch (e) {
+            console.error('Exception:', e);
+            cleanup();
+            alert('❌ Erreur: ' + e.message);
+        }
+        
+        function cleanup() {
+            if (pdfWrapper && pdfWrapper.parentNode) {
+                document.body.removeChild(pdfWrapper);
+            }
+            document.body.style.overflow = '';
+        }
+        
     }, 300);
 }
 
