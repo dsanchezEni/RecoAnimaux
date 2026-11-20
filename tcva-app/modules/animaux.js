@@ -1939,8 +1939,8 @@ function addComparisonRow(tbody, label, animals, valueFn) {
 }
 
 // Export de la comparaison personnalisée en PDF
-function exportCustomComparisonPDF() {
-    console.log('=== exportCustomComparisonPDF v7.0 START ===');
+async function exportCustomComparisonPDF() {
+    console.log('=== exportCustomComparisonPDF START ===');
     
     // Utiliser les animaux actuellement comparés
     const selectedAnimals = currentComparisonAnimals;
@@ -1980,17 +1980,13 @@ function exportCustomComparisonPDF() {
     
     // Create a wrapper div for the PDF
     const pdfWrapper = document.createElement('div');
-    pdfWrapper.id = 'pdf-export-wrapper';
-    pdfWrapper.style.position = 'fixed';
-    pdfWrapper.style.left = '0';
-    pdfWrapper.style.top = '0';
-    pdfWrapper.style.width = '100vw';
-    pdfWrapper.style.height = '100vh';
+    pdfWrapper.className = 'pdf-export-container';
     pdfWrapper.style.background = 'white';
-    pdfWrapper.style.zIndex = '999999';
-    pdfWrapper.style.overflow = 'auto';
+    pdfWrapper.style.color = '#2C3E50';
+    pdfWrapper.style.fontFamily = 'Arial, sans-serif';
+    pdfWrapper.style.maxWidth = '1000px';
+    pdfWrapper.style.margin = '0 auto';
     pdfWrapper.style.padding = '20px';
-    pdfWrapper.style.boxSizing = 'border-box';
     
     // Add header
     const header = document.createElement('div');
@@ -2019,63 +2015,22 @@ function exportCustomComparisonPDF() {
     footer.textContent = 'TCVA - Technicien Conseil-Vente en Animalerie | 2026';
     pdfWrapper.appendChild(footer);
     
-    document.body.appendChild(pdfWrapper);
-    document.body.style.overflow = 'hidden';
-    
-    // Force render
-    setTimeout(() => {
-        console.log('PDF wrapper rendered, width:', pdfWrapper.offsetWidth, 'height:', pdfWrapper.offsetHeight);
-        
-        const opt = {
-            margin: 15,
-            filename: 'comparaison-tcva-' + dateStr + '.pdf',
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { 
-                scale: 2,
-                logging: true,
-                useCORS: true,
-                allowTaint: true,
-                scrollX: 0,
-                scrollY: 0
-            },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
-        };
-        
-        console.log('Calling html2pdf with existing table clone...');
-        
-        try {
-            const worker = html2pdf();
-            worker.from(pdfWrapper).set(opt).save().then(() => {
-                console.log('=== PDF GENERATED SUCCESSFULLY v7.0 ===');
-                cleanup();
-            }).catch((error) => {
-                console.error('html2pdf FAILED:', error);
-                cleanup();
-                alert('❌ Échec de l\'export PDF: ' + (error.message || String(error)));
-            });
-        } catch (e) {
-            console.error('Exception:', e);
-            cleanup();
-            alert('❌ Erreur: ' + e.message);
-        }
-        
-        function cleanup() {
-            if (pdfWrapper && pdfWrapper.parentNode) {
-                document.body.removeChild(pdfWrapper);
-            }
-            document.body.style.overflow = '';
-        }
-        
-    }, 300);
+    try {
+        await generatePDF(pdfWrapper, 'comparaison-tcva-' + dateStr + '.pdf', 'landscape');
+        console.log('=== PDF GENERATED SUCCESSFULLY ===');
+    } catch (error) {
+        console.error('Erreur lors de l\'export PDF de la comparaison:', error);
+        alert('❌ Échec de l\'export PDF: ' + (error.message || String(error)));
+    }
 }
 
 // Fallback export function
-function fallbackExport(selectedAnimals) {
+async function fallbackExport(selectedAnimals) {
     console.log('Fallback export called');
     
     const pdfDiv = document.createElement('div');
     pdfDiv.id = 'fallback-pdf';
-    pdfDiv.style.cssText = 'position: fixed; left: -9999px; top: 0; width: 1000px; background: white; padding: 20px; font-family: Arial; font-size: 10px;';
+    pdfDiv.style.cssText = 'width: 1000px; background: white; padding: 20px; font-family: Arial; font-size: 10px; color: #2C3E50;';
     
     const now = new Date();
     const dateStr = now.toLocaleDateString('fr-FR');
@@ -2103,24 +2058,13 @@ function fallbackExport(selectedAnimals) {
         <p style="text-align: center; margin-top: 10px;">Bac Pro Animalerie | 2026</p>
     `;
     
-    document.body.appendChild(pdfDiv);
-    
-    const opt = {
-        margin: 10,
-        filename: 'comparaison-tcva-fallback-' + new Date().toISOString().split('T')[0] + '.pdf',
-        image: { type: 'jpeg', quality: 0.9 },
-        html2canvas: { scale: 1.5, logging: false, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
-    };
-    
-    html2pdf().from(pdfDiv).set(opt).save().then(() => {
+    try {
+        await generatePDF(pdfDiv, 'comparaison-tcva-fallback-' + new Date().toISOString().split('T')[0] + '.pdf', 'landscape');
         console.log('Fallback PDF generated');
-        document.body.removeChild(pdfDiv);
-    }).catch((error) => {
+    } catch (error) {
         console.error('Fallback also failed:', error);
-        document.body.removeChild(pdfDiv);
         alert('❌ Échec de toutes les méthodes d\'export. Vérifiez que vous avez bien généré une comparaison et que votre navigateur est à jour.');
-    });
+    }
 }
 
 // Afficher les statistiques des quiz par bloc
@@ -2233,7 +2177,7 @@ async function exportDashboardPDF() {
     header.className = 'pdf-header';
     header.innerHTML = `
         <div style="text-align: center; margin-bottom: 10px;">
-            <img src="../favicon.png" alt="Logo TCVA" style="width: 60px; height: 60px; object-fit: contain;">
+            <div style="font-size: 48px; line-height: 1.2;">🐾</div>
         </div>
         <h1 style="color: #2C3E50; margin-bottom: 8px; font-size: 28px; font-weight: bold;">📊 Tableau de Bord - Bac Pro TCVA</h1>
         <h2 style="color: #3498DB; margin-bottom: 8px; font-size: 20px;">Reconnaissance Animaux</h2>
@@ -2362,32 +2306,16 @@ async function exportDashboardPDF() {
     `;
     tempElement.appendChild(styleElement);
     
-    // Ajouter l'élément temporaire au body
-    document.body.appendChild(tempElement);
-    
     try {
-        // Utiliser html2pdf pour générer le PDF
-        const opt = {
-            margin: 10,
-            filename: `tableau-de-bord-TCVA-${dateStr}.pdf`,
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2 },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        };
-        
-        await html2pdf().from(tempElement).set(opt).save();
-        
-        // Nettoyer
-        tempElement.remove();
+        await generatePDF(tempElement, `tableau-de-bord-TCVA-${dateStr}.pdf`);
     } catch (error) {
         console.error('Erreur lors de l\'export PDF:', error);
         alert('❌ Erreur lors de l\'export du tableau de bord: ' + error.message);
-        tempElement.remove();
     }
 }
 
 // Export de l'historique des quiz en PDF
-function exportQuizHistoryPDF() {
+async function exportQuizHistoryPDF() {
     // Créer un élément temporaire pour le PDF
     const tempDiv = document.createElement('div');
     tempDiv.className = 'pdf-export-container';
@@ -2418,7 +2346,7 @@ function exportQuizHistoryPDF() {
     
     tempDiv.innerHTML = `
         <div style="text-align: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 3px solid #4CAF50;">
-            <img src="../favicon.png" alt="Logo TCVA" style="width: 60px; height: 60px; object-fit: contain;">
+            <div style="font-size: 48px; line-height: 1.2;">🐾</div>
             <h1 style="color: #2C3E50; margin-bottom: 8px; font-size: 28px; font-weight: bold;">📊 Historique des Quiz</h1>
             <h2 style="color: #3498DB; margin-bottom: 8px; font-size: 20px;">Bac Pro TCVA - Animalerie</h2>
             <p style="color: #7F8C8D; font-size: 14px; margin-top: 5px;">Généré le ${dateStr} à ${timeStr}</p>
@@ -2471,23 +2399,12 @@ function exportQuizHistoryPDF() {
         </div>
     `;
     
-    document.body.appendChild(tempDiv);
-    
-    const opt = {
-        margin: 10,
-        filename: 'historique-quiz-tcva-' + new Date().toISOString().split('T')[0] + '.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2 },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-    };
-    
-    html2pdf().from(tempDiv).set(opt).save().then(() => {
-        document.body.removeChild(tempDiv);
-    }).catch((error) => {
+    try {
+        await generatePDF(tempDiv, 'historique-quiz-tcva-' + new Date().toISOString().split('T')[0] + '.pdf');
+    } catch (error) {
         console.error('Erreur lors de l\'export PDF:', error);
         alert('❌ Erreur lors de l\'export: ' + error.message);
-        document.body.removeChild(tempDiv);
-    });
+    }
 }
 
 // ============================================
@@ -2668,6 +2585,30 @@ function loadAnimalProgress() {
 // EXPORT PDF
 // ============================================
 
+// Helper commun d'export PDF (pattern gamification) :
+// on ajoute l'élément au body, on génère le PDF avec html2pdf, puis on nettoie.
+async function generatePDF(element, filename, orientation = 'portrait') {
+    if (typeof html2pdf === 'undefined') {
+        alert('La librairie d\'export PDF n\'est pas chargée. Vérifiez votre connexion internet.');
+        throw new Error('html2pdf non chargé');
+    }
+    if (!element.parentNode) {
+        document.body.appendChild(element);
+    }
+    try {
+        const opt = {
+            margin: 10,
+            filename: filename,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, allowTaint: true, logging: false },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: orientation }
+        };
+        await html2pdf().from(element).set(opt).save();
+    } finally {
+        element.remove();
+    }
+}
+
 // Exporter les statistiques par bloc en PDF
 async function exportBlocStatsPDF() {
     // Créer une copie de la section à exporter
@@ -2689,7 +2630,7 @@ async function exportBlocStatsPDF() {
     tempElement.innerHTML = `
         <div class="pdf-header">
             <div style="text-align: center; margin-bottom: 10px;">
-                <img src="../favicon.png" alt="Logo TCVA" style="width: 60px; height: 60px; object-fit: contain;">
+                <div style="font-size: 48px; line-height: 1.2;">🐾</div>
             </div>
             <h1>📊 Statistiques par Bloc de Compétences</h1>
             <h2>Bac Pro TCVA - Reconnaissances Animaux</h2>
@@ -2784,27 +2725,11 @@ async function exportBlocStatsPDF() {
     `;
     tempElement.appendChild(styleElement);
     
-    // Ajouter l'élément temporaire au body
-    document.body.appendChild(tempElement);
-    
     try {
-        // Utiliser html2pdf pour générer le PDF
-        const opt = {
-            margin: 10,
-            filename: `statistiques-blocs-TCVA-${dateStr}.pdf`,
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2 },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        };
-        
-        const pdf = await html2pdf().from(tempElement).set(opt).save();
-        
-        // Nettoyer
-        tempElement.remove();
+        await generatePDF(tempElement, `statistiques-blocs-TCVA-${dateStr}.pdf`);
     } catch (error) {
         console.error('Erreur lors de l\'export PDF:', error);
         alert('Une erreur est survenue lors de l\'export PDF. Vérifiez que vous avez une connexion internet.');
-        tempElement.remove();
     }
 }
 
@@ -2832,7 +2757,7 @@ async function exportRewardsPDF() {
     tempElement.innerHTML = `
         <div class="pdf-header">
             <div style="text-align: center; margin-bottom: 10px;">
-                <img src="../favicon.png" alt="Logo TCVA" style="width: 60px; height: 60px; object-fit: contain;">
+                <div style="font-size: 48px; line-height: 1.2;">🐾</div>
             </div>
             <h1>🎖️ Mes Récompenses & Badges</h1>
             <h2>Bac Pro TCVA - Reconnaissances Animaux</h2>
@@ -2934,27 +2859,11 @@ async function exportRewardsPDF() {
     `;
     tempElement.appendChild(styleElement);
     
-    // Ajouter l'élément temporaire au body
-    document.body.appendChild(tempElement);
-    
     try {
-        // Utiliser html2pdf pour générer le PDF
-        const opt = {
-            margin: 10,
-            filename: `recompenses-TCVA-${dateStr}.pdf`,
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2 },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        };
-        
-        const pdf = await html2pdf().from(tempElement).set(opt).save();
-        
-        // Nettoyer
-        tempElement.remove();
+        await generatePDF(tempElement, `recompenses-TCVA-${dateStr}.pdf`);
     } catch (error) {
         console.error('Erreur lors de l\'export PDF des récompenses:', error);
         alert('Une erreur est survenue lors de l\'export PDF. Vérifiez que vous avez une connexion internet.');
-        tempElement.remove();
     }
 }
 
