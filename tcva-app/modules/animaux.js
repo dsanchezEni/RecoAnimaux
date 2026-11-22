@@ -2169,8 +2169,10 @@ async function exportDashboardPDF() {
     const dateStr = now.toLocaleDateString('fr-FR');
     const timeStr = now.toLocaleTimeString('fr-FR');
     
-    // Cloner le contenu du tableau de bord
-    tempElement.innerHTML = container.innerHTML;
+    // Exporter la liste de progression plutôt que les graphiques, qui repoussent
+    // les catégories sur des pages suivantes et peuvent être coupés à l'impression.
+    const categoryDetails = container.querySelector('#dashboard-details');
+    tempElement.innerHTML = categoryDetails ? categoryDetails.innerHTML : '';
     
     // Ajouter un en-tête personnalisé
     const header = document.createElement('div');
@@ -2194,13 +2196,40 @@ async function exportDashboardPDF() {
         <p style="color: #7F8C8D; font-size: 12px; margin: 5px 0;">Denis Sanchez - 2026 | v1.0</p>
     `;
     tempElement.appendChild(footer);
+
+    const chartSection = document.createElement('div');
+    chartSection.className = 'pdf-charts';
+    chartSection.innerHTML = '<h2>Graphiques du tableau de bord</h2>';
+    [
+        ['categoryChart', 'Répartition par catégorie'],
+        ['blocChart', 'Progression par bloc de compétences']
+    ].forEach(([canvasId, title]) => {
+        const canvas = container.querySelector(`#${canvasId}`);
+        if (!canvas) return;
+
+        const card = document.createElement('div');
+        card.className = 'pdf-chart-card';
+        const heading = document.createElement('h3');
+        heading.textContent = title;
+        const chartImage = document.createElement('img');
+        chartImage.src = canvas.toDataURL('image/png');
+        chartImage.width = canvas.width;
+        chartImage.height = canvas.height;
+        card.append(heading, chartImage);
+        chartSection.appendChild(card);
+    });
+    if (chartSection.querySelector('.pdf-chart-card')) {
+        tempElement.insertBefore(chartSection, footer);
+    }
     
     // Ajouter les styles pour le PDF
     const styleElement = document.createElement('style');
     styleElement.textContent = `
         .pdf-export-container {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 1000px;
+            box-sizing: border-box;
+            width: 720px;
+            max-width: none;
             margin: 0 auto;
             padding: 20px;
             color: #2C3E50;
@@ -2227,39 +2256,36 @@ async function exportDashboardPDF() {
             color: #7F8C8D;
             font-size: 14px;
         }
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            margin: 20px 0;
-        }
-        .dashboard-card {
-            border: 1px solid #ECF0F1;
-            border-radius: 12px;
-            padding: 20px;
-            background: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-        .dashboard-card h4 {
-            color: #2C3E50;
-            margin-bottom: 15px;
-            font-size: 18px;
-        }
-        .category-chart-container, .bloc-chart-container {
-            position: relative;
-            height: 300px;
-        }
         .dashboard-details-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
+            display: block;
+            margin-top: 0;
         }
         .dashboard-detail-card {
             border: 1px solid #ECF0F1;
             border-radius: 8px;
             padding: 15px;
             background: white;
+            margin-bottom: 12px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .pdf-charts {
+            margin-top: 24px;
+            page-break-before: auto;
+        }
+        .pdf-chart-card {
+            border: 1px solid #ECF0F1;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 16px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .pdf-chart-card img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
         }
         .detail-header {
             display: flex;
@@ -2297,11 +2323,6 @@ async function exportDashboardPDF() {
         }
         .pdf-footer p {
             margin: 5px 0;
-        }
-        @media print {
-            .dashboard-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
         }
     `;
     tempElement.appendChild(styleElement);
@@ -2596,11 +2617,18 @@ async function generatePDF(element, filename, orientation = 'portrait') {
         document.body.appendChild(element);
     }
     try {
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+        const { width, height } = element.getBoundingClientRect();
+        if (width === 0 || height === 0) {
+            throw new Error('Le contenu à exporter est vide ou masqué.');
+        }
+
         const opt = {
             margin: 10,
             filename: filename,
             image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true, allowTaint: true, logging: false },
+            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false },
             jsPDF: { unit: 'mm', format: 'a4', orientation: orientation }
         };
         await html2pdf().from(element).set(opt).save();
@@ -2611,125 +2639,118 @@ async function generatePDF(element, filename, orientation = 'portrait') {
 
 // Exporter les statistiques par bloc en PDF
 async function exportBlocStatsPDF() {
-    // Créer une copie de la section à exporter
     const blocStatsSection = document.getElementById('bloc-stats');
     if (!blocStatsSection || !BLOCS) {
         alert('Impossible d\'exporter: les statistiques ne sont pas disponibles.');
         return;
     }
-    
-    // Créer un élément temporaire avec les stats
-    const tempElement = document.createElement('div');
-    tempElement.className = 'pdf-export-container';
-    
-    // Ajouter le titre et la date
+
+    const JsPDF = window.jspdf && window.jspdf.jsPDF;
+    if (!JsPDF) {
+        alert('La librairie PDF n\'est pas chargée. Vérifiez votre connexion internet.');
+        return;
+    }
+
     const now = new Date();
     const dateStr = now.toLocaleDateString('fr-FR');
     const timeStr = now.toLocaleTimeString('fr-FR');
-    
-    tempElement.innerHTML = `
-        <div class="pdf-header">
-            <div style="text-align: center; margin-bottom: 10px;">
-                <div style="font-size: 48px; line-height: 1.2;">🐾</div>
-            </div>
-            <h1>📊 Statistiques par Bloc de Compétences</h1>
-            <h2>Bac Pro TCVA - Reconnaissances Animaux</h2>
-            <p>Généré le ${dateStr} à ${timeStr}</p>
-        </div>
-        
-        <div class="pdf-stats-grid">
-            ${BLOCS.map(bloc => {
-                const blocData = viewedAnimalsByBloc[bloc.id] || { viewed: new Set(), total: 0 };
-                const viewedCount = blocData.viewed.size;
-                const total = blocData.total;
-                const percent = total > 0 ? Math.round((viewedCount / total) * 100) : 0;
-                
-                return `
-                    <div class="pdf-bloc-card">
-                        <h3>${bloc.icon} ${bloc.name}</h3>
-                        <p><strong>Description:</strong> ${bloc.description}</p>
-                        <p><strong>Progression:</strong> ${viewedCount}/${total} (${percent}%)</p>
-                        <div class="pdf-progress-bar" style="width: ${percent}%; background: ${percent >= 75 ? '#4CAF50' : percent >= 50 ? '#FFC107' : percent >= 25 ? '#FF9800' : '#F44336'};"></div>
-                    </div>
-                `;
-            }).join('')}
-        </div>
-        
-        <div class="pdf-footer" style="margin-top: 2rem; text-align: center; padding: 1rem; border-top: 1px solid #ddd;">
-            <p style="color: #7F8C8D; font-size: 12px; margin: 5px 0;">Application de révision - Bac Pro TCVA</p>
-            <p style="color: #7F8C8D; font-size: 12px; margin: 5px 0;">Denis Sanchez - 2026 | v1.0</p>
-        </div>
-    `;
-    
-    // Ajouter les styles pour le PDF
-    const styleElement = document.createElement('style');
-    styleElement.textContent = `
-        .pdf-export-container {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            color: #333;
-        }
-        .pdf-header {
-            text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #4CAF50;
-            padding-bottom: 20px;
-        }
-        .pdf-header h1 {
-            color: #2E7D32;
-            margin-bottom: 10px;
-        }
-        .pdf-header h2 {
-            color: #4CAF50;
-            margin-bottom: 10px;
-        }
-        .pdf-header p {
-            color: #666;
-            font-size: 14px;
-        }
-        .pdf-stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-        }
-        .pdf-bloc-card {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 15px;
-            page-break-inside: avoid;
-        }
-        .pdf-bloc-card h3 {
-            color: #2E7D32;
-            margin-bottom: 8px;
-        }
-        .pdf-bloc-card p {
-            margin: 5px 0;
-            font-size: 14px;
-        }
-        .pdf-progress-bar {
-            height: 10px;
-            border-radius: 5px;
-            margin-top: 10px;
-        }
-        .pdf-footer {
-            font-size: 12px;
-            color: #666;
-        }
-        @media print {
-            .pdf-stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-    `;
-    tempElement.appendChild(styleElement);
-    
+    const fileDate = dateStr.replace(/\//g, '-');
+
     try {
-        await generatePDF(tempElement, `statistiques-blocs-TCVA-${dateStr}.pdf`);
+        const pdf = new JsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        const margin = 12;
+        const tableWidth = pageWidth - margin * 2;
+        const nameX = margin;
+        const descriptionX = margin + 48;
+        const progressX = margin + 133;
+        const progressWidth = tableWidth - 133;
+        let y = 16;
+
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(16);
+        pdf.setTextColor(46, 125, 50);
+        pdf.text('Statistiques par bloc de compétences', margin, y);
+        y += 6;
+
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(9);
+        pdf.setTextColor(90, 90, 90);
+        pdf.text(`Bac Pro TCVA - Généré le ${dateStr} à ${timeStr}`, margin, y);
+        y += 7;
+
+        const drawTableHeader = () => {
+            pdf.setFont('helvetica', 'bold');
+            pdf.setFontSize(8);
+            pdf.setTextColor(46, 125, 50);
+            pdf.text('Bloc', nameX, y);
+            pdf.text('Compétences', descriptionX, y);
+            pdf.text('Progression', progressX, y);
+            y += 2;
+            pdf.setDrawColor(76, 175, 80);
+            pdf.setLineWidth(0.5);
+            pdf.line(margin, y, pageWidth - margin, y);
+            y += 4;
+        };
+
+        drawTableHeader();
+
+        BLOCS.forEach(bloc => {
+            const blocData = viewedAnimalsByBloc[bloc.id] || { viewed: new Set(), total: 0 };
+            const viewedCount = blocData.viewed.size;
+            const total = blocData.total;
+            const percent = total > 0 ? Math.round((viewedCount / total) * 100) : 0;
+            const nameLines = pdf.splitTextToSize(`${bloc.id} - ${bloc.name}`, 44);
+            const descriptionLines = pdf.splitTextToSize(bloc.description || '', 80);
+            const lineHeight = 3.8;
+            const rowHeight = Math.max(nameLines.length, descriptionLines.length, 2) * lineHeight + 5;
+
+            if (y + rowHeight > pageHeight - margin) {
+                pdf.addPage();
+                y = margin;
+                drawTableHeader();
+            }
+
+            pdf.setFont('helvetica', 'bold');
+            pdf.setFontSize(8);
+            pdf.setTextColor(45, 45, 45);
+            pdf.text(nameLines, nameX, y + lineHeight);
+
+            pdf.setFont('helvetica', 'normal');
+            pdf.setFontSize(7.5);
+            pdf.setTextColor(60, 60, 60);
+            pdf.text(descriptionLines, descriptionX, y + lineHeight);
+
+            pdf.setFont('helvetica', 'bold');
+            pdf.setFontSize(8);
+            pdf.setTextColor(45, 45, 45);
+            pdf.text(`${viewedCount}/${total} (${percent}%)`, progressX, y + lineHeight);
+
+            const barY = y + rowHeight - 2;
+            pdf.setFillColor(238, 238, 238);
+            pdf.rect(progressX, barY, progressWidth, 1.5, 'F');
+            if (percent > 0) {
+                const color = percent >= 75 ? [76, 175, 80] : percent >= 50 ? [255, 193, 7] : percent >= 25 ? [255, 152, 0] : [244, 67, 54];
+                pdf.setFillColor(color[0], color[1], color[2]);
+                pdf.rect(progressX, barY, progressWidth * percent / 100, 1.5, 'F');
+            }
+
+            y += rowHeight;
+            pdf.setDrawColor(220, 220, 220);
+            pdf.setLineWidth(0.2);
+            pdf.line(margin, y, pageWidth - margin, y);
+            y += 2;
+        });
+
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(7);
+        pdf.setTextColor(100, 100, 100);
+        pdf.text('Application de révision - Bac Pro TCVA | Denis Sanchez - 2026', pageWidth / 2, pageHeight - 6, { align: 'center' });
+        await pdf.save(`statistiques-blocs-TCVA-${fileDate}.pdf`);
     } catch (error) {
         console.error('Erreur lors de l\'export PDF:', error);
-        alert('Une erreur est survenue lors de l\'export PDF. Vérifiez que vous avez une connexion internet.');
+        alert('Erreur lors de la génération du PDF des statistiques: ' + (error.message || String(error)));
     }
 }
 
