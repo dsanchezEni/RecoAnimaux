@@ -77,6 +77,7 @@ function initAnimalsModule() {
     
     updateAnimalStats();
     displayBlocStats();
+    displayBlocFilters();
     initDashboard();
 }
 
@@ -277,8 +278,8 @@ function initAnimalSelectOptions() {
     
     // Initialiser les options de bloc pour le quiz
     const animalQuizBloc = document.getElementById('animal-quiz-bloc');
-    if (animalQuizBloc && BLOCS) {
-        BLOCS.filter(bloc => bloc.id !== "all").forEach(bloc => {
+    if (animalQuizBloc && window.BLOCS) {
+        window.BLOCS.filter(bloc => bloc.id !== "all").forEach(bloc => {
             const option = document.createElement('option');
             option.value = bloc.id;
             option.textContent = `${bloc.icon} ${bloc.name}`;
@@ -350,13 +351,13 @@ function filterByBloc(button) {
 // Afficher les filtres par bloc
 function displayBlocFilters() {
     const container = document.getElementById('bloc-filters');
-    if (!container || !BLOCS) return;
+    if (!container || !window.BLOCS) return;
     
     // Garder le bouton "Tous les blocs"
     const existingButtons = container.querySelectorAll('.bloc-filter-btn');
     if (existingButtons.length <= 1) {
         // Ajouter les boutons pour chaque bloc
-        BLOCS.forEach(bloc => {
+        window.BLOCS.forEach(bloc => {
             if (bloc.id !== 'all') {
                 const btn = document.createElement('button');
                 btn.className = 'bloc-filter-btn';
@@ -679,7 +680,7 @@ function generateAnimalQuizQuestions(category, bloc, count) {
     }
     
     // Filtrer par bloc si sélectionné
-    if (bloc !== 'all' && BLOCS) {
+    if (bloc !== 'all' && window.BLOCS) {
         animals = animals.filter(animal => {
             const animalBlocs = getAnimalBlocs(animal);
             return animalBlocs.includes(bloc);
@@ -1061,9 +1062,9 @@ function updateAnimalStats() {
 
 // Initialiser les statistiques par bloc
 function initBlocStats() {
-    if (!BLOCS) return;
+    if (!window.BLOCS) return;
     
-    BLOCS.forEach(bloc => {
+    window.BLOCS.forEach(bloc => {
         if (!viewedAnimalsByBloc[bloc.id]) {
             viewedAnimalsByBloc[bloc.id] = {
                 viewed: new Set(),
@@ -1170,11 +1171,11 @@ function findAnimalById(animalId) {
 // Afficher les statistiques par bloc
 function displayBlocStats() {
     const container = document.getElementById('bloc-stats-grid');
-    if (!container || !BLOCS) return;
+    if (!container || !window.BLOCS) return;
     
     container.innerHTML = '';
     
-    BLOCS.forEach(bloc => {
+    window.BLOCS.forEach(bloc => {
         const blocData = viewedAnimalsByBloc[bloc.id] || { viewed: new Set(), total: 0 };
         const viewedCount = blocData.viewed.size;
         const total = blocData.total;
@@ -1379,13 +1380,13 @@ function createCategoryChart() {
 
 // Créer le graphique de progression par bloc
 function createBlocChart() {
-    if (typeof Chart === 'undefined' || !BLOCS) return;
+    if (typeof Chart === 'undefined' || !window.BLOCS) return;
     
     const ctx = document.getElementById('blocChart');
     if (!ctx) return;
     
-    const labels = BLOCS.map(bloc => bloc.name);
-    const data = BLOCS.map(bloc => {
+    const labels = window.BLOCS.map(bloc => bloc.name);
+    const data = window.BLOCS.map(bloc => {
         const blocData = viewedAnimalsByBloc[bloc.id] || { viewed: new Set(), total: 0 };
         const percent = blocData.total > 0 ? Math.round((blocData.viewed.size / blocData.total) * 100) : 0;
         return percent;
@@ -1447,7 +1448,7 @@ function createBlocChart() {
                             return `${context.parsed.y}% de maîtrise`;
                         },
                         afterBody: function(context) {
-                            const blocId = BLOCS[context[0].dataIndex].id;
+                            const blocId = window.BLOCS[context[0].dataIndex].id;
                             const blocData = viewedAnimalsByBloc[blocId] || { viewed: new Set(), total: 0 };
                             return `Animaux: ${blocData.viewed.size}/${blocData.total}`;
                         }
@@ -1494,11 +1495,11 @@ function showBlocQuizSection() {
 // Afficher la grille de sélection des blocs pour le quiz
 function displayBlocQuizGrid() {
     const container = document.getElementById('bloc-quiz-grid');
-    if (!container || !BLOCS) return;
+    if (!container || !window.BLOCS) return;
     
     container.innerHTML = '';
     
-    BLOCS.forEach(bloc => {
+    window.BLOCS.forEach(bloc => {
         const card = document.createElement('div');
         card.className = 'quiz-bloc-card';
         card.onclick = () => startBlocQuiz(bloc.id);
@@ -1632,7 +1633,7 @@ function displayQuizHistory() {
                 </div>
                 <div class="quiz-history-category">
                     ${quiz.category !== 'all' ? getCategoryDisplayName(quiz.category) + ' ' : ''}
-                    ${quiz.bloc !== 'all' ? BLOCS.find(b => b.id === quiz.bloc)?.icon + ' ' + BLOCS.find(b => b.id === quiz.bloc)?.name : 'Tous les blocs'}
+                    ${quiz.bloc !== 'all' ? window.BLOCS.find(b => b.id === quiz.bloc)?.icon + ' ' + window.BLOCS.find(b => b.id === quiz.bloc)?.name : 'Tous les blocs'}
                 </div>
             </div>
             <div class="quiz-history-body">
@@ -1940,87 +1941,124 @@ function addComparisonRow(tbody, label, animals, valueFn) {
 
 // Export de la comparaison personnalisée en PDF
 async function exportCustomComparisonPDF() {
-    console.log('=== exportCustomComparisonPDF START ===');
-    
-    // Utiliser les animaux actuellement comparés
     const selectedAnimals = currentComparisonAnimals;
-    
     if (!selectedAnimals || selectedAnimals.length < 2) {
         alert('Veuillez sélectionner au moins 2 animaux à comparer.');
         return;
     }
-    
+
+    const JsPDF = window.jspdf && window.jspdf.jsPDF;
+    if (!JsPDF) {
+        alert('La librairie PDF n\'est pas chargée. Vérifiez votre connexion internet.');
+        return;
+    }
+
     const now = new Date();
     const dateStr = now.toLocaleDateString('fr-FR').replace(/\//g, '-');
-    
-    // Get the existing comparison container from the DOM
     const comparisonContainer = document.getElementById('custom-comparison-result');
     const comparisonTable = comparisonContainer ? comparisonContainer.querySelector('.custom-comparison-table') : null;
-    
     if (!comparisonContainer || !comparisonTable) {
         alert('Erreur: Tableau de comparaison non trouvé. Veuillez d\'abord générer une comparaison.');
         return;
     }
-    
-    // CLONE the existing table and create a clean PDF container
-    // This ensures we capture the already-rendered content
-    const tableClone = comparisonTable.cloneNode(true);
-    
-    // Remove emojis from the cloned table to avoid rendering issues
-    const cells = tableClone.querySelectorAll('th, td');
-    cells.forEach(cell => {
-        // Remove emoji spans but keep text
-        const emojiSpan = cell.querySelector('.animal-icon, .animal-emoji');
-        if (emojiSpan) {
-            emojiSpan.remove();
-        }
-        // Also remove any emoji characters from text
-        cell.textContent = cell.textContent.replace(/[\uD800-\uDBFF\uDC00-\uDFFF]/g, '');
-    });
-    
-    // Create a wrapper div for the PDF
-    const pdfWrapper = document.createElement('div');
-    pdfWrapper.className = 'pdf-export-container';
-    pdfWrapper.style.background = 'white';
-    pdfWrapper.style.color = '#2C3E50';
-    pdfWrapper.style.fontFamily = 'Arial, sans-serif';
-    pdfWrapper.style.maxWidth = '1000px';
-    pdfWrapper.style.margin = '0 auto';
-    pdfWrapper.style.padding = '20px';
-    
-    // Add header
-    const header = document.createElement('div');
-    header.style.textAlign = 'center';
-    header.style.marginBottom = '20px';
-    header.style.borderBottom = '2px solid #000';
-    header.style.paddingBottom = '10px';
-    header.innerHTML = `
-        <h2 style="margin: 0; color: #2C3E50; font-size: 18px;">Comparaison TCVA</h2>
-        <p style="margin: 5px 0 0 0; color: #666;">Bac Pro Animalerie - ${dateStr}</p>
-    `;
-    pdfWrapper.appendChild(header);
-    
-    // Add the cloned table
-    tableClone.style.width = '100%';
-    tableClone.style.marginBottom = '20px';
-    pdfWrapper.appendChild(tableClone);
-    
-    // Add footer
-    const footer = document.createElement('div');
-    footer.style.textAlign = 'center';
-    footer.style.paddingTop = '10px';
-    footer.style.borderTop = '1px solid #000';
-    footer.style.fontSize = '11px';
-    footer.style.color = '#666';
-    footer.textContent = 'TCVA - Technicien Conseil-Vente en Animalerie | 2026';
-    pdfWrapper.appendChild(footer);
-    
+
+    const headers = ['Caractéristique', ...selectedAnimals.map(animal => animal.name)];
+    const rows = Array.from(comparisonTable.querySelectorAll('tbody tr'), row =>
+        Array.from(row.cells, cell => cell.innerText.trim() || '-')
+    );
+    if (rows.length === 0) {
+        alert('Le tableau de comparaison ne contient aucune donnée à exporter.');
+        return;
+    }
+
     try {
-        await generatePDF(pdfWrapper, 'comparaison-tcva-' + dateStr + '.pdf', 'landscape');
-        console.log('=== PDF GENERATED SUCCESSFULLY ===');
+        const pdf = new JsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape' });
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        const margin = 10;
+        const tableWidth = pageWidth - margin * 2;
+        const labelWidth = 40;
+        const animalWidth = (tableWidth - labelWidth) / selectedAnimals.length;
+        const lineHeight = 3.4;
+        let y = 25;
+
+        const drawTableHeader = () => {
+            const headerLines = headers.map((header, index) =>
+                pdf.splitTextToSize(header, (index === 0 ? labelWidth : animalWidth) - 4)
+            );
+            const headerHeight = Math.max(...headerLines.map(lines => lines.length)) * lineHeight + 4;
+
+            pdf.setFillColor(232, 245, 233);
+            pdf.rect(margin, y, tableWidth, headerHeight, 'F');
+            pdf.setFont('helvetica', 'bold');
+            pdf.setFontSize(8);
+            pdf.setTextColor(46, 125, 50);
+            let x = margin + 2;
+            headerLines.forEach((lines, index) => {
+                pdf.text(lines, x, y + lineHeight);
+                x += index === 0 ? labelWidth : animalWidth;
+            });
+            y += headerHeight;
+            pdf.setDrawColor(76, 175, 80);
+            pdf.setLineWidth(0.4);
+            pdf.line(margin, y, pageWidth - margin, y);
+        };
+
+        const drawPageTitle = () => {
+            pdf.setFont('helvetica', 'bold');
+            pdf.setFontSize(15);
+            pdf.setTextColor(44, 62, 80);
+            pdf.text('Comparaison personnalisée - TCVA', pageWidth / 2, 12, { align: 'center' });
+            pdf.setFont('helvetica', 'normal');
+            pdf.setFontSize(8);
+            pdf.setTextColor(100, 100, 100);
+            pdf.text(`Bac Pro Animalerie - ${dateStr}`, pageWidth / 2, 18, { align: 'center' });
+        };
+
+        drawPageTitle();
+        drawTableHeader();
+
+        rows.forEach(row => {
+            const cellLines = headers.map((header, index) =>
+                pdf.splitTextToSize(row[index] || '-', (index === 0 ? labelWidth : animalWidth) - 4)
+            );
+            const rowHeight = Math.max(...cellLines.map(lines => lines.length)) * lineHeight + 4;
+
+            if (y + rowHeight > pageHeight - 14) {
+                pdf.addPage();
+                y = 25;
+                drawPageTitle();
+                drawTableHeader();
+            }
+
+            let x = margin + 2;
+            cellLines.forEach((lines, index) => {
+                pdf.setFont('helvetica', index === 0 ? 'bold' : 'normal');
+                pdf.setFontSize(7.5);
+                pdf.setTextColor(45, 45, 45);
+                pdf.text(lines, x, y + lineHeight);
+                x += index === 0 ? labelWidth : animalWidth;
+            });
+
+            y += rowHeight;
+            pdf.setDrawColor(220, 220, 220);
+            pdf.setLineWidth(0.2);
+            pdf.line(margin, y, pageWidth - margin, y);
+        });
+
+        const pageCount = pdf.getNumberOfPages();
+        for (let page = 1; page <= pageCount; page++) {
+            pdf.setPage(page);
+            pdf.setFont('helvetica', 'normal');
+            pdf.setFontSize(7);
+            pdf.setTextColor(100, 100, 100);
+            pdf.text(`TCVA - ${page}/${pageCount}`, pageWidth - margin, pageHeight - 5, { align: 'right' });
+        }
+
+        await pdf.save(`comparaison-tcva-${dateStr}.pdf`);
     } catch (error) {
         console.error('Erreur lors de l\'export PDF de la comparaison:', error);
-        alert('❌ Échec de l\'export PDF: ' + (error.message || String(error)));
+        alert('Échec de l\'export PDF: ' + (error.message || String(error)));
     }
 }
 
@@ -2083,7 +2121,7 @@ function displayBlocQuizStats() {
     
     container.innerHTML = '';
     
-    BLOCS.forEach(bloc => {
+    window.BLOCS.forEach(bloc => {
         const stats = quizStats[bloc.id];
         if (!stats || stats.count === 0) return;
         
@@ -2393,8 +2431,8 @@ async function exportQuizHistoryPDF() {
                 const date = new Date(quiz.date);
                 const dateStr = date.toLocaleDateString('fr-FR') + ' ' + date.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
                 const categoryName = quiz.category !== 'all' ? getCategoryDisplayName(quiz.category) : 'Tous';
-                const blocName = quiz.bloc !== 'all' ? BLOCS.find(b => b.id === quiz.bloc)?.name : 'Tous les blocs';
-                const blocIcon = quiz.bloc !== 'all' ? BLOCS.find(b => b.id === quiz.bloc)?.icon : '';
+                const blocName = quiz.bloc !== 'all' ? window.BLOCS.find(b => b.id === quiz.bloc)?.name : 'Tous les blocs';
+                const blocIcon = quiz.bloc !== 'all' ? window.BLOCS.find(b => b.id === quiz.bloc)?.icon : '';
                 
                 return `
                     <div style="background: ${index % 2 === 0 ? '#FFFFFF' : '#F9F9F9'}; padding: 15px; margin-bottom: 8px; border-radius: 4px; border: 1px solid #EEE;">
@@ -2435,11 +2473,11 @@ async function exportQuizHistoryPDF() {
 // Afficher le sélecteur de bloc pour la révision
 function displayBlocRevisionSelector() {
     const container = document.getElementById('bloc-revision-grid');
-    if (!container || !BLOCS) return;
+    if (!container || !window.BLOCS) return;
     
     container.innerHTML = '';
     
-    BLOCS.forEach(bloc => {
+    window.BLOCS.forEach(bloc => {
         const card = document.createElement('div');
         card.className = 'bloc-revision-card';
         card.onclick = () => selectBlocForRevision(bloc.id);
@@ -2486,7 +2524,7 @@ function displayBlocRevisionContent(blocId) {
     const container = document.getElementById('bloc-revision-content');
     if (!container) return;
     
-    const bloc = BLOCS.find(b => b.id === blocId);
+    const bloc = window.BLOCS.find(b => b.id === blocId);
     if (!bloc) return;
     
     const blocData = viewedAnimalsByBloc[blocId] || { viewed: new Set(), total: 0 };
@@ -2640,7 +2678,7 @@ async function generatePDF(element, filename, orientation = 'portrait') {
 // Exporter les statistiques par bloc en PDF
 async function exportBlocStatsPDF() {
     const blocStatsSection = document.getElementById('bloc-stats');
-    if (!blocStatsSection || !BLOCS) {
+    if (!blocStatsSection || !window.BLOCS) {
         alert('Impossible d\'exporter: les statistiques ne sont pas disponibles.');
         return;
     }
@@ -2696,7 +2734,7 @@ async function exportBlocStatsPDF() {
 
         drawTableHeader();
 
-        BLOCS.forEach(bloc => {
+        window.BLOCS.forEach(bloc => {
             const blocData = viewedAnimalsByBloc[bloc.id] || { viewed: new Set(), total: 0 };
             const viewedCount = blocData.viewed.size;
             const total = blocData.total;
@@ -3013,7 +3051,7 @@ function displayChallenges() {
     container.appendChild(summaryCard);
     
     // Afficher les défis par bloc
-    BLOCS.forEach(bloc => {
+    window.BLOCS.forEach(bloc => {
         const blocChallenges = CHALLENGES.filter(c => c.blocId === bloc.id);
         if (blocChallenges.length === 0) return;
         
@@ -3168,7 +3206,7 @@ function displayQuizStats() {
 // Afficher les quiz par bloc de compétences
 function displayBlocQuizzes() {
     const container = document.getElementById('bloc-revision-content');
-    if (!container || !BLOCS) return;
+    if (!container || !window.BLOCS) return;
     
     // Ne pas afficher si on est dans la révision par bloc
     const section = document.querySelector('.animal-section.active');
