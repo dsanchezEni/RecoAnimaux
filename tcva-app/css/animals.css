@@ -47,6 +47,12 @@
     flex-shrink: 0;
 }
 
+a.logo {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
 .logo-icon {
     font-size: 28px;
 }
