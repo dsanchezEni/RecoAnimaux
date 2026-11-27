@@ -2131,7 +2131,7 @@ a.logo {
 
 .dashboard-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     gap: 1.5rem;
     margin: 1.5rem 0;
 }
@@ -2152,8 +2152,7 @@ a.logo {
     border-bottom: 2px solid #3498db;
 }
 
-.category-chart-container,
-.bloc-chart-container {
+.category-chart-container {
     position: relative;
     height: 300px;
     width: 100%;
@@ -2247,7 +2246,7 @@ a.logo {
     .dashboard-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .dashboard-details-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -3033,20 +3032,17 @@ a.logo {
 }
 
 /* Chart.js in dark mode */
-.dark-mode .category-chart-container,
-.dark-mode .bloc-chart-container {
+.dark-mode .category-chart-container {
     background: #1a1a1a;
     border-color: #444;
 }
 
-.dark-mode .category-chart-container canvas,
-.dark-mode .bloc-chart-container canvas {
+.dark-mode .category-chart-container canvas {
     filter: none !important;
 }
 
 /* Fix for white text on light background in charts */
-.dark-mode #categoryChart,
-.dark-mode #blocChart {
+.dark-mode #categoryChart {
     background: transparent;
 }
 
@@ -3673,13 +3669,11 @@ a.logo {
 }
 
 /* Category chart container */
-.category-chart-container,
-.bloc-chart-container {
+.category-chart-container {
     padding: 10px 0;
 }
 
-.category-chart-container canvas,
-.bloc-chart-container canvas {
+.category-chart-container canvas {
     max-width: 100%;
     height: auto !important;
 }
@@ -4114,7 +4108,7 @@ a.logo {
     
     /* Dashboard */
     .dashboard-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
         gap: 15px;
     }
     
@@ -4209,7 +4203,7 @@ a.logo {
     
     /* Dashboard grid */
     .dashboard-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
         gap: 15px;
     }
     
@@ -4308,14 +4302,12 @@ img {
 }
 
 /* Fix for Chart.js containers */
-.category-chart-container,
-.bloc-chart-container {
+.category-chart-container {
     width: 100%;
     overflow: hidden;
 }
 
-.category-chart-container canvas,
-.bloc-chart-container canvas {
+.category-chart-container canvas {
     width: 100% !important;
     height: auto !important;
 }
@@ -4405,5 +4397,81 @@ html, body {
 @media (max-width: 768px) {
     .bloc-stats-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* --- BARRES DE PROGRESSION (stats par bloc + progression globale) --- */
+.bloc-progress-bar {
+    height: 10px;
+    background: #E0E0E0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.bloc-progress-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.4s ease;
+}
+
+.dark-mode .bloc-progress-bar {
+    background: #444;
+}
+
+/* --- PROGRESSION GLOBALE (tableau de bord) --- */
+.global-progress {
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.global-progress-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #4CAF50;
+}
+
+.global-progress-bar {
+    height: 14px;
+    margin: 0.75rem 0 0.5rem;
+}
+
+.global-progress-label {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 0;
+}
+
+.dark-mode .global-progress-label {
+    color: #b0b0b0;
+}
+
+/* Dashboard : chaque carte (catégorie + blocs) prend toute la largeur à toutes les résolutions */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .dashboard-card {
+        padding: 10px;
+    }
+
+    .dashboard-card h4 {
+        font-size: 0.9rem;
+        line-height: 1.3;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-grid {
+        gap: 8px;
+    }
+
+    .dashboard-card {
+        padding: 8px;
+    }
+
+    .dashboard-card h4 {
+        font-size: 0.8rem;
     }
 }

@@ -104,9 +104,6 @@ function toggleDarkMode() {
         if (typeof createCategoryChart === 'function') {
             createCategoryChart();
         }
-        if (typeof createBlocChart === 'function') {
-            createBlocChart();
-        }
     }
     if (typeof displayBlocStats === 'function') {
         displayBlocStats();
@@ -1203,8 +1200,9 @@ function displayBlocStats() {
         
         container.appendChild(card);
     });
-    
-    // Mettre à jour le tableau de bord
+
+    // Mettre à jour l'indicateur global de progression et le tableau de bord
+    updateGlobalProgress();
     if (typeof displayDashboard === 'function') {
         displayDashboard();
     }
@@ -1216,22 +1214,52 @@ function displayBlocStats() {
 
 // Variables pour les graphiques
 let categoryChart = null;
-let blocChart = null;
 
 // Variable pour stocker les animaux actuellement comparés
 let currentComparisonAnimals = [];
 
+// Mettre à jour l'indicateur global de progression (moyenne sur tous les blocs)
+function updateGlobalProgress() {
+    const valueEl = document.getElementById('global-progress-value');
+    const fillEl = document.getElementById('global-progress-fill');
+    if (!valueEl || !fillEl || !window.BLOCS) return;
+
+    let sumPercent = 0;
+    window.BLOCS.forEach(bloc => {
+        const blocData = viewedAnimalsByBloc[bloc.id] || { viewed: new Set(), total: 0 };
+        const percent = blocData.total > 0 ? Math.round((blocData.viewed.size / blocData.total) * 100) : 0;
+        sumPercent += percent;
+    });
+    const avg = Math.round(sumPercent / window.BLOCS.length);
+
+    let color = 'rgba(244, 67, 54, 1)';
+    if (avg >= 75) color = 'rgba(76, 175, 80, 1)';
+    else if (avg >= 50) color = 'rgba(255, 193, 7, 1)';
+    else if (avg >= 25) color = 'rgba(255, 152, 0, 1)';
+
+    valueEl.textContent = avg + '%';
+    fillEl.style.width = avg + '%';
+    fillEl.style.background = color;
+
+    const labelEl = document.getElementById('global-progress-label');
+    if (labelEl) {
+        labelEl.textContent = `Moyenne de maîtrise sur les ${window.BLOCS.length} blocs de compétences`;
+    }
+}
+
 // Initialiser le tableau de bord
 function initDashboard() {
+    // Indicateur global de progression (indépendant de Chart.js)
+    updateGlobalProgress();
+
     // Vérifier que Chart.js est chargé
     if (typeof Chart === 'undefined') {
         console.warn('Chart.js non chargé. Les graphiques ne seront pas affichés.');
         return;
     }
-    
+
     // Initialiser les graphiques
     createCategoryChart();
-    createBlocChart();
     displayDashboard();
 }
 
@@ -1376,94 +1404,6 @@ function createCategoryChart() {
     }
     
     categoryChart = new Chart(ctx, config);
-}
-
-// Créer le graphique de progression par bloc
-function createBlocChart() {
-    if (typeof Chart === 'undefined' || !window.BLOCS) return;
-    
-    const ctx = document.getElementById('blocChart');
-    if (!ctx) return;
-    
-    const labels = window.BLOCS.map(bloc => bloc.name);
-    const data = window.BLOCS.map(bloc => {
-        const blocData = viewedAnimalsByBloc[bloc.id] || { viewed: new Set(), total: 0 };
-        const percent = blocData.total > 0 ? Math.round((blocData.viewed.size / blocData.total) * 100) : 0;
-        return percent;
-    });
-    
-    const backgroundColors = data.map(percent => {
-        if (percent >= 75) return 'rgba(76, 175, 80, 0.7)';
-        if (percent >= 50) return 'rgba(255, 193, 7, 0.7)';
-        if (percent >= 25) return 'rgba(255, 152, 0, 0.7)';
-        return 'rgba(244, 67, 54, 0.7)';
-    });
-    
-    const borderColors = data.map(percent => {
-        if (percent >= 75) return 'rgba(76, 175, 80, 1)';
-        if (percent >= 50) return 'rgba(255, 193, 7, 1)';
-        if (percent >= 25) return 'rgba(255, 152, 0, 1)';
-        return 'rgba(244, 67, 54, 1)';
-    });
-    
-    // Obtenir les options de base adaptées au mode sombre
-    const baseOptions = getChartOptions('bar');
-    
-    const config = {
-        type: 'bar',
-        data: {
-            labels: labels,
-            datasets: [{
-                label: 'Progression (%)',
-                data: data,
-                backgroundColor: backgroundColors,
-                borderColor: borderColors,
-                borderWidth: 1
-            }]
-        },
-        options: {
-            ...baseOptions,
-            scales: {
-                ...baseOptions.scales,
-                y: {
-                    ...baseOptions.scales.y,
-                    beginAtZero: true,
-                    max: 100,
-                    ticks: {
-                        ...baseOptions.scales.y.ticks,
-                        stepSize: 25
-                    }
-                }
-            },
-            plugins: {
-                ...baseOptions.plugins,
-                legend: {
-                    ...baseOptions.plugins.legend,
-                    display: false
-                },
-                tooltip: {
-                    ...baseOptions.plugins.tooltip,
-                    callbacks: {
-                        label: function(context) {
-                            return `${context.parsed.y}% de maîtrise`;
-                        },
-                        afterBody: function(context) {
-                            const blocId = window.BLOCS[context[0].dataIndex].id;
-                            const blocData = viewedAnimalsByBloc[blocId] || { viewed: new Set(), total: 0 };
-                            return `Animaux: ${blocData.viewed.size}/${blocData.total}`;
-                        }
-                    }
-                }
-            }
-        }
-    };
-    
-    // Détruire l'ancien graphique s'il existe
-    if (blocChart) {
-        blocChart.destroy();
-    }
-    
-    blocChart = new Chart(ctx, config);
 }
 
 // Afficher le Quiz par Bloc
@@ -2239,8 +2179,7 @@ async function exportDashboardPDF() {
     chartSection.className = 'pdf-charts';
     chartSection.innerHTML = '<h2>Graphiques du tableau de bord</h2>';
     [
-        ['categoryChart', 'Répartition par catégorie'],
-        ['blocChart', 'Progression par bloc de compétences']
+        ['categoryChart', 'Répartition par catégorie']
     ].forEach(([canvasId, title]) => {
         const canvas = container.querySelector(`#${canvasId}`);
         if (!canvas) return;

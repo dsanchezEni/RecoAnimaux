@@ -6,7 +6,7 @@
     <title>Reconnaissance Animaux - Bac Pro TCVA</title>
     <link rel="icon" type="image/png" href="../favicon.png" sizes="32x32">
     <link rel="stylesheet" href="../css/style.css?v=6.1">
-    <link rel="stylesheet" href="../css/animals.css?v=12.4">
+    <link rel="stylesheet" href="../css/animals.css?v=12.8">
 </head>
 <body>
     <header id="site-header" class="new-header">
@@ -113,11 +113,15 @@
                             </div>
                         </div>
                         
-                        <!-- Graphique de progression par bloc -->
+                        <!-- Progression globale (moyenne sur tous les blocs) -->
                         <div class="dashboard-card">
-                            <h4>🎯 Progression par Bloc de Compétences</h4>
-                            <div class="bloc-chart-container" id="bloc-chart-container">
-                                <canvas id="blocChart"></canvas>
+                            <h4>🎯 Progression globale</h4>
+                            <div class="global-progress">
+                                <span class="global-progress-value" id="global-progress-value">0%</span>
+                                <div class="bloc-progress-bar global-progress-bar">
+                                    <div class="bloc-progress-bar-fill" id="global-progress-fill" style="width: 0%;"></div>
+                                </div>
+                                <p class="global-progress-label" id="global-progress-label">Moyenne de maîtrise sur les 12 blocs de compétences</p>
                             </div>
                         </div>
                     </div>
@@ -470,7 +474,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <!-- Librairie pour l'export PDF (doit être chargée AVANT animaux.js) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script src="animaux.js?v=8.9"></script>
+    <script src="animaux.js?v=9.1"></script>
     <script src="../js/back-to-top.js?v=1.1"></script>
 </body>
 </html>
