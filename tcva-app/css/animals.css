@@ -4400,3 +4400,10 @@ html, body {
         font-size: 16px;
     }
 }
+
+/* Statistiques par bloc de compétences : 1 bloc par ligne sur smartphone */
+@media (max-width: 768px) {
+    .bloc-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
